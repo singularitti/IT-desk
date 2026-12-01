@@ -7,11 +7,15 @@
 - Anki 卡组：看中文说问句，看回答想问句
 - 跟读音频（m4a）：每章有跟读版、对话版、接话版
 
-仓库里只放书稿和生成工具。网页版、Anki 卡组和音频都能用下面两条命令重新生成，所以不提交；部署到 GitHub Pages 时，由 GitHub Actions 自动生成。
+仓库里只放书稿和生成工具。网页版、EPUB、Anki 卡组和音频都能用下面两条命令重新生成，所以不提交；部署到 GitHub Pages 时，由 GitHub Actions 自动生成。
 
 ## 生成
 
-需要 [uv](https://docs.astral.sh/uv/)。两个脚本都要求 Python 3.14（写在脚本开头的 `requires-python` 里），uv 会用你已经装好的那个。
+需要：
+
+- [uv](https://docs.astral.sh/uv/)。Python 包由 `pyproject.toml` 和 `uv.lock` 管理，要求 Python 3.14，uv 会用你已经装好的那个。第一次运行 `uv run` 时，uv 会自动在仓库里建一个 `.venv/` 并装好依赖（也可以先手动运行 `uv sync`）。
+- [pandoc](https://pandoc.org/)，用来生成 EPUB。没有 pandoc 时会跳过这一步。
+- macOS 自带的 `afconvert`，或者 `ffmpeg`，用来把录音转成 m4a。
 
 ```bash
 uv run tools/audio.py
@@ -22,7 +26,7 @@ uv run tools/build.py
 ```
 
 - 第一条用本地的 Kokoro 语音模型生成录音，放在 `ebook/audio/`。macOS 上用系统自带的 `afconvert` 转成 m4a，其他系统用 `ffmpeg`。第一次全部生成大约要 20 分钟；以后改了书稿再跑，只会重新生成改动过的句子。
-- 第二条检查书稿格式，然后生成 `ebook/index.html`（网页版）、`ebook/kaikou.apkg`（Anki 卡组）和 `ebook/开口就会问.md`（全书合在一起的 Markdown）。没有先跑第一条也能用，只是网页版会改用设备自带的语音，卡组里也没有录音。
+- 第二条检查书稿格式，然后生成 `ebook/index.html`（网页版）、`ebook/开口就会问.epub`（EPUB）、`ebook/kaikou.apkg`（Anki 卡组）和 `ebook/开口就会问.md`（全书合在一起的 Markdown）。没有先跑第一条也能用，只是网页版会改用设备自带的语音，卡组里也没有录音。
 - 只想检查格式：`uv run tools/build.py check`。
 
 ## 怎么读
@@ -36,6 +40,8 @@ uv run tools/build.py
 
 **Anki**：`kaikou.apkg` 是 [Anki](https://apps.ankiweb.net/)（一款免费的记忆卡片软件）的卡组文件。Windows、macOS 上装 Anki 桌面版，双击这个文件就能导入；Android 上装 AnkiDroid，在应用里选"导入"，再选这个文件。卡片带着同样的自然语音录音。
 
+**EPUB**：`开口就会问.epub` 可以用任何电子书阅读器打开，比如 Android 上的 Google Play 图书、Moon+ Reader，Windows 上的 Calibre 或 Thorium。EPUB 里只有文字，没有点读、跟读和接话练习；练习答案放在可以展开的框里，有的阅读器会直接显示出来。
+
 **音频**：`ebook/audio/` 里是每章的 m4a 音频（跟读版、对话版、接话版），网页版每章开头也有下载按钮；`ebook/audio/clips/` 是网页版和 Anki 用的单句录音。
 
 ## 部署到 GitHub Pages
@@ -43,7 +49,8 @@ uv run tools/build.py
 推送到 GitHub 后：
 
 1. 打开仓库的 Settings → Pages，把 Source 选成 "GitHub Actions"。
-2. 之后每次 `book/` 或 `tools/` 有变化并推送到 `main`，`.github/workflows/pages.yml` 都会重新生成录音和网页版，然后发布。第一次大约要一个小时，因为要录全部句子；模型和录过的句子会被缓存，以后只录改动过的部分。
+2. 之后每次 `book/` 或 `tools/` 有变化并推送到 `main`，`.github/workflows/pages.yml` 都会重新生成录音、网页版、EPUB 和 Anki 卡组，然后发布网页版。第一次大约要一个小时，因为要录全部句子；模型和录过的句子会被缓存，以后只录改动过的部分。
+3. EPUB 和 Anki 卡组还会作为构建产物（artifact）上传：在仓库的 Actions 页面点开某一次运行，最下面的 Artifacts 里有 `kaikou-epub-and-anki`，下载解压就是这两个文件。也可以在 Actions 页面手动运行这个 workflow。
 
 注意：私有仓库要开 GitHub Pages，需要 GitHub Pro 等付费方案，而且网站本身是公开的，任何拿到网址的人都能看。
 
@@ -56,9 +63,9 @@ uv run tools/build.py
 | Kokoro 模型文件（约 350 MB） | 仓库里的 `.cache/kokoro/` | 删除 `.cache/` 文件夹 |
 | 录过的句子（wav，约 430 MB，用来加快下次生成） | 仓库里的 `.cache/kokoro-wav/` | 同上 |
 | 生成结果 | 仓库里的 `ebook/` | 删除 `ebook/` 文件夹 |
-| Python 包：`markdown`、`genanki`，以及 `kokoro-onnx`、`onnxruntime`、`numpy` 等 | uv 的缓存（`uv cache dir` 可以查看位置） | `uv cache clean kokoro-onnx onnxruntime numpy markdown genanki`，或者 `uv cache prune` |
+| Python 包：`markdown`、`genanki`，以及 `kokoro-onnx`、`onnxruntime`、`numpy` 等（完整列表见 `uv.lock`） | 仓库里的 `.venv/`，下载的安装包另存在 uv 的缓存里（`uv cache dir` 可以查看位置） | 删除 `.venv/`；缓存用 `uv cache prune` 清掉不再用的部分 |
 
-`.cache/` 和 `ebook/` 都在 `.gitignore` 里，不会提交。
+`.cache/`、`.venv/` 和 `ebook/` 都在 `.gitignore` 里，不会提交。pandoc、ffmpeg 不是这个项目装的，不用删。
 
 ## 目录结构
 
@@ -68,11 +75,13 @@ book/
   chapters/         正文，00–31
   appendices/       附录，A–J
   STYLE.md          写作约定
+pyproject.toml      Python 依赖（由 uv 管理，版本锁定在 uv.lock）
+REVIEW.md           给审核者（人或 AI）的说明
 tools/
-  build.py          检查书稿，生成网页版、Anki 卡组和合并的 Markdown
+  build.py          检查书稿，生成网页版、EPUB、Anki 卡组和合并的 Markdown
   audio.py          用 Kokoro 生成录音
   template.html     网页版的外壳
-  static/           图标、manifest、service worker
+  static/           图标、manifest、service worker、EPUB 样式
 ```
 
 ## 参考

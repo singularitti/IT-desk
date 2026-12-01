@@ -1,12 +1,10 @@
-# /// script
-# requires-python = ">=3.14"
-# dependencies = ["markdown>=3.5", "genanki>=0.13.1"]
-# ///
 """Build 《开口就会问》 from the Markdown sources in book/.
 
 Usage:
-    uv run tools/build.py            # check + web e-book + combined Markdown + Anki deck
+    uv run tools/build.py            # check + web e-book + combined Markdown + Anki deck + EPUB
     uv run tools/build.py check      # only run the checks
+
+The EPUB needs pandoc on the PATH; without it that step is skipped.
 
 Natural-voice audio is made separately with `uv run tools/audio.py` (Kokoro TTS).
 Run it before this script so the e-book and the Anki deck can pick up the clips.
@@ -19,6 +17,7 @@ import html
 import json
 import re
 import shutil
+import subprocess
 import sys
 from dataclasses import dataclass, field
 from datetime import date
@@ -504,6 +503,65 @@ def build_combined_md(docs: list[Doc]) -> Path:
     return target
 
 
+# ---------------------------------------------------------------- EPUB
+
+def epub_markdown(d: Doc, part: str | None) -> str:
+    """Markdown for pandoc: parts become level-1 headings and everything else moves down a level."""
+    out: list[str] = []
+    if part:
+        out += [f"# {part}", ""]
+    lines = d.text.splitlines()
+    for i, ln in enumerate(lines):
+        if re.match(r"^#{1,5} ", ln):
+            ln = "#" + ln
+        ln = re.sub(r"^- 🔊 ", "- ", ln)
+        ln = ln.replace('<details markdown="1">', "<details>")
+        m = TURN_RE.match(ln)
+        if m:  # show speaker names the way the web book does
+            ln = f"> **{'Alex' if m.group(1) == 'Agent' else (m.group(2) or 'User')}:** {m.group(3)}"
+        out.append(ln)
+        # each dialog turn is its own paragraph inside the quote
+        if m and i + 1 < len(lines) and TURN_RE.match(lines[i + 1]):
+            out.append(">")
+    return "\n".join(out) + "\n"
+
+
+def build_epub(docs: list[Doc]) -> Path | None:
+    pandoc = shutil.which("pandoc")
+    if not pandoc:
+        print("epub: skipped (pandoc not found)")
+        return None
+    work = CACHE / "epub"
+    if work.exists():
+        shutil.rmtree(work)
+    work.mkdir(parents=True)
+    files, current = [], None
+    for n, d in enumerate(docs):
+        part = part_of(d) or None
+        heading = part if part and part != current else None
+        current = part or current
+        if d.kind == "intro":
+            heading = d.title
+            d_text = epub_markdown(d, None)
+            d_text = re.sub(r"^## ", "# ", d_text, count=1, flags=re.M)  # the preface stays a top-level entry
+        else:
+            d_text = epub_markdown(d, heading)
+        f = work / f"{n:02d}.md"
+        f.write_text(d_text, encoding="utf-8")
+        files.append(str(f))
+    target = OUT / f"{TITLE}.epub"
+    cmd = [pandoc, *files, "--from", "markdown", "--to", "epub3", "--output", str(target),
+           "--toc", "--toc-depth=2", "--split-level=2",
+           "--metadata", f"title={TITLE}", "--metadata", f"subtitle={SUBTITLE}",
+           "--metadata", "lang=zh-CN", "--metadata", f"date={date.today().isoformat()}",
+           "--css", str(TOOLS / "static" / "epub.css"),
+           "--epub-cover-image", str(TOOLS / "static" / "icon-512.png")]
+    subprocess.run(cmd, check=True)
+    shutil.rmtree(work)
+    print(f"epub: {target.relative_to(ROOT)}")
+    return target
+
+
 # ---------------------------------------------------------------- Anki
 
 ANKI_CSS = """
@@ -604,6 +662,7 @@ def main() -> None:
     print(f"html: {build_html(docs).relative_to(ROOT)}")
     print(f"md:   {build_combined_md(docs).relative_to(ROOT)}")
     build_anki(docs)
+    build_epub(docs)
 
 
 if __name__ == "__main__":

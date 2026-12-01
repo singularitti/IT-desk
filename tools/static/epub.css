@@ -1,0 +1,16 @@
+/* Styles for the EPUB made by tools/build.py (pandoc). */
+body { font-family: "PingFang SC", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif;
+       line-height: 1.7; }
+h1 { font-size: 1.6em; margin: 1.2em 0 .8em; }
+h2 { font-size: 1.35em; margin: 1.2em 0 .6em; }
+h3 { font-size: 1.15em; margin: 1.4em 0 .5em; }
+h4 { font-size: 1.05em; margin: 1.2em 0 .4em; }
+h5 { font-size: 1em; color: #666; margin: 1em 0 .3em; }
+table { border-collapse: collapse; width: 100%; margin: .8em 0; font-size: .92em; }
+th, td { border: 1px solid #ccc; padding: .3em .5em; vertical-align: top; text-align: left; }
+th { background: #f2f0eb; }
+blockquote { margin: .8em 0; padding: .1em 0 .1em .9em; border-left: 3px solid #1d7a6c; }
+blockquote p { margin: .35em 0; }
+details { margin: .6em 0; padding: .3em .6em; border: 1px dashed #bbb; }
+summary { font-weight: bold; color: #1d7a6c; }
+code { font-family: monospace; font-size: .9em; }

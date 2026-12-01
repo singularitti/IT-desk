@@ -1,7 +1,3 @@
-# /// script
-# requires-python = ">=3.14"
-# dependencies = ["kokoro-onnx>=0.4"]
-# ///
 """Generate the natural-voice audio for 《开口就会问》 with Kokoro TTS.
 
 Output, all in ebook/audio/:

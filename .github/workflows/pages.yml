@@ -1,7 +1,8 @@
 name: Build and deploy the e-book to GitHub Pages
 
 # Nothing in ebook/ is committed: this workflow voices the book with Kokoro,
-# builds the e-book and the Anki deck, and publishes ebook/ to Pages.
+# builds the e-book, the EPUB and the Anki deck, publishes ebook/ to Pages,
+# and uploads the EPUB and the Anki deck as a downloadable workflow artifact.
 
 on:
   push:
@@ -29,8 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - name: Install ffmpeg
-        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+      - name: Install ffmpeg and pandoc
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ffmpeg pandoc
       - name: Restore the voice model and recorded sentences
         uses: actions/cache@v4
         with:
@@ -41,8 +44,16 @@ jobs:
           restore-keys: voices-
       - name: Generate audio
         run: uv run tools/audio.py
-      - name: Build the e-book and Anki deck
+      - name: Build the e-book, EPUB and Anki deck
         run: uv run tools/build.py
+      - name: Upload the EPUB and Anki deck
+        uses: actions/upload-artifact@v4
+        with:
+          name: kaikou-epub-and-anki
+          path: |
+            ebook/*.epub
+            ebook/kaikou.apkg
+          if-no-files-found: error
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
