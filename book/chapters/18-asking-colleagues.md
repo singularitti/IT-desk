@@ -21,11 +21,11 @@
 
 一条升级消息的例子：
 
-> Hi Sam, could you take a look at INC0012345 when you get a chance?
+> Hi Sam, could you take a look at INC0012345 before 2 today? The user has a client call then.
 >
 > User hasn't been able to connect to the VPN since this morning. Error: "Certificate expired." It's just her so far. I've restarted the VPN client and reinstalled it, same error. Her laptop shows the right date and time.
 >
-> Is this something your team can renew remotely? She has a client call at 2, so sooner is better.
+> Is this something your team can renew remotely?
 
 最后一句才是真正的问题："Is this something your team can renew remotely?" 前面的信息让对方不用再追问，直接就能判断。
 
@@ -142,7 +142,7 @@ I've got two urgent ones: an exec's printer issue and a shared drive issue that'
 点评：
 
 - Alex 一开口就说明是哪件事（"about the VPN ticket I sent over"），Sam 马上就对上了。
-- "Is there a workaround I can give her in the meantime?" 和 "What's a realistic time frame…?" 这两个问题，让 Alex 回去能给用户一个完整的答复：现在先用网页版，半小时内修好。
+- "Is there a workaround I can give her in the meantime?" 和 "What's a realistic time frame…?" 得到了两条可以转告用户的信息：现在先用网页版，Sam 预计半小时内推送新证书。收到通知后，用户还得重启，再试一次 VPN。
 - 最后 "Do you need anything else from me or the user?" 避免了来回扯皮。
 
 ## 常见错误

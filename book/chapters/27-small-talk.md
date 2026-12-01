@@ -4,13 +4,13 @@
 
 这种冷场很多人都碰到过。原因很简单：对话里少了"下一个问题"。闲聊的目的本来就不复杂，就是让彼此熟一点；能让闲聊接着往下走的，往往就是一个简单的追问。这一章讲怎么追问，以及闲聊时哪些话题最好别碰。
 
-## 多问一句，对方会更喜欢你
+## 追问让对方知道你在听
 
-哈佛的几位研究者（Huang 等，2017）做过这样的实验：让两个互不认识的人在网上聊天，事先悄悄要求其中一部分人多提问，另一部分人少提问。聊完以后，再请每个人说说有多喜欢刚才的聊天对象。
+Huang 等人（2017）做过这样的实验：让互不认识的人两两在网上聊天，随机安排一部分人多提问，另一部分人少提问。聊完以后，请大家给刚才的聊天对象打个好感分。收到多提问指示的人，平均得分更高。
 
-结果，多提问的人更招对方喜欢，其中起作用最大的是追问，也就是接着对方刚说的话再问下去。研究者还分析了速配约会的对话记录，发现追问多的人，更容易约到第二次见面。有意思的是，参加实验的人事先并没想到这一点，大家普遍以为多说说自己才能给人留下好印象。
+研究者还分析了速配约会的对话。追问越多，对方表示愿意再见一面的可能性越高。这里看的是两者的关系。论文在 2025 年刊登了勘误，主要结论保持不变。论文和勘误见附录 J。
 
-道理不难理解：追问说明你在听，而且对对方说的话感兴趣。当然，问题也不是越多越好。一个接一个地问，像查户口，对方反而会不自在；研究者也提醒，问得太多、太像审问，效果会适得其反。下面几节讲怎么问得自然。
+追问就是接着对方刚说的话再问一句。比如同事说他周末去露营，你可以问他去了哪儿。这样他知道你听进去了，也有机会多说一点。问完先听对方回答，再决定接着问，还是说说自己的经历。
 
 ## 顺着对方的话往下问
 
@@ -74,9 +74,11 @@
 | 午饭 | What are you having for lunch? Have you tried the new place across the street? |
 | 远程会议开头 | How's everyone doing? Where are you calling in from today? |
 | 节假日前后 | Are you doing anything for Thanksgiving? How was the time off? |
-| 同事休假回来 | Welcome back! How was the trip? |
+| 同事休假回来 | Welcome back! How was your time off? |
 
 远程会议开始前那一两分钟，大家常常在等人到齐，聊几句天气很正常："Is it as cold there as it is here?"、"Did everyone survive the snow?"
+
+如果知道同事休假时去了旅行，可以问 "How was the trip?"。正要约对方一起吃午饭时，问 "Have you eaten yet?" 也很自然。
 
 ### 美国同事之间一般不问的话题
 
@@ -84,7 +86,7 @@
 
 - **年龄**：How old are you?
 - **收入和价格**：How much do you make? How much did your house cost?
-- **体重和身材**：Did you gain weight? 就连 "You look thinner." 这种夸人的话，也可能让人尴尬。
+- **体重和身材**：Did you gain weight? 就连 `You look thinner.` 这种看似在夸人的话，也可能让人尴尬。
 - **婚育计划**：When are you getting married? Are you planning to have kids?
 - **宗教和政治**：和不太熟的同事尽量别聊。
 
@@ -96,7 +98,7 @@
 |---|---|---|---|
 | 吃了吗？ | Have you eaten? | 你要请我吃饭？还是担心我没吃饭？ | How's it going? |
 | 你多大了？ | How old are you? | 为什么要问我的年龄？ | 别问。 |
-| 你胖了 / 你瘦了 | You got fat. / You got thin. | 很冒犯，或者很尴尬 | 别说。想夸人可以说 You look great! |
+| 你胖了 / 你瘦了 | You got fat. / You got thin. | 很冒犯，或者很尴尬 | 想夸同事，可以聊聊对方做得好的事，例如 Nice job on that presentation! |
 | 你一个月挣多少？ | How much do you make? | 很冒犯 | 别问。 |
 
 更多类似的例子，在附录 C 里。
@@ -116,7 +118,7 @@
 - 🔊 Pretty quiet. I mostly caught up on sleep. How about you?
 - 🔊 Have you tried the new place across the street?
 - 🔊 Where are you calling in from today?
-- 🔊 Welcome back! How was the trip?
+- 🔊 Welcome back! How was your time off?
 
 ## 练一练
 
@@ -132,7 +134,7 @@
 
 1. Your garden? What are you growing?
 2. Oh, nice! How long is he in town?
-3. Oh, which one? Did you like it?
+3. Oh, did you like it?
 4. A puppy! What kind?
 5. Oh no. Everything okay?
 
@@ -175,13 +177,13 @@
 
 <details markdown="1"><summary>看答案</summary>
 
-1、3、4 最好别问。6 不算冒犯，但容易让人误会，像是要请对方吃饭；想打招呼就说 "How's it going?"。2 和 5 都很自然。
+1、3、4 最好别问。6 适合真要问对方吃过没，比如打算约他吃午饭。想打招呼就说 "How's it going?"。2 和 5 都很自然。
 
 </details>
 
 ## 听一段对话
 
-这一章的对话里，Agent 还是你，名字仍叫 Alex；User 是和你说话的那个人，可能是同事、药剂师，也可能是航空公司的客服。
+这段对话里，你是 Alex（Agent），Ryan 是在茶水间碰见的同事。
 
 #### 对话：周一早上的茶水间（当面）
 
@@ -211,7 +213,7 @@
 - **只回答一个词。** "Good." 说完就没了。多说半句，再问一句 "How about you?"
 - **一连串地问。** "Where did you go? Who did you go with? How long? How much was it?" 像在查户口。每问一个问题，先对回答说点什么（"Oh, fun."、"Nice."），再问下一个。
 - **每个话题都拉回自己身上。** 对方说去了 Denver，你讲了五分钟自己的 Denver 之行。说一句就够了，然后把话题还给对方。
-- **从中文直译。** "Have you eaten?"、"How old are you?" 在美国职场上都不合适。
+- **用 "Have you eaten?" 随口打招呼。** 对方可能以为你在约饭。碰面问声好可以说 "How's it going?"。
 
 ## 上班试试
 
@@ -234,11 +236,11 @@
 | 你试过对面新开的那家吗？ | Have you tried the new place across the street? | Not yet. Is it good? |
 | 你今天在哪儿上线的？（远程会议开头） | Where are you calling in from today? | From home. My kitchen, actually. |
 | 你那边也这么冷吗？ | Is it as cold there as it is here? | Worse. It's snowing again. |
-| 欢迎回来！旅行怎么样？ | Welcome back! How was the trip? | Amazing, but way too short. |
+| 欢迎回来！假过得怎么样？ | Welcome back! How was your time off? | Great. I finally got some rest. |
 | 感恩节有什么安排吗？ | Are you doing anything for Thanksgiving? | Just a small dinner with family. |
 | 结果怎么样？ | How'd it go? | Better than I expected. |
 | 最好玩的是什么？ | What was the best part? | Probably the food. |
 
 ## 小结
 
-闲聊冷场，多半是因为少了"下一个问题"。研究发现，会追问的人更招人喜欢。追问最简单的办法，是接住对方话里的一个词，重复一遍再问。问题可以从事实问到感受，熟一点以后再问故事。说一点自己的，再把话头递回去；别人问你，也多说半句。年龄、收入、体重、婚育、宗教和政治，对同事一般不问。
+闲聊一时接不上，可以挑对方刚说的一个细节，顺着问一句。问题可以从事实问到感受，熟一点以后再问背后的故事。说一点自己的，再把话头递回去；别人问你，也多说半句。年龄、收入、体重、婚育、宗教和政治，对同事一般不问。

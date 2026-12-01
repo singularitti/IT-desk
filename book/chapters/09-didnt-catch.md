@@ -33,7 +33,7 @@
 4. 指出漏掉的部分：Sorry, I didn't catch the part after "Outlook."
 5. 请对方慢一点：Could you say that a little slower for me?
 
-单独说一个 "What?" 会显得很不客气。"Sorry?" 或 "Sorry, come again?"（比较随意）都可以，句尾扬上去。"Pardon?" 也没问题，只是在美国听起来稍微正式一点。
+只说一个 `What?` 有时听着有点冲。"Sorry?" 或 "Sorry, come again?"（比较随意）都可以，句尾可以轻轻扬起来。"Pardon?" 在美国听起来稍微正式一点。
 
 ## 听懂了词，但不懂意思
 
@@ -84,7 +84,7 @@ B 和 D、M 和 N、F 和 S，在电话里很难分清。用 "B as in Bravo" 这
 thirteen 和 thirty、fifteen 和 fifty，在电话里很容易听错。一位一位地确认：
 
 - 🔊 Sorry, was that one-five, or five-zero?
-- 🔊 So that's 4-0-2, 8-1-7, right?
+- 🔊 So that's 4-0, 2-8, 1-7, right?
 - 🔊 Let me read that back. INC 0-0-1-2-3-4-5?
 
 读长串数字时，三四位一组，停顿一下，对方更容易核对。
@@ -146,13 +146,13 @@ thirteen 和 thirty、fifteen 和 fifty，在电话里很容易听错。一位�
 **练习 2：问清楚模糊的说法。** 用 "When you say…, do you mean…?" 问清楚。
 
 1. "Teams is being weird."（你猜是声音有问题，或者整个应用很卡）
-2. "My computer's dead."（你猜是开不了机，或者只是没电了）
+2. "My computer's dead."（你想知道按电源键毫无反应，还是开机后马上又关了）
 3. "The internet is down."（你猜是所有网站都上不去，或者只是某个网站）
 
 <details markdown="1"><summary>参考说法</summary>
 
 1. When you say it's being weird, do you mean the audio, or is the whole app slow?
-2. When you say it's dead, do you mean it won't turn on at all, or is the battery just dead?
+2. When you say it's dead, do you mean it won't turn on at all, or does it turn on and shut right back off?
 3. When you say the internet is down, do you mean all websites, or just one?
 
 </details>
@@ -176,7 +176,7 @@ thirteen 和 thirty、fifteen 和 fifty，在电话里很容易听错。一位�
 #### 对话：语速很快的用户（电话）
 
 > **User (Sarah):** Hi, yeah, so I'm trying to get into the vendor portal and it keeps throwing this weird error and I have a call with them at two so I kind of need it, like, now.
-> **Agent:** Okay, let's get you in before two. Sorry, which portal is it?
+> **Agent:** Got it, your call's at two. Sorry, which portal are you trying to get into?
 > **User (Sarah):** The vendor portal. VendorLink.
 > **Agent:** Got it, VendorLink. And when you say it throws an error, does it happen when you sign in, or after?
 > **User (Sarah):** When I sign in. It says something like "account not provisioned."
@@ -191,7 +191,7 @@ thirteen 和 thirty、fifteen 和 fifty，在电话里很容易听错。一位�
 
 点评：
 
-- Sarah 一口气说了一大段，Alex 没有说 "Can you repeat?"，而是挑出一个关键的信息来问："Sorry, which portal is it?"
+- Sarah 一口气说了一大段，Alex 先确认她两点有会，再问清楚是哪个网站。
 - "Sorry, account not what?" 只问漏掉的那个词，Sarah 直接拼了出来。
 - "Would it be easier to send me a screenshot…?" 把需要精确听写的东西改成截图，又快又准。
 - 名字 O'Connor 在邮箱里通常没有撇号，Alex 用 "all one word?" 确认，Sarah 补了一句 "no apostrophe"。
@@ -221,7 +221,7 @@ thirteen 和 thirty、fifteen 和 fifty，在电话里很容易听错。一位�
 | 是 Bravo 的 B，还是 Delta 的 D？ | Is that B as in Bravo, or D as in Delta? | D as in Delta. |
 | 是横杠还是下划线？ | Is that a dash or an underscore? | An underscore. |
 | 不好意思，是一五，还是五零？ | Sorry, was that one-five, or five-zero? | One-five. Fifteen. |
-| 信号有点断断续续的，能再说一遍吗？ | Sorry, you're breaking up a little. Could you say that again? | Can you hear me now? |
+| 信号有点断断续续的，能再说一遍吗？ | Sorry, you're breaking up a little. Could you say that again? | Sure. I said it only happens when I open Excel. |
 | 能稍微说慢一点吗？我想确认没听错。 | Could you slow down just a little? I want to make sure I get this right. | Oh, sorry. Sure. |
 | 要不要在 Teams 里打字发给我？ | Would it be easier to type it in the Teams chat? | Yeah, I'll send it over. |
 

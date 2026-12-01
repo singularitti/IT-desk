@@ -22,7 +22,7 @@
 
 除了模糊的词，还有几件事值得问一句：做给谁看（"Who's it for?"），有没有可以参考的例子（"Is there an example I can follow?"），自己能做主到什么程度（"Should I check with you before I make any changes, or just go ahead?"）。
 
-手上的事情一多，就要问优先级。别问 "What should I do?"，这个问题太宽，对方得先回想你手上都有什么。把事情列出来再问，对方一句话就能答：
+手上的事情一多，就要问优先级。别问 `What should I do?`，这个问题太宽，对方得先回想你手上都有什么。把事情列出来再问，对方一句话就能答：
 
 - "I've got the laptop setups and the printer tickets. Which one should I tackle first?"
 - "If I can't finish both today, which one can wait?"
@@ -156,7 +156,7 @@ I've got the new hire laptops for Monday, the printer tickets, and the VPN artic
 > **Agent:** Sure. When you say ASAP, do you mean today, or this week?
 > **User (Sarah):** Ideally by Friday. There's a report on Monday.
 > **Agent:** Got it. And when you say cleaned up, do you want me to fix them all, or close the ones that are already resolved?
-> **User (Sarah):** Close the old ones, and fix what you can. Escalate the rest.
+> **User (Sarah):** Close the ones we know are resolved. Fix what you can and escalate the rest.
 > **Agent:** Okay. Should I check with you before I close anything, or just go ahead?
 > **User (Sarah):** Just go ahead. If you're not sure about one, ask Raj.
 > **Agent:** Will do. One more thing. I'm also doing the laptop setups for the new hires. If I can't finish both, which one should come first?
@@ -168,7 +168,7 @@ I've got the new hire laptops for Monday, the printer tickets, and the VPN artic
 
 - Sarah 一句话里有两个模糊的词："ASAP" 和 "cleaned up"。Alex 用 "When you say…, do you mean…?" 各问了一次，每次都给了两个选项，Sarah 很好回答。
 - "Should I check with you before I close anything, or just go ahead?" 问清楚自己能做主到什么程度，省得后面一件件去请示。
-- 手上有两件事，Alex 没有问 "What should I do?"，她把两件事都说了出来，再问哪个先做。最后用句尾问把整个安排确认了一遍。
+- 手上有两件事，光问 `What should I do?` 太笼统。Alex 把两件事都说了出来，再问哪个先做。最后用句尾问把整个安排确认了一遍。
 
 #### 对话：开会时插一句（Teams 会议）
 
@@ -193,8 +193,8 @@ I've got the new hire laptops for Monday, the printer tickets, and the VPN artic
 
 - **领导交代的事没听明白，不好意思问，回去自己猜。** 问清楚是认真负责的表现，用 "When you say…, do you mean…?" 就行。
 - **只说 "I don't understand."** 对方不知道你哪里没懂，只好从头再讲一遍。指出是哪个词、哪件事没明白。
-- **问优先级时说 "What should I do?"** 这个问题太宽。把手上的事列出来，再问 "Which one should I tackle first?"
-- **开会时直接打断，或者说 "Wait, wait."** 等对方停顿一下，先说 "Sorry to jump in…"
+- **问优先级时说 `What should I do?`** 这个问题太宽。把手上的事列出来，再问 "Which one should I tackle first?"
+- **开会时直接打断，或者说 `Wait, wait.`** 等对方停顿一下，先说 "Sorry to jump in…"
 - **要反馈时只问 "How did I do?"** 对方多半只会说 "Good!"。问具体一点，比如 "Was my explanation clear enough, or too technical?"
 
 ## 上班试试

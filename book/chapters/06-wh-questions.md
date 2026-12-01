@@ -2,7 +2,7 @@
 
 中文的疑问词很老实，原来的词在哪儿，它就待在哪儿："你**昨天**存的"变成"你**什么时候**存的"，"你存在**桌面**上"变成"你存在**哪儿**了"。
 
-英语的疑问词要挪到句首，后面还得跟一个助动词：
+英语的直接问句通常把疑问词放到句首。像下面两句，主语还是 you，就要在它前面放 did：
 
 - 🔊 When did you save it?
 - 🔊 Where did you save it?
@@ -11,7 +11,7 @@
 
 ## 疑问词，加上助动词
 
-疑问词问句的骨架是：**疑问词 + 助动词 + 主语 + 动词**。助动词怎么选，和第 4、5 章讲的一样：看是现在、平时、过去，还是到现在为止。
+问时间、地点，或问动作涉及谁、什么东西时，原来的主语还在。常用语序是 **疑问词 + 助动词 + 主语**，比如 "Where did you save it?"。句子里已有 be、表示完成的 have 或 can 这类情态助动词，就把它移到主语前面，比如 "Where are you working?"、"What have you tried?"、"What can you see?"。只有普通动词时才借 do、does 或 did。
 
 | 疑问词 | 例句 |
 |---|---|
@@ -26,7 +26,7 @@
 
 ## What 和 Which 后面可以直接跟名词
 
-服务台上很多问题，问的是"哪个版本""哪种报错""哪台电脑"。这时 what 和 which 后面直接跟名词，再接助动词：
+服务台上很多问题，问的是"哪个版本""哪种报错""哪台电脑"。what 和 which 可以带着后面的名词一起放到句首：
 
 - 🔊 What version of Windows are you on?
 - 🔊 What kind of error are you getting?
@@ -44,13 +44,13 @@ how 后面加一个词，就能问出一大类问题：
 - 🔊 How often does it happen?（多久出现一次？）
 - 🔊 How many people are affected?（影响了多少人？）
 - 🔊 How much space is left on the drive?（硬盘还剩多少空间？）
-- 🔊 How long ago did you change your password?（你多久之前改的密码？）
+- 🔊 How long ago did you change your password?（您是多久以前改的密码？）
 
-这里面最难的是 "How long has it been doing that?"，用的是现在完成进行时，说起来很拗口。有个省事的办法：改问 **"When did it start?"**。意思差不多，而且只用到最简单的 did。
+想知道情况持续了多久，用 "How long has it been doing that?"，可以答 "For two days."。只需要知道开始的时间，就问 "When did it start?"，可以答 "On Monday."。"How long ago did it start?" 也问开始的时间，回答可以是 "Two days ago."。
 
 ## 问"什么出了事""谁遇到了"：不用加 do
 
-有一类问句不需要助动词：疑问词本身就是做事或出事的那一方。
+疑问词本身是主语时，按主语在前的语序说。普通动词直接跟在主语后面，比如 "What happened?"。句子原本有 be、表示完成的 have 或情态助动词，也照样保留在主语后面，比如 "Who else is having this problem?"、"Who else has seen it?"、"Who can help?"。
 
 - 🔊 What happened?（发生了什么？）
 - 🔊 What changed?（什么变了？）
@@ -92,7 +92,7 @@ why 本身没有问题，但 "Why did you…?" 用在用户身上，很容易听
 | Why didn't you restart it? | Have you had a chance to restart it? |
 | Why didn't you tell us sooner? | When did you first notice it? |
 
-"How come…?" 很好用：后面直接跟陈述句的语序，不用倒装。"How come it's not syncing?" 比 "Why isn't it syncing?" 好说，语气也更随和。
+"How come…?" 后面直接跟陈述句的语序。"How come it's not syncing?" 是个口语问法，语气还要看你在问什么、怎么说。
 
 问电脑或系统为什么会这样，用 why 没什么问题："Why is it doing that?"
 
@@ -211,8 +211,8 @@ why 本身没有问题，但 "Why did you…?" 用在用户身上，很容易听
 
 ## 常见错误
 
-- **What you are doing?** 疑问词后面要倒装：What are you doing?
-- **What did happen?** 应该是 What happened?
+- **What you are doing?** 这里主语是 you，直接问时把 are 移到 you 前面：What are you doing?
+- **平常询问时说 "What did happen?"。** 用 "What happened?" 就好。重读 did 可以表示强调，比如对方解释了没发生什么，你想问到底发生了什么。
 - **Which account did you sign in?** 漏了介词：Which account did you sign in with?
 - **How long you have this problem?** 应该是 How long have you had this problem?，或者更简单的 When did it start?
 - **Why you didn't restart?** 语序错了，而且语气冲。可以问 Have you had a chance to restart it?
@@ -242,4 +242,4 @@ why 本身没有问题，但 "Why did you…?" 用在用户身上，很容易听
 
 ## 小结
 
-疑问词问句的骨架是"疑问词 + 助动词 + 主语 + 动词"，把疑问词和助动词连成一块来记最省事。what 和 which 后面可以直接跟名词；how 后面加 long、often、many，能问出一大类问题，"How long has it been…" 太拗口时就改问 "When did it start?"。疑问词本身是出事或做事的一方时，不加 do，比如 "What happened?"。介词留在句尾。对人别轻易问 "Why did you…"，换成 "What were you trying to do…" 或 "How come…"。
+先看疑问词是不是主语。问主语时，按主语在前的语序说，比如 "What happened?" 或 "Who can help?"。原来的主语还在时，把已有的助动词移到主语前面。只有普通动词时，借 do、does 或 did。问持续多久用 "How long…"，问开始的时间用 "When did it start?"。

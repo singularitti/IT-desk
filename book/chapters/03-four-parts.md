@@ -49,7 +49,7 @@
 - 🔊 Sorry to jump in.
 - 🔊 Sorry, before you go on,
 
-一次用一句就够了。垫话堆太多（"Okay, so, um, actually, let me ask you, so…"）会显得你没想好。另外，每次都说同一句 "Okay" 也有点单调，换着用。
+一次用一句就够了。垫话堆太多（`Okay, so, um, actually, let me ask you, so…`）会显得你没想好。另外，每次都说同一句 "Okay" 也有点单调，换着用。
 
 ## 开头：背熟这十几个
 
@@ -67,7 +67,7 @@
 | 做某件事时会怎样 | What happens when… |
 | 是哪一个 | Which… |
 
-背的时候，把每个开头当成一个词来读，不要一个词一个词地蹦。母语者说 "Did you" 时，听起来像 "didja"；"Could you" 像 "couldja"；"What happens when" 几乎连成一串。第 10 章会专门讲这种连读，现在先跟着音频模仿。
+背的时候，可以把开头几个词连起来读。口语里的 "Did you" 有时听起来像 `didja`，"Could you" 有时像 `couldja`。第 10 章会专门讲这种连读。
 
 ## 收尾：可加可不加
 
@@ -81,32 +81,32 @@
 
 ## 三种问法
 
-同一个意思，英语一般有三种问法。
+下面三种问法可以用在同一件事上。直接问和委婉问可以用来收集信息。已经有线索时，可以用句尾问来确认。
 
 | 想问的意思 | 直接问 | 委婉问 | 句尾问 |
 |---|---|---|---|
-| 他是不是连着 VPN | Are you on the VPN? | Could you check if you're on the VPN? | You're on the VPN, right? |
+| 他是不是连着 VPN | Are you on the VPN? | Could you tell me if you're on the VPN? | You're on the VPN, right? |
 | 什么时候开始的 | When did it start? | Do you remember when it started? | It started this morning, right? |
 | 报错写的什么 | What does the error say? | Can you tell me what the error says? | It says "Access denied," right? |
 
 三种问法各有用处：
 
-- **直接问**最快，服务台上大多数时候用它。缺点是要倒装，卡住多半卡在这里。
+- **直接问**最快，服务台上大多数时候用它。直接问常常要倒装，卡住多半卡在这里。疑问词本身是主语时，按原来的顺序说，例如 "Who called?"。
 - **委婉问**用 "Do you know if…"、"Can you tell me…" 开头，后面接陈述句的语序，不用倒装。语气更客气，也适合对方可能不知道答案的时候。第 7 章细讲。
 - **句尾问**就是陈述句加 ", right?"，或者把句尾扬上去。你心里已经有猜测、只想让对方确认的时候最好用，而且完全不用倒装。还有一种给对方选项的问法 "Is it A or B?"，前半句要倒装，但后半句很短，对方也好回答。第 8 章细讲这两种。
 
 ## 卡壳时换个简单问法
 
-话说到一半，语法乱了，怎么办？别停下来，也别从头再来，直接换一种更简单的问法。下面这几种，从上往下，要想的语法越来越少：
+话说到一半，语法乱了，可以改问一个短一点的问题。比如你想知道报错写了什么，可以这样问：
 
 1. 直接问：What does the error message say?
-2. 二选一：Is it an error message, or does it just freeze?
-3. 陈述句加 right?：There's an error message, right?
-4. 只说关键词：Sorry, the error message?
+2. 说到一半卡住了，就改问：What's the message?
+
+如果你听见对方提到了 "Access denied"，可以复述确认："It says 'Access denied,' right?" 还没听清具体哪几个词，可以只问那一部分："Sorry, it says what?"
 
 实际说起来大概是这样：
 
-- 🔊 What does the… sorry, is it an error message, or does it just freeze?
+- 🔊 Can you tell me what the… sorry, what's the message?
 
 母语者自己说话也经常这样中途改口，对方不会觉得奇怪。真正让对话变尴尬的，是停在那里好几秒不出声。
 
@@ -147,29 +147,29 @@
 
 </details>
 
-**练习 2：同一个意思，三种问法。** 每个意思分别用直接问、委婉问、句尾问说一遍。
+**练习 2：先收集信息，再确认。** 每题先练直接问和委婉问，然后用括号里的线索练句尾问。
 
-1. 问他是不是在家办公
-2. 问他电脑型号是什么
+1. 问他是不是在家办公（他刚说他今天在家）
+2. 问他笔记本电脑的型号（工单里写的是 Latitude 5450）
 
 <details markdown="1"><summary>看答案</summary>
 
-1. 直接问：Are you working from home today?　委婉问：Do you know if… 这里不太合适，因为对方肯定知道自己在哪儿。更自然的是直接问或句尾问。句尾问：You're working from home today, right?
-2. 直接问：What model is your laptop?　委婉问：Do you know what model your laptop is?　句尾问：It's a Dell, right?
+1. 直接问：Are you working from home today?　委婉问：Could you tell me if you're working from home today?　句尾问：You're working from home today, right?
+2. 直接问：What model is your laptop?　委婉问：Do you know what model your laptop is?　句尾问：It's a Latitude 5450, right?
 
-可以看出，委婉问里的 "Do you know…" 只适合对方可能不知道答案的问题。
+第 1 题在电话里直接问就很自然。第 2 题的 "Do you know…" 给了对方一句"我不清楚"的空间。Dell 是品牌，Latitude 5450 是型号。
 
 </details>
 
-**练习 3：卡壳时换个简单问法。** 下面每个意思，按"直接问 → 二选一 → 陈述句加 right? → 只说关键词"准备四种说法，从上往下说一遍，再从下往上说一遍。
+**练习 3：卡壳时换个简单问法。** 每题先直接问，再用短一点的句子问同一件事。如果有线索，也练一句确认。
 
 1. 问他用的是哪个浏览器
 2. 问他是不是每次都这样
 
 <details markdown="1"><summary>参考说法</summary>
 
-1. Which browser are you using? → Is it Chrome or Edge? → You're on Chrome, right? → Sorry, the browser?
-2. Does it happen every time? → Is it every time, or just sometimes? → It happens every time, right? → Every time?
+1. Which browser are you using? → Which browser?（如果他说图标外圈是红、黄、绿三种颜色，可以确认：You're using Chrome, right?）
+2. Does it happen every time? → Every time or just sometimes?（如果他说一次也没成功，可以确认：It happens every time, right?）
 
 </details>
 
@@ -197,8 +197,8 @@
 
 ## 常见错误
 
-- **垫话堆太多。** "Okay, so, um, actually, let me ask you, so… did you restart it?" 一句垫话就够了。
-- **用 "Listen," 或 "Look," 当垫话。** 这两个词在英语里常带着"你听我说"的不耐烦，对用户别用。
+- **垫话堆太多。** `Okay, so, um, actually, let me ask you, so… did you restart it?` 一句垫话就够了。
+- **用 `Listen,` 或 `Look,` 当垫话。** 这两个词在英语里常带着"你听我说"的不耐烦，对用户别用。
 - **每句都加 ", right?"** 偶尔用很自然，句句都用，对方会觉得你在引导他的回答，也会显得你什么都不确定。
 
 ## 上班试试
@@ -216,10 +216,10 @@
 | 那您点"发送"的时候会怎么样？ | Gotcha. What happens when you click Send? | It just sits in the Outbox. |
 | 我问一下：您现在到底能不能上网？ | Let me ask you this. Can you get online at all? | No, nothing loads. |
 | 还有一件事：您最近改过密码吗？ | One more thing. Have you changed your password recently? | Yeah, last Friday. |
-| 您是不是每次都这样？（二选一） | Is it every time, or just sometimes? | Just sometimes. |
+| 您是每次都遇到这个问题，还是偶尔才遇到？（二选一） | Is it every time, or just sometimes? | Just sometimes. |
 | 您用的是 Chrome 吧？（句尾问） | You're on Chrome, right? | No, Edge actually. |
 | 您能帮我点一下那个齿轮图标吗？ | Can you click the gear icon for me? | Okay, done. |
 
 ## 小结
 
-一个问句可以拆成垫话、开头、正题、收尾四段。垫话和收尾是固定说法，正题就是陈述句的后半截，真正要动脑子的只有开头，而开头翻来覆去就是那十几个，完全可以背熟。同一个意思有直接问、委婉问、句尾问三种问法；说到一半卡住了，就换一种更简单的，别停下来。
+一个问句可以拆成垫话、开头、正题、收尾四段。把常用的开头练熟，现场就能多留一点注意力给你要问的内容。直接问和委婉问都能收集信息，有线索时可以用句尾问确认。说到一半卡住了，就换一个短一点的问法。

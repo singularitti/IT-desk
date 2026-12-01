@@ -2,7 +2,7 @@
 
 "Are you connected to the VPN?" "Yes." 十分钟以后你发现，他根本没连上，只是打开了 VPN 软件而已。
 
-用户不是在骗你。你问的是一个需要判断的问题，而判断需要知识。他觉得自己连上了，就回答 yes。如果换个问法，问他看到了什么，"在屏幕右下角的时钟旁边，有没有一个带小锁的图标？"，他不需要懂 VPN，只要看一眼就能如实回答。
+打开 VPN 软件和连上 VPN 容易弄混。可以请用户打开 VPN 软件，直接把显示的状态念给你听，比如 "Connected" 或 "Disconnected"。
 
 这一章讲怎么把问题问成用户看得见、答得准的样子，以及怎么一步步带着用户操作。
 
@@ -10,9 +10,9 @@
 
 | 需要判断的问题 | 改成问他看到了什么 |
 |---|---|
-| Are you connected to the VPN? | Next to the clock, do you see a little icon with a lock on it? |
+| Are you connected to the VPN? | What status does your VPN app show right now? |
 | Is the cable plugged in properly? | Can you follow the cable from the back of the monitor and tell me where it ends up? |
-| Are you on the latest version? | In Outlook, can you click File, then Office Account, and read me the version number? |
+| Are you on the latest version? | In classic Outlook, can you click File, then Office Account, and read me the version number? |
 | Is your laptop charging? | Is there a little light on the side of the laptop? What color is it? |
 | Did it install correctly? | Do you see the app's icon on your Start menu now? |
 
@@ -48,7 +48,7 @@
 
 ## 一步一步带着做
 
-指导用户操作时，最常见的错误是一口气说好几步："Open Settings, go to Network, click VPN, and turn it off and on again." 用户只记得住第一步，后面全乱了。
+指导用户操作时，最常见的错误是一口气说好几步：`Open Settings, go to Network, click VPN, and turn it off and on again.` 用户只记得住第一步，后面全乱了。
 
 **一次只说一步，等对方做完再说下一步：**
 
@@ -78,7 +78,7 @@
 内容太长，或者用户读起来吃力时，请他截图：
 
 - 🔊 It might be easier to send me a screenshot. Can you press the Windows key, Shift, and S at the same time?
-- 🔊 Then drag a box around the message, and paste it into our Teams chat.
+- 🔊 Capture just the error message. Please hide any sensitive information before pasting it into our Teams chat.
 
 ## 远程连接前先征得同意
 
@@ -88,7 +88,10 @@
 - 🔊 You'll see a pop-up asking for permission. Can you click "Allow"?
 - 🔊 If you have anything personal open, feel free to close it first.
 - 🔊 I'm going to take control of your mouse for a minute. Is that okay?
+- 🔊 I'll pause screen sharing while you sign in. Let me know when you're done.
 - 🔊 Okay, I'm all done. I've disconnected now.
+
+用户要输密码或验证码时，先暂停屏幕共享或断开远程会话，让用户自己操作。
 
 最后一句也很重要：结束时告诉对方你已经断开了，他会更放心。
 
@@ -116,7 +119,7 @@
 
 - 🔊 Next to the clock, do you see a little icon with a lock on it?
 - 🔊 Can you follow the cable from the back of the monitor and tell me where it ends up?
-- 🔊 In Outlook, can you click File, then Office Account, and read me the version number?
+- 🔊 In classic Outlook, can you click File, then Office Account, and read me the version number?
 - 🔊 Do you see a little gear icon in the top-right corner?
 - 🔊 First, can you click the Windows icon at the bottom of the screen?
 - 🔊 Let me know when you see the menu.
@@ -140,7 +143,7 @@
 <details markdown="1"><summary>参考说法</summary>
 
 1. In the bottom-right corner, next to the clock, what does the Wi-Fi icon look like? Is there a little X or a globe on it?
-2. Do you see a little cloud icon near the clock? Is it blue, or does it have a red X?
+2. Can you click the OneDrive cloud next to the clock? What status does it show?
 3. Is there any light on the front of the printer? What color is it, and is it blinking?
 4. If you click the Windows icon, then the power icon, does it say "Update and restart," or just "Restart"?
 
@@ -148,16 +151,18 @@
 
 **练习 2：一步一步说。** 下面是一句一口气说完的操作指示，拆成一次一步，每步后面加一句确认。
 
-> Open Outlook, click File, go to Account Settings, choose your account, and click Repair.
+> Open classic Outlook, click File, choose Account Settings, then Account Settings again. Select your account and click Repair if you see it.
 
 <details markdown="1"><summary>参考说法</summary>
 
-- First, can you open Outlook for me? Let me know when it's open.
+- First, can you open classic Outlook for me? Let me know when it's open.
 - Great. Do you see "File" in the top-left corner? Can you click on it?
-- Now you should see "Account Settings." Can you click that?
-- A small window will pop up with your email address in it. Do you see it?
-- Can you click your email address, and then the "Repair" button?
+- Now do you see the "Account Settings" button? Can you click it?
+- In the menu, click "Account Settings" again. Do you see your email address in the window?
+- Select your email address. Do you see a "Repair" button? If so, could you click it?
 - What do you see now?
+
+经典版 Outlook 的某些账号或配置不会显示 "Repair"。
 
 </details>
 
@@ -181,7 +186,9 @@ Please don't tell me your password. Just type it in yourself. And just so you kn
 > **User (Tom):** Okay, more icons popped up.
 > **Agent:** Great. Is there one that looks like a globe or a shield?
 > **User (Tom):** Yeah, a gray shield.
-> **Agent:** Perfect, that's the VPN. Can you click on it?
+> **Agent:** Can you hover over it? Does it show the name of our VPN app?
+> **User (Tom):** Yeah, that's the one.
+> **Agent:** Go ahead and open it. What status does it show?
 > **User (Tom):** It opened a little window. It says "Disconnected."
 > **Agent:** Okay, that explains it. You should see a blue button that says "Connect." Can you click that?
 > **User (Tom):** Done. Now it's asking for my password.
@@ -191,7 +198,7 @@ Please don't tell me your password. Just type it in yourself. And just so you kn
 
 点评：
 
-- Alex 没有问 "Are you connected to the VPN?"，而是直接请 Tom 看屏幕。一看就知道是 "Disconnected"。
+- Alex 请 Tom 先核对图标对应的软件，再念出 VPN 软件里显示的状态："Disconnected"。
 - Alex 每次只说一步，每一步都等 Tom 回应。
 - "You should see a blue button that says 'Connect.'" 提前告诉对方会看到什么，Tom 很容易就找到了。
 - 要输入密码时，Alex 明确说 "type it in yourself. You don't need to tell me."
@@ -200,7 +207,7 @@ Please don't tell me your password. Just type it in yourself. And just so you kn
 
 - **用 IT 术语描述位置。** "Open your system tray." 很多用户听不懂。说 "the little arrow next to the clock"。
 - **一口气说好几步。** 一次一步，等对方回应。
-- **问 "Do you understand?"** 听起来像在考对方。改成 "What do you see now?" 或者 "Are you seeing the same thing I'm describing?"
+- **问 `Do you understand?`** 听起来像在考对方。改成 "What do you see now?" 或者 "Are you seeing the same thing I'm describing?"
 - **用户说"做过了"，就直接质疑 "Are you sure?"** 改成 "Let's do it together, just to be sure."
 - **让用户把密码或验证码念给你。** 任何时候都不要。
 
@@ -214,7 +221,7 @@ Please don't tell me your password. Just type it in yourself. And just so you kn
 |---|---|---|
 | 时钟旁边有没有一个带小锁的图标？ | Next to the clock, do you see a little icon with a lock on it? | Yeah, there's a gray one. |
 | 能顺着显示器后面的线看看它接到哪儿了吗？ | Can you follow the cable from the back of the monitor and tell me where it ends up? | It goes into the dock. |
-| 能在 Outlook 里点"文件"，再点"Office 帐户"，把版本号念给我吗？ | In Outlook, can you click File, then Office Account, and read me the version number? | It says Version 2410. |
+| 能在经典版 Outlook 里点"文件"，再点"Office 帐户"，把版本号念给我吗？ | In classic Outlook, can you click File, then Office Account, and read me the version number? | It says Version 2410. |
 | 右上角有没有一个小齿轮图标？ | Do you see a little gear icon in the top-right corner? | Yes, I see it. |
 | 先点一下屏幕底部的 Windows 图标好吗？ | First, can you click the Windows icon at the bottom of the screen? | Okay, the menu's open. |
 | 看到菜单了就告诉我。 | Let me know when you see the menu. | Okay, I see it. |

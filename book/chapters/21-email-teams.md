@@ -87,7 +87,7 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 - 🔊 Which mailbox or calendar do you need?（S：哪个邮箱或日历）
 - 🔊 Is it a shared mailbox, like a team inbox, or a person's calendar?（S：是共享邮箱，还是某个人的日历）
 - 🔊 What do you need to do with it? Read it, send from it, or manage meetings?（要什么权限）
-- 🔊 Should you be able to see private meetings, or just the regular ones?（权限的细节）
+- 🔊 Do you need to accept and decline meetings on her behalf?（是否需要代她接受或拒绝会议）
 - 🔊 Did you have access to it before?（C：以前有过权限吗）
 - 🔊 Does anyone else on your team already have access?（P：同事有没有权限）
 - 🔊 Who can approve this?（谁来批准）
@@ -102,9 +102,9 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 > **User (Linda):** Hi! I'm the new assistant for Ms. Garcia, and I need to manage her calendar.
 > **Agent:** Welcome! Happy to help with that. Just so I set up the right thing, do you need to manage her calendar only, or her email too?
 > **User (Linda):** Mostly the calendar. Accepting meetings, booking rooms, that kind of thing.
-> **Agent:** Got it. Should you be able to see the details of her private meetings, or just the regular ones?
-> **User (Linda):** Hmm, good question. I'm not sure. Probably just the regular ones.
-> **Agent:** No problem, that's something Ms. Garcia can decide. Since it's her calendar, we'll need her approval. Is she in the office today?
+> **Agent:** Got it. Do you need to accept and decline meetings on her behalf?
+> **User (Linda):** Yes, for her regular meetings. She's handling her private appointments herself.
+> **Agent:** Okay. We'll ask her to approve delegate access without private items. Is she in the office today?
 > **User (Linda):** She's traveling until Thursday.
 > **Agent:** Okay. Could she reply to an email from me, or is there someone else who approves this for her?
 > **User (Linda):** She checks email on her phone. She'll reply.
@@ -112,12 +112,12 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 > **User (Linda):** She asked me to set up meetings for next week, so ideally today.
 > **Agent:** Understood. So just to confirm, you need to manage Ms. Garcia's calendar, without private items, and she'll approve by email, right?
 > **User (Linda):** That's right.
-> **Agent:** Great. I'll email her now and copy you. Once she says yes, her calendar should show up in your Outlook within an hour or so.
+> **Agent:** Great. I'll email her now and copy you. Once she approves, I'll let you know how to open her calendar in Outlook.
 
 点评：
 
 - 先问清楚要什么：只管日历，还是邮件也要管。权限只开需要的那一部分。
-- "Should you be able to see the details of her private meetings…?" 这种问题，用户自己可能根本没想过。Alex 没有替她做决定，而是交给日历的主人来定。
+- "Do you need to accept and decline meetings on her behalf?" 问清楚工作需要再申请委托权限。这次申请只覆盖日常会议。
 - 别人的邮箱和日历，要本人或负责人批准。"Could she reply to an email from me, or is there someone else who approves this for her?" 是委婉问加二选一，给了对方两条路。
 - 结尾的复述把三件事一次说清：管谁的日历、权限范围、谁来批准。
 
@@ -145,9 +145,9 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 
 > Hi Ms. Garcia,
 >
-> Linda Chen has asked for access to manage your calendar, including accepting meetings and booking rooms. She won't be able to see your private meetings unless you'd like her to.
+> Linda has asked for delegate access to manage your calendar, including accepting meetings and booking rooms. The request excludes details of items marked private.
 >
-> Could you reply to confirm you approve this access? If you'd also like her to see private meetings, just let me know.
+> Could you reply to confirm you approve this access?
 >
 > Thanks,
 >
@@ -160,7 +160,7 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 ### 按这个顺序问
 
 - 🔊 Is it audio, video, or screen sharing?（S：是声音、视频，还是共享屏幕）
-- 🔊 Can you hear them, or is it just that they can't hear you?（S：谁听不到谁）
+- 🔊 Can you hear the others? Can they hear you?（S：分别确认两边的声音）
 - 🔊 Is the microphone icon at the top of the meeting crossed out?（让用户描述他看到的：先排除静音）
 - 🔊 Are you using a headset, or the laptop's built-in mic?（P：用的什么设备）
 - 🔊 Did you plug in anything new recently, like a headset or a dock?（C：最近换了什么设备）
@@ -175,13 +175,13 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 #### 对话：开会时别人听不到我（电话，用户正在开 Teams 会）
 
 > **User (Grace):** Alex, help! I'm in a meeting, and nobody can hear me.
-> **Agent:** Okay, let's get you sorted fast. Can you hear them, or is it just that they can't hear you?
+> **Agent:** Okay. They can't hear you. Can you hear them?
 > **User (Grace):** I can hear them fine. They just can't hear me.
 > **Agent:** Got it. Is the microphone icon at the top of the meeting crossed out?
 > **User (Grace):** No, it's not crossed out.
 > **Agent:** Okay. Are you using a headset, or the laptop's built-in mic?
 > **User (Grace):** A headset. I just got a new one yesterday.
-> **Agent:** That might be it. Can you click the three dots at the top of the meeting, then Settings, then Devices? What does it say under Microphone?
+> **Agent:** That might be it. Can you click the down arrow next to Mic in the meeting controls? What device is selected under Microphone?
 > **User (Grace):** It says… "Jabra Speak." That's my old speakerphone.
 > **Agent:** There we go. Can you click that and pick your new headset from the list?
 > **User (Grace):** Okay, done. Hello? … They say they can hear me now!
@@ -189,7 +189,7 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 
 点评：
 
-- 用户正在开会，非常着急。Alex 的第一句就是二选一，几秒钟之内就缩小到"对方听不到我"这一种情况。
+- 用户正在开会，非常着急。Alex 先确认别人听不到她，再问她能不能听到别人。两边的声音分别问，很快就知道该查麦克风还是也要查扬声器。
 - 先排除最简单的原因：Teams 里是不是静音了。问的是 "Is the microphone icon… crossed out?"，用户看一眼就能回答。
 - "What does it say under Microphone?" 请用户念出屏幕上的字，比问 "Is the right device selected?" 可靠得多。用户觉得"选对了"，不代表真的选对了。
 - 新耳机就是"最近的变化"（C），这种问题十有八九和它有关。
@@ -199,7 +199,7 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 | 中文意思 | 基础 | 自然 | 得体 |
 |---|---|---|---|
 | 问是哪方面的问题 | Audio or video? | Is it audio, video, or screen sharing? | Could you tell me whether the issue is with audio, video, or screen sharing? |
-| 问是谁听不到谁 | Who can't hear? | Can you hear them, or is it just that they can't hear you? | Are you able to hear the others, or is it only that they can't hear you? |
+| 问用户自己能不能听到别人 | Can you hear them? | Can you hear the others okay? | Are you able to hear the other people in the meeting? |
 | 问用的是什么麦克风 | Headset? | Are you using a headset, or the laptop's built-in mic? | Which microphone are you using at the moment, a headset or the built-in one? |
 | 请他念出设置里的麦克风 | Which mic? | What does it say under Microphone? | Could you tell me which device is listed under Microphone in your settings? |
 
@@ -210,15 +210,15 @@ Outlook 和 Teams 是大家一上班就打开、一直开到下班的软件。�
 | "They can't hear me." | 他们听不到我 | Can you hear them okay? |
 | "I sound like a robot." | 我的声音断断续续的，像机器人 | Are you on Wi-Fi? Does it get better if you turn off your video? |
 | "My screen share is just black." | 共享出去是黑屏 | Are you sharing your whole screen, or just one window? |
-| "The share button's grayed out." | 共享按钮是灰的 | Are you the organizer, or a guest in someone else's meeting? |
+| "The share button's grayed out." | 共享按钮是灰的 | Are you a presenter in this meeting? The organizer can check who has permission to share. |
 
 ### 换成 Teams 或邮件
 
 用户正在开会、没法打电话时，会在 Teams 里打字找你。问题要短，步骤要一条一条给：
 
-> Alex: Hi Grace, I can help. Can you hear the others, or is it just that they can't hear you?
+> Alex: Hi Grace, I can help. Can you hear the others okay?
 >
-> Alex: Got it. In the meeting window, click the three dots at the top, then Settings, then Devices. What does it say under Microphone?
+> Alex: Got it. Click the down arrow next to Mic in the meeting controls. What device is selected under Microphone?
 >
 > Alex: That's your old speakerphone. Click it and choose your new headset.
 >
@@ -292,11 +292,11 @@ So just to confirm, you need to manage Ms. Garcia's calendar, without private it
 | 是所有邮件，还是只有带附件的？ | Is it every email, or just the ones with attachments? | Just the ones with big attachments. |
 | 您需要哪个邮箱或日历？ | Which mailbox or calendar do you need? | My manager's calendar. |
 | 只要她的日历，还是邮件也要？ | Do you need her calendar only, or her email too? | Just the calendar. |
-| 您需要能看到私人会议的内容吗，还是只看普通会议？ | Should you be able to see private meetings, or just the regular ones? | Just the regular ones, I think. |
+| 您需要代她接受或拒绝会议吗？ | Do you need to accept and decline meetings on her behalf? | Yes, for her regular meetings. |
 | 这个谁能批准？ | Who can approve this? | My manager can. |
 | 您什么时候要用？ | When do you need it by? | Ideally today. |
 | 是声音、视频，还是共享屏幕的问题？ | Is it audio, video, or screen sharing? | Audio. Nobody can hear me. |
-| 您能听到他们，只是他们听不到您吗？ | Can you hear them, or is it just that they can't hear you? | I can hear them fine. |
+| 您能听到其他人吗？他们能听到您吗？ | Can you hear the others? Can they hear you? | I can hear them fine, but they can't hear me. |
 | 会议上方的麦克风图标有没有被划掉？ | Is the microphone icon at the top of the meeting crossed out? | No, it's not. |
 | 您用的是耳机，还是电脑自带的麦克风？ | Are you using a headset, or the laptop's built-in mic? | A new headset. |
 | 设备设置里"麦克风"下面写的是什么？ | What does it say under Microphone in your device settings? | It says "Jabra Speak." |

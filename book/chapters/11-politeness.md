@@ -2,9 +2,9 @@
 
 客气这件事，有两种出错的方式。
 
-一种是太冲："Give me your employee ID." "What's your problem?" 意思没错，可对方听着像被审问。
+一种是太冲。`Give me your employee ID.` 或 `What's your problem?` 容易让对方觉得自己在被盘问。
 
-另一种是太客气、太正式："May I know your employee ID?" "Kindly provide the error message." "Would you be so kind as to restart your computer?" 也没有语法错误，可美国同事听了会觉得别扭，像在读一封很老派的公函。
+另一种是太正式。`May I know your employee ID?`、`Kindly provide the error message.` 和 `Would you be so kind as to restart your computer?` 听起来像在读一封公函。
 
 美国公司内部同事之间，说话的基调是友好、直接、不绕弯子。这一章讲怎么拿捏这个分寸。
 
@@ -22,7 +22,7 @@
 
 对公司同事，平时用 1 到 2 档就够了。请对方做比较麻烦的事，比如把电脑留在 IT 一天，再往上调到 3 或 4 档。
 
-有一点要注意：一连串操作步骤里，每一步都说 "Could you please…" 会很啰嗦。第一步客气一点，后面的步骤直接说就好："Could you open Settings for me? Great. Now click Accounts. Then click Sign out." 这种情况下用祈使句完全不失礼。
+一连串操作步骤里，第一步可以客气一点，后面的步骤直接说就好。比如请用户从 Windows 退出登录时，可以说 "Could you save your work first? Great. Now open Start. Click your account icon, then choose Sign out."
 
 ## 几个让语气变软的小词
 
@@ -39,45 +39,45 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 
 ## 先问，再说原因
 
-中文习惯先说原因，再提要求："因为要核实一下身份，所以麻烦您告诉我员工号。"
+中文里可以先说原因，再提要求："为了查到您的账号，能告诉我您的员工号吗？"
 
-英语口语往往反过来：先提要求，再用一句很短的话补上原因：
+在服务台上，也可以先提要求，再用一句短话说明原因：
 
-- 🔊 Could I get your employee ID? It's just to verify your account.
+- 🔊 Could I get your employee ID? That'll help me find your account.
 - 🔊 Can you read me the error? That'll tell me where to look.
 - 🔊 Is it okay if I connect remotely? It'll be faster than walking you through it.
 - 🔊 Could you leave it with us overnight? We need to run a full scan.
 
-这样说有两个好处。一是简洁，对方一下就知道你要他做什么。二是补上的那句理由让请求显得合理，尤其是要对方提供信息，或者要碰他的电脑时，对方会更放心。
+一句简短的理由能让对方知道这一步有什么用。员工号可以用来查找账号。需要核实身份时，按公司规定完成核实流程。
 
 ## 别问得像在追责
 
-用户出了问题，很多时候确实是自己误操作造成的。但如果问得像在追究责任，对方要么不高兴，要么不说实话，你反而拿不到需要的信息。
+刚开始排查时，先弄清楚发生了什么。要是问得像在追究责任，对方可能会忙着解释自己为什么这么做，漏掉一些有用的细节。
 
 | 听起来像在追责 | 换个说法 |
 |---|---|
 | Did you delete the file? | Is it possible the file got moved or deleted by accident? |
-| Did you click the link? | Do you remember if you opened anything from that email? |
+| Did you click the link? | Do you remember whether you clicked any links in that email? |
 | Did you change the settings? | Did any settings get changed recently? |
 | You installed something, didn't you? | Has anything new been installed lately? |
 | Why did you do that? | What were you trying to do at the time? |
 
 几个窍门：
 
-- 用 "get + 过去分词"，不提是谁做的："the file got moved"、"the settings got changed"。
+- 可以只说发生了什么，例如 "The file got moved." 或 "The settings got changed."。
 - 用 "Is it possible…" 把事情说成一种可能，而不是在指认。
 - 用 "we"："Let's see what happened."（我们来看看怎么回事。）
-- 解释原因时，说"系统变成了这样"，而不是"你做错了"："It looks like the sync got turned off." 比 "You turned off the sync." 好得多。
+- 解释原因时，说清系统状态："It looks like the sync got turned off." 比 `You turned off the sync.` 好得多。
 
 ## 太客气也不行
 
 客气过头有几种情况：
 
-- **在 Teams 里，或者事情很急的时候绕圈子。** "Would you be so kind as to let me know whether you could possibly restart your computer?" 用户只想赶紧解决问题。说 "Could you restart it for me?" 就够了。
+- **在 Teams 里，或者事情很急的时候绕圈子。** `Would you be so kind as to let me know whether you could possibly restart your computer?` 这句话太长。说 "Could you restart it for me?" 就够了。
 - **一直叫 "Sir" "Ma'am"。** 美国公司内部一般直接叫名字。第一次通话不知道怎么称呼，就用对方自我介绍时的叫法。
-- **用一些在美国听着别扭的说法。** "May I know…"、"Kindly…"、"Please do the needful"、"Revert back to me" 在一些地区的英语里很常见，美国同事听了会觉得奇怪。分别换成 "Could I get…"、"Could you…"、"Let me know what you need"、"Get back to me"。
+- **用一些在美国听着别扭的说法。** `May I know…` 可以换成 "Could I get…"，`Kindly…` 可以换成 "Could you…"，`Revert back to me` 可以换成 "Get back to me"。遇到 `Please do the needful` 这种笼统的请求，直接说希望对方做什么，比如 "Could you approve the request in the ticket?"
 
-"May I…" 本身没问题，用来请求许可是可以的，比如 "May I take a look?"，只是稍微正式一点。别扭的是 "May I know…" 这个组合。
+"May I take a look?" 可以用来请求许可，只是稍微正式一点。问姓名时用 "Could I get your name?" 就很自然。
 
 ## 从中文直译过来的几个坑
 
@@ -89,7 +89,7 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 | ……是不是？ | …, is it or not? | …, right? |
 | 你有什么问题？ | What's your problem? | What can I help you with? |
 
-最后一句要特别注意。"What's your problem?" 在英语里常常是吵架时说的"你有什么毛病？"，千万别对用户说。更多直译的坑，在附录 C 里。
+`What's your problem?` 常用来指责对方，像在说"你有什么毛病？"。要问能帮什么忙，就说 "What can I help you with?"。附录 C 还有其他例子。
 
 ## 跟我读
 
@@ -99,11 +99,11 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 - 🔊 Can you just click Save for me?
 - 🔊 Can I quickly check something?
 - 🔊 Do you have your phone with you, by any chance?
-- 🔊 Could I get your employee ID? It's just to verify your account.
+- 🔊 Could I get your employee ID? That'll help me find your account.
 - 🔊 Can you read me the error? That'll tell me where to look.
 - 🔊 Is it okay if I connect remotely? It'll be faster than walking you through it.
 - 🔊 Is it possible the file got moved or deleted by accident?
-- 🔊 Do you remember if you opened anything from that email?
+- 🔊 Do you remember whether you clicked any links in that email?
 - 🔊 Has anything new been installed lately?
 - 🔊 What can I help you with?
 - 🔊 Let's see what happened.
@@ -120,7 +120,7 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 
 1. 1 档：Can you send me a screenshot?　3 档：Would you mind sending me a screenshot?
 2. 1 档：Can you grab your phone?　3 档：Would you mind grabbing your phone for me?
-3. 1 档：Can you bring your laptop to IT tomorrow?　3 档：Would it be possible to bring your laptop to IT tomorrow?
+3. 1 档：Can you bring your laptop to IT tomorrow?　3 档：Would you mind bringing your laptop to IT tomorrow?
 
 第 3 个请求比较麻烦，用 3 档或者 4 档更合适。
 
@@ -128,13 +128,13 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 
 **练习 2：先问，再说原因。** 把下面"先说原因"的句子改成"先问，再说原因"。
 
-1. Because I need to check your account, can you give me your employee ID?
+1. Because I need to find your account, can you give me your employee ID?
 2. Since the error message will help me find the problem, could you read it to me?
 3. Because it will be faster, is it okay if I connect remotely?
 
 <details markdown="1"><summary>参考说法</summary>
 
-1. Could I get your employee ID? I just need to check your account.
+1. Could I get your employee ID? That'll help me find your account.
 2. Could you read me the error message? That'll help me find the problem.
 3. Is it okay if I connect remotely? It'll be faster.
 
@@ -181,14 +181,14 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 > **User (Ben):** Hmm, it did fall off my desk last week. Not very far though.
 > **Agent:** Got it, that's helpful. So, would it be possible to leave it with us until tomorrow? We need to run a battery test, and that takes a few hours.
 > **User (Ben):** Tomorrow? I have a presentation this afternoon.
-> **Agent:** Understood. How about this: would you like a loaner laptop for today? Your files are all in OneDrive, so you'll have everything you need.
-> **User (Ben):** Oh, that works. Thanks.
+> **Agent:** Understood. Would you like a loaner laptop for today? We can check that you can open your slides from OneDrive on the loaner before you head out.
+> **User (Ben):** Yeah, that would help. Let me make sure I can open the deck.
 
 点评：
 
 - "Has it been dropped or anything like that recently? Sometimes that happens with laptop bags." 问的是有没有摔过，但用了被动语态，后面还补了一句"这种事挺常见"，Ben 就很自然地说出了实情。
 - "would it be possible to leave it with us until tomorrow? We need to run a battery test…" 请求比较大，所以用了 4 档，并且先问，再说原因。
-- Ben 有顾虑时，Alex 没有坚持，而是给了另一个选择："would you like a loaner laptop for today?"
+- Ben 下午要做演示，Alex 就问他要不要借用一台电脑，并提出先确认能打开演示文件。
 
 ## 常见错误
 
@@ -200,7 +200,7 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 
 ## 上班试试
 
-今天每次请用户提供信息或者做一件事，都在后面补一句很短的原因，比如 "That'll help me narrow it down." 或者 "It's just to verify your account."。
+今天找一个机会，在请求后面补一句很短的原因，比如 "That'll help me narrow it down."。
 
 ## 记忆卡片
 
@@ -212,14 +212,14 @@ please 也可以用，但位置有讲究。放在句尾最柔和："Can you send
 | 您点一下保存就行。 | Can you just click Save for me? | Okay, saved. |
 | 我很快看一下，可以吗？ | Can I quickly check something? | Go ahead. |
 | 您手边有手机吗？ | Do you have your phone with you, by any chance? | Yeah, it's right here. |
-| 能告诉我您的员工号吗？只是核实一下账号。 | Could I get your employee ID? It's just to verify your account. | Sure, it's 51-09-33. |
+| 能告诉我您的员工号吗？这样我好找到您的账号。 | Could I get your employee ID? That'll help me find your account. | Sure, it's 51-09-33. |
 | 能把报错念给我听吗？这样我知道从哪儿查。 | Can you read me the error? That'll tell me where to look. | It says "Profile not loaded." |
 | 我远程连一下可以吗？这样比一步步教您快。 | Is it okay if I connect remotely? It'll be faster than walking you through it. | Yes, please. |
 | 文件有没有可能不小心被移走或删掉了？ | Is it possible the file got moved or deleted by accident? | Maybe. I was cleaning up folders. |
-| 您还记得有没有点开过那封邮件里的链接或附件吗？ | Do you remember if you opened anything from that email? | I clicked the link, but nothing happened. |
+| 您还记得有没有点开那封邮件里的链接吗？ | Do you remember whether you clicked any links in that email? | I clicked one link, but nothing happened. |
 | 最近装过什么新软件吗？ | Has anything new been installed lately? | Just a Zoom update. |
 | 有什么可以帮您的？ | What can I help you with? | My Outlook keeps crashing. |
 
 ## 小结
 
-对美国公司的同事，平时用 "Can you…?"、"Could you…?" 就够了，请求比较大时再用 "Would you mind…?"、"Would it be possible…?"。加 just、for me、by any chance 这些小词，能让语气软下来。先提要求，再用一句话说原因。问用户可能做错的事时，用 "get + 过去分词" 和 "Is it possible…"，别问得像在追责。也别客气过头：不说 "May I know"、"Kindly"，不说 "What's your problem?"。
+跟美国同事说话，平时用 "Can you…?" 或 "Could you…?" 就够了。请求比较大时，可以用 "Would you mind…?" 或 "Would it be possible…?"。需要解释时，先提请求，再用一句话说原因。排查时问清楚发生了什么，比如 "Is it possible the file got moved?"。

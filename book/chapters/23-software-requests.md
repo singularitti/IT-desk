@@ -17,13 +17,13 @@
 - 🔊 Have you checked the Company Portal? A lot of apps are in there.（T：自己找过没有）
 - 🔊 What happens when you try to install it?（S：装的时候是什么情况）
 - 🔊 What does the message say, exactly?（E：报错原文）
-- 🔊 Is it free, or does it need a license?（要不要许可证）
+- 🔊 Is commercial use free, or do we need a paid license?（公司使用免费吗，还是要买许可证）
 - 🔊 Is it free for business use, or just personal use?（免费软件也要问清楚能不能商用）
 - 🔊 Is anyone else on your team already using it?（P：组里别人用没用）
 - 🔊 When do you need it by?（I：什么时候要）
 - 🔊 Would it work for you if we install it for you, instead of giving you admin rights?（提出更安全的办法）
 
-Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放在里面，用户可以自己装，不需要管理员权限。你们公司如果用的是别的名字，换成对应的说法就行。
+Company Portal 像公司电脑上的应用商店，显示公司分配给你或这台电脑的应用。有些应用可以直接安装，无需自己取得管理员权限。找不到需要的应用时，可以问服务台。你们公司如果用的是别的名字，换成对应的说法就行。
 
 ### 示范对话
 
@@ -104,21 +104,21 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 > **User (Luis):** I have to make process diagrams for the new warehouse. A lot of them.
 > **Agent:** Got it. Do you need to create and edit diagrams, or just open ones other people send you?
 > **User (Luis):** Create them, and edit them too.
-> **Agent:** Okay, then you'll need a Visio license. Is it just for you, or does anyone else on your team need it too?
+> **Agent:** Some Microsoft 365 plans include basic Visio editing. I'll check what our plan covers. Is it just for you, or does anyone else on your team need it too?
 > **User (Luis):** Just me for now. Maybe Carlos later.
 > **Agent:** And is this just for the project, or something you'll use long-term?
 > **User (Luis):** The project's six months, but probably longer.
-> **Agent:** Okay. Licenses need your manager's approval because of the cost. Has your manager approved it?
+> **Agent:** Okay. If you need a paid license, we'll need your manager's approval. Have you talked to her about it?
 > **User (Luis):** She said it's fine.
-> **Agent:** Great. I'll put in the request and send her an approval link. It's just so we have it on record.
+> **Agent:** Great. If you need a paid license, I'll send her the request to approve in our system. It's just so we have it on record.
 > **User (Luis):** Sure. How long does it take?
-> **Agent:** Usually a day or two after she approves it. Is there a date you need it by?
+> **Agent:** I'll check what we have and let you know. Is there a date you need it by?
 > **User (Luis):** Next Monday would be perfect.
-> **Agent:** That should be fine. I'll put it in now and email you both the details.
+> **Agent:** I'll put Monday on the request and email you both an update.
 
 点评：
 
-- "Do you need to create and edit diagrams, or just open ones other people send you?" 用二选一先问清楚要哪种用法。只需要打开看看的话，很多时候用不着买许可证。
+- "Do you need to create and edit diagrams, or just open ones other people send you?" 用二选一问清楚用法。部分 Microsoft 365 方案已经包含 Visio 网页版的基本编辑功能，再按所需功能查要不要买许可证。
 - Luis 说 "She said it's fine."，Alex 没有怀疑他，只是请经理在系统里批一下，并且补了一句原因："It's just so we have it on record."。先问，再说原因，对方不会觉得被为难。
 - "Maybe Carlos later." 这种顺口提到的信息很有用，可以记在工单里。以后 Carlos 来申请，处理起来就快了。
 
@@ -161,13 +161,13 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 
 ### 按这个顺序问
 
-新员工入职前，IT 一般要跟招他进来的经理确认需求。经理通常很忙，最好一次问全。其中有一个问题特别省事："可以照着组里谁的权限来开？"
+新员工入职前，IT 一般要跟经理确认岗位和工作需要。先用已获批准的岗位权限，再问需要哪些额外资源。同岗位的同事可以拿来参考，额外的权限还是要由资源负责人核准。
 
 - 🔊 What's the new hire's full name, and when's their first day?（基本信息）
 - 🔊 What's their job title, and which team are they joining?（职位和团队）
 - 🔊 Will they be in the office, remote, or hybrid?（P：在哪儿办公）
 - 🔊 Do they need just a laptop, or a monitor and dock too?（要哪些设备）
-- 🔊 Is there anyone on the team whose access we can copy?（照着谁的权限来开）
+- 🔊 Which shared folders and apps will they need for this role?（这个岗位需要用到哪些共享文件夹和应用）
 - 🔊 Do they need anything beyond the standard software?（要不要额外的软件）
 - 🔊 Will they need a company phone?（要不要公司手机）
 - 🔊 Should we ship the laptop to them, or will they pick it up here?（电脑怎么交给他）
@@ -183,21 +183,21 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 > **User (Mike):** Hybrid. Mostly in the office the first couple of weeks.
 > **Agent:** Okay. Does she need just a laptop, or a monitor and dock too?
 > **User (Mike):** Laptop and dock. She'll sit next to Jen.
-> **Agent:** Got it. For access, is there anyone on the team we can copy? That's usually the easiest way.
-> **User (Mike):** Same as Jen, I'd say. Same role.
+> **Agent:** Got it. Beyond the standard access for her role, which shared folders or apps will she need?
+> **User (Mike):** The campaign folder, for sure. Jen does the same job, if that helps.
 > **Agent:** Perfect. Does she need anything beyond the standard software?
 > **User (Mike):** She'll need Power BI. Jen has it.
-> **Agent:** Okay. Power BI needs a license, so I'll send you an approval link. Will she need a company phone?
+> **Agent:** Okay. I'll check with the folder owner about access and confirm which Power BI license she needs, if any. Will she need a company phone?
 > **User (Mike):** No, she'll use her own.
 > **Agent:** Got it. Then she'll set up Authenticator on her own phone on day one. Last thing, who should we contact on Monday if something comes up?
 > **User (Mike):** Me, or Jen if I'm in meetings.
-> **Agent:** Great. So just to confirm: Olivia Chen, starts Monday, hybrid, laptop and dock, same access as Jen, plus Power BI. Did I miss anything?
+> **Agent:** Great. Olivia starts Monday, she's hybrid, and she needs a laptop and dock. I'll check on the campaign folder and Power BI. Did I miss anything?
 > **User (Mike):** Nope, that's everything. Thanks!
 
 点评：
 
 - 一开口先说明要谈什么、大概要多久："Do you have a few minutes to go over what she'll need?"。经理知道只占用几分钟，就更愿意配合。
-- "Is there anyone on the team we can copy?" 照着现有同事来开权限，比一项项问要哪些共享文件夹、哪些 Teams 频道快得多，也不容易漏。不过照着别人开容易开多，最好请经理确认一下，有没有新人不该有的权限。后面那句 "That's usually the easiest way." 是在解释为什么这么问。
+- "Beyond the standard access for her role, which shared folders or apps will she need?" 先问岗位权限之外还缺什么。Jen 的岗位可以作参考，Alex 会和文件夹负责人核对 Olivia 的具体权限。
 - 最后的复述把信息串了一遍，结尾用 "Did I miss anything?"。这比 "Is that right?" 更开放，经理有机会补上漏掉的东西。第 15 章讲过复述的几种方式。
 
 ### 三档说法
@@ -206,7 +206,7 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 |---|---|---|---|
 | 问入职日期 | When's her first day? | When does she start? | Could you confirm her start date? |
 | 问在哪儿办公 | Office or remote? | Will she be in the office, remote, or hybrid? | Do you know yet whether she'll be working in the office or remotely? |
-| 问照着谁开权限 | Same as who? | Is there anyone on the team we can copy? | Should we set up her access the same way as someone else on your team? |
+| 问这个岗位需要哪些额外权限 | Anything else she needs? | Which shared folders or apps will she need? | Beyond the standard access for her role, which shared folders or apps will she need? |
 | 问要不要额外的软件 | Any other software? | Does she need anything beyond the standard software? | Is there any software she'll need beyond our standard setup? |
 | 问有没有漏的 | Anything else? | Did I miss anything? | Is there anything else we should have ready for her first day? |
 
@@ -214,8 +214,8 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 
 | 用户说 | 意思 | 你可以接着问 |
 |---|---|---|
-| "Just give her the usual." | 按常规配就行 | Sure. Is there anyone on the team whose setup we can copy? |
-| "Same as the last guy." | 跟上一个新人一样 | Do you remember his name? I'll pull up his setup. |
+| "Just give her the usual." | 按常规配就行 | Sure. What role will she be in? |
+| "Same as the last guy." | 跟上一个新人一样 | What role was he in, and will she be doing the same work? |
 | "She starts tomorrow." | 她明天就来上班 | Okay, let's move fast. Will she be in the office tomorrow, or remote? |
 | "I'm not sure what she'll need." | 我也不确定她需要什么 | No problem. What will she be working on in her first couple of weeks? |
 | "HR should have sent you all that." | HR 应该已经发给你们了 | Could you forward me what HR sent? That'll save us both some time. |
@@ -232,7 +232,7 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 >
 > 1. Will she be in the office, remote, or hybrid?
 > 2. Does she need a monitor and dock, or just a laptop?
-> 3. Is there someone on the team whose access we can copy?
+> 3. Which shared folders or apps will she need beyond the standard access for her role?
 > 4. Does she need any software beyond the standard setup?
 >
 > If it's easier, we can also do a quick call. Just let me know what works.
@@ -244,26 +244,25 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 
 ### 按这个顺序问
 
-离职有两种情况要分清。大多数是正常离职，最后一天下班时停掉账号就行；也有需要马上停权限的情况，这时经理或 HR 往往不方便多说。IT 要问的是什么时候停、谁来接手、设备怎么还。至于为什么离职，跟 IT 的工作无关，不要问。
+有人离职时，按 HR 和安全团队批准的时间停掉权限。有时需要马上停，有时是预先约好的时间。IT 要确认停用时间、需要保留的工作资料和设备归还方式。工作邮件和文件的留存与交接也按公司流程走。
 
 - 🔊 What's the employee's name, and when's their last day?（基本信息）
-- 🔊 Is this a planned departure, or do we need to cut off access right away?（正常离职，还是要马上停权限）
-- 🔊 What time should their access end on their last day?（几点停账号）
-- 🔊 Does anyone need to take over their email or files?（谁来接手）
+- 🔊 What time did HR approve for us to end their access?（HR 批准在什么时间停用权限）
+- 🔊 Who's approved to take over their work email or files?（谁已获准接手工作邮件或文件）
 - 🔊 Would you like an automatic reply set up on their mailbox?（要不要设自动回复）
 - 🔊 Do they manage any shared mailboxes or team accounts?（有没有共享邮箱或团队账号）
 - 🔊 What equipment do they have? A laptop, a phone, anything else?（设备清单）
 - 🔊 Are they returning it in person, or should we send a shipping box?（怎么归还）
-- 🔊 Is there anything on the laptop that needs to be saved first?（电脑里有没有要先保存的）
+- 🔊 Are there any work files stored only on the laptop?（有没有只存在这台电脑上的工作文件）
 
 ### 示范对话
 
 #### 对话：最后一天来还电脑（柜台）
 
 > **User (Kevin):** Hi, today's my last day. HR said I should drop my laptop off here.
-> **Agent:** Thanks for bringing it in, Kevin. Before I take it, is there anything on it you still need to save? Photos, personal files, anything like that?
-> **User (Kevin):** I moved my personal stuff off last week. Everything for work is in OneDrive.
-> **Agent:** Perfect. Did it come with a charger or a dock?
+> **Agent:** Thanks for bringing it in, Kevin. Before I take it, are there any work files stored only on the laptop?
+> **User (Kevin):** I think all my work files are in OneDrive.
+> **Agent:** Okay. Before we wipe it, we'll check for any work files that haven't synced. Did it come with a charger or a dock?
 > **User (Kevin):** Just the charger. Here it is.
 > **Agent:** Great. Do you have a company phone too?
 > **User (Kevin):** No, I used my own phone for Authenticator.
@@ -271,14 +270,14 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 > **User (Kevin):** Will my email still work until then?
 > **Agent:** Yes, until five. Do you know who'll be handling your emails after you leave?
 > **User (Kevin):** I think Sarah, my manager.
-> **Agent:** Okay, I'll check with Sarah. Can you sign here to confirm you returned the laptop and charger?
+> **Agent:** Okay, I'll check the approved handoff with Sarah and HR. Can you sign here to confirm you returned the laptop and charger?
 > **User (Kevin):** Sure.
 > **Agent:** Thanks, Kevin. Good luck with everything.
 
 点评：
 
-- 收电脑之前，先问 "is there anything on it you still need to save?"。电脑交回来以后一般会被清空重装，这一句能省掉很多麻烦。
-- 邮件交给谁处理，最后要由经理来定。Alex 问完以后说 "I'll check with Sarah"，没有自己拍板。
+- 收电脑时问 "Are there any work files stored only on the laptop?"。即使用户说应该都在 OneDrive 里，清空前也要检查有没有尚未同步的工作文件，并按批准的流程保留。
+- 邮箱和工作文件由获准接手的人处理。Alex 会找 Sarah 和 HR 核对交接安排。
 - 整段对话里，Alex 没问 Kevin 为什么离职、要去哪儿。离职是个人的事，IT 只问跟设备和账号有关的问题。
 
 ### 三档说法
@@ -286,19 +285,19 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 | 中文意思 | 基础 | 自然 | 得体 |
 |---|---|---|---|
 | 问最后一天是哪天 | Last day? | When's their last day? | Could you confirm their last working day? |
-| 问几点停账号 | When should we turn it off? | What time should their access end? | What time would you like us to remove their access? |
-| 问谁来接手 | Who's taking over? | Does anyone need to take over their email or files? | Should we give anyone access to their mailbox or OneDrive? |
+| 问 HR 批准的停用时间 | What's the approved cutoff time? | What time did HR approve for us to end their access? | Could you confirm the cutoff time HR approved? |
+| 问谁已获准接手 | Who's taking over? | Who's approved to take over their work email or files? | Could you confirm who's approved to take over their work email or files? |
 | 问怎么归还设备 | How are you returning it? | Are you dropping it off, or should we send a box? | Would it be easier to drop it off in person, or should we ship you a return box? |
-| 问电脑里有没有要保存的 | Anything to save? | Is there anything on it you still need to save? | Before we wipe it, is there anything you'd like to back up? |
+| 问有没有只存在电脑上的工作文件 | Any work files stored locally? | Are there any work files stored only on the laptop? | Could you tell me if there are any work files stored only on this laptop? |
 
 ### 用户可能这么说
 
 | 用户说 | 意思 | 你可以接着问 |
 |---|---|---|
-| "It's a sensitive situation." | 这件事比较敏感 | Understood. What time should we turn off access? |
+| "It's a sensitive situation." | 这件事比较敏感 | Understood. Has HR confirmed the cutoff time? |
 | "Today's my last day, actually." | 其实今天就是我最后一天 | Okay, let's take care of it now. Do you have the laptop with you? |
 | "Can I keep the laptop? My manager said it's okay." | 我能把电脑留着吗？经理说可以 | Could you ask them to send us a quick email about it? We just need it on record. |
-| "I need to forward my emails to my personal account." | 我想把邮件转到私人邮箱 | I'm not able to set that up. Is there something specific you need? Your manager can help with that. |
+| "I need to forward my emails to my personal account." | 我想把邮件转到私人邮箱 | Is there a work record you need to preserve? I can check the approved handoff process with HR. |
 | "I can't find the charger." | 充电器找不到了 | No worries. Do you think it might be at home, or at your desk? |
 
 ### 换成 Teams 或邮件
@@ -307,7 +306,7 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 
 > Alex: Hi Sarah, Alex from IT. I'm handling the offboarding for Kevin, whose last day is Friday. Two quick questions:
 >
-> 1. Should anyone get access to his mailbox and OneDrive after he leaves?
+> 1. Who's approved to take over any work email or files we need to retain?
 > 2. Would you like an automatic reply set up on his email?
 
 ## 练一练
@@ -324,13 +323,13 @@ Company Portal 是公司电脑上的"应用商店"，IT 审核过的软件都放
 1. Okay, let's take a look. What are you trying to install?
 2. Sure. What will you be using it for?（如果只是裁几张图片，可能有免费的办法。）
 3. Do you need to create and edit diagrams, or just open them?
-4. I can't copy everything over, but I can set up what they need. What will they be working on?
+4. What will they be working on? I'll check which access is approved for that role.
 
 第 4 题的 they 指实习生。不知道对方是男是女时，用 they 很自然。
 
 </details>
 
-**练习 2：给经理写一封邮件。** 一位新同事两周后入职，你需要知道四件事：在哪儿办公、要不要显示器、照着谁开权限、要不要额外的软件。写一封邮件，把问题编上号，用委婉问开头。
+**练习 2：给经理写一封邮件。** 一位新同事两周后入职，你需要知道四件事：在哪儿办公、要不要显示器、岗位权限之外还需要哪些共享文件夹、要不要额外的软件。写一封邮件，把问题编上号，用委婉问开头。
 
 <details markdown="1"><summary>参考写法</summary>
 
@@ -340,7 +339,7 @@ I'm getting things ready for your new team member, who starts on the 14th. Could
 
 1. Will they be in the office, remote, or hybrid?
 2. Do they need a monitor and dock, or just a laptop?
-3. Is there someone on the team whose access we can copy?
+3. Which shared folders will they need beyond the standard access for their role?
 4. Do they need any software beyond the standard setup?
 
 Thanks,
@@ -350,28 +349,26 @@ Alex
 
 **练习 3：排一排顺序。** 经理打电话来说组里有人要离职，下面几个问题按什么顺序问比较好？
 
-- Does anyone need to take over their email or files?
+- Who's approved to take over their work email or files?
 - What's the employee's name, and when's their last day?
 - Are they returning the laptop in person, or should we send a box?
-- Is this a planned departure, or do we need to cut off access right away?
-- What time should their access end on their last day?
+- What time did HR approve for us to end their access?
 
 <details markdown="1"><summary>参考顺序</summary>
 
 1. What's the employee's name, and when's their last day?
-2. Is this a planned departure, or do we need to cut off access right away?
-3. What time should their access end on their last day?
-4. Does anyone need to take over their email or files?
-5. Are they returning the laptop in person, or should we send a box?
+2. What time did HR approve for us to end their access?
+3. Who's approved to take over their work email or files?
+4. Are they returning the laptop in person, or should we send a box?
 
-先问最急的：要不要马上停权限。如果要马上停，先把这件事办了，其他的可以晚点再谈。
+确认员工和停用时间后，按 HR 和安全团队批准的安排处理权限，再确认资料和设备怎么交接。
 
 </details>
 
 **练习 4：看回答，想问句。** 下面是对方的回答，你刚才问的是什么？
 
 1. "Next Monday, the 14th."
-2. "Same as Jen."
+2. "She'll need the campaign folder."
 3. "Just viewing, I think."
 4. "I'll drop it off on Friday."
 5. "Personal use only, I think."
@@ -379,7 +376,7 @@ Alex
 <details markdown="1"><summary>看答案</summary>
 
 1. When does she start?（或者 When's her first day?）
-2. Is there anyone on the team whose access we can copy?
+2. Which shared folders will she need beyond the standard access for her role?
 3. Do you need to edit files, or just open them?
 4. Are you returning it in person, or should we send a box?
 5. Is it free for business use, or just personal use?
@@ -406,13 +403,13 @@ Alex
 | 能请您的经理在申请里批一下吗？只是留个记录。 | Could you ask your manager to approve it in the request? It's just so we have it on record. | Sure, I'll ask her today. |
 | 新同事哪天入职？ | When does she start? | Next Monday. |
 | 她在公司办公、远程，还是两边都有？ | Will she be in the office, remote, or hybrid? | Hybrid. |
-| 可以照着组里谁的权限来开？ | Is there anyone on the team whose access we can copy? | Same as Jen. |
+| 除了岗位已有的权限，她还需要哪些共享文件夹？ | Which shared folders will she need beyond the standard access for her role? | She'll need the campaign folder. |
 | 除了标准软件，她还需要别的吗？ | Does she need anything beyond the standard software? | Just Power BI. |
 | 我有没有漏掉什么？ | Did I miss anything? | Nope, that's everything. |
-| 是正常离职，还是要马上停权限？ | Is this a planned departure, or do we need to cut off access right away? | It's planned. His last day is Friday. |
-| 有人要接手他的邮件或文件吗？ | Does anyone need to take over their email or files? | Yes, his manager, Sarah. |
-| 收电脑之前，里面还有要保存的东西吗？ | Before I take it, is there anything on it you still need to save? | No, everything's in OneDrive. |
+| HR 批准在什么时间停用权限？ | What time did HR approve for us to end their access? | Friday at five. |
+| 谁已获准接手他的工作邮件或文件？ | Who's approved to take over their work email or files? | His manager, Sarah. |
+| 有没有只存在这台电脑上的工作文件？ | Are there any work files stored only on the laptop? | I think all my work files are in OneDrive. |
 
 ## 小结
 
-这一章的电话，对方是来要东西的。先问他想做成什么事，再决定怎么帮：要管理员权限的人，常常只是想装一个软件，而 Company Portal 里可能早就有了。许可证要花钱，要问清楚给谁用、用多久，并请经理在系统里批准。给新同事准备电脑时，问经理"可以照着谁的权限来开"最省事。有人离职，先问要不要马上停权限，再问谁来接手、设备怎么还；离职的原因不用问。
+有人要装软件时，先问他想做什么，再看看 Company Portal 里有没有合适的应用。问清楚要哪些功能、给谁用、用多久，再查是否需要付费许可证。新员工先按批准的岗位权限开通，额外的资源请负责人核准。有人离职，确认获准的停用时间、资料交接和设备归还方式。

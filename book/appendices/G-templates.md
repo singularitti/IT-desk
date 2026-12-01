@@ -13,11 +13,11 @@
 > A couple of quick questions so I can look into this:
 > 1. When did it start?
 > 2. Is it just you, or is anyone else affected?
-> 3. Could you send me a screenshot of the error?
+> 3. Could you send a screenshot of just the error message? Please hide any sensitive information.
 
 ## Teams：请对方截图
 
-> Could you send me a screenshot of what you're seeing? You can press Windows + Shift + S, drag a box around the message, and paste it here.
+> Can you press Windows + Shift + S and drag a box around just the error message? Please hide any sensitive information before pasting it here.
 
 ## Teams：对方没回复
 
@@ -43,7 +43,7 @@
 >
 > 1. Roughly when did you first notice it?
 > 2. Does it happen on other devices, or only on [device]?
-> 3. Could you attach a screenshot of any error message you see?
+> 3. Could you attach a screenshot of just the error message? Please hide any sensitive information.
 >
 > Once I have that, I'll know [why you need it]. If it's easier, feel free to call me at extension [number].
 >
@@ -70,7 +70,7 @@
 >
 > Hi [Name],
 >
-> Thanks for confirming that [issue] is working again. I've closed the ticket.
+> Thanks for confirming that [app or device] is working again. I've closed the ticket.
 >
 > If it happens again, just reply to this email and it'll come straight back to me.
 >
@@ -83,11 +83,11 @@
 >
 > Hi [Name],
 >
-> Quick update on [issue]: I've passed it to our [team] team, and they expect to have it fixed by [time].
+> Quick update on [issue]: I've passed it to our [team] team for review.
 >
 > In the meantime, you can [workaround]. Does that work for you for now?
 >
-> I'll check back with you [when].
+> I'll send you another update by [time].
 >
 > Thanks,
 > Alex

@@ -2,7 +2,7 @@
 
 先看一句很常听到的话：
 
-> Can you tell me what does the error say?
+> `Can you tell me what does the error say?`
 
 意思大家都懂，可这句是错的。正确的说法是：
 
@@ -53,9 +53,9 @@
 | Which version are you on? | Could you check which version you're on? |
 | How long has it been like this? | Any idea how long it's been like this? |
 
-这里唯一要留神的是时态。直接问的时候，时态在助动词身上（does、did）；委婉问没有了助动词，时态就回到动词身上：does say 变成 says，did start 变成 started。
+直接问时如果借了 do、does 或 did，改成委婉问后，普通动词恢复相应的形式：does say 变成 says，did start 变成 started。句子原本有 be、表示完成的 have 或 can 这样的情态助动词，就放回主语后面，比如 "which version you're on"、"if this has happened before"、"what you can see"。
 
-一个检查的办法：把开头盖住，看后半截是不是一句完整的陈述句。"…when it started" 盖住开头后是 "it started"，没问题；"…when did it start" 盖住后是 "did it start"，还是问句，就错了。
+检查一下主语的位置。"…when it started" 里，it 在动词 started 前面。"…when did it start" 还保留着直接问句的语序。疑问词本身就是主语时，直接问和委婉问的这部分顺序一样，比如 "Who called?" 和 "Do you know who called?"。
 
 ## 什么时候用委婉问
 
@@ -67,9 +67,9 @@
 
 反过来，电话里如果每个问题都套一层，会显得慢，也有点绕。一般的问题直接问就好，委婉问留给上面这几种情况。
 
-## "你觉得"要放在最前面
+## 用 do you think 问对方的看法
 
-有一类问句看起来像委婉问，结构却不一样：问对方的看法或猜测，用 think、guess。这时疑问词要放在最前面：
+要直接问对方怎么看，可以用 "What do you think…?" 这个句型。用这个句型时，先说疑问词，再说 do you think：
 
 - 🔊 What do you think caused it?（你觉得是什么导致的？）
 - 🔊 When do you think it started?（你觉得大概是什么时候开始的？）
@@ -77,10 +77,10 @@
 
 比较一下：
 
-- **Do you know** what caused it?（你知不知道是什么导致的？对方回答 yes 或 no）
+- **Do you know** what caused it?（你知不知道是什么导致的？对方通常会说出已知的原因，或者说不清楚）
 - **What do you think** caused it?（你觉得是什么导致的？对方说出他的猜测）
 
-"Do you think what caused it?" 是错的。
+`Do you think what caused it?` 里，what 的位置放错了。用 "Can you guess what caused it?" 也可以请对方猜原因。这个问法的开头是 can you guess，后面接 what caused it。
 
 ## 跟我读
 
@@ -118,7 +118,7 @@
 
 </details>
 
-**练习 2：改错。** 每句都多了一个倒装，改过来。
+**练习 2：改错。** 把开头后面的部分改成陈述语序。是非问题记得加 if 或 whether。
 
 1. Can you tell me what does it say?
 2. Do you know is the VPN connected?
@@ -132,11 +132,11 @@
 3. Do you remember when you installed it?
 4. Could you check which version you're using?
 
-顺便说一句：口语里偶尔能听到母语者说 "Can you tell me what's the error?" 这种带倒装的句子，尤其是 be 动词的时候。听到不用奇怪，但自己说、尤其是写邮件时，还是用陈述语序。
+口语里也可能听到两个问题分开说，比如 "Can you tell me? What's the error?"。套成一句时，按陈述语序说："Can you tell me what the error is?"
 
 </details>
 
-**练习 3：知道，还是觉得？** 根据中文意思，选 "Do you know…" 或 "What/When/Where do you think…"。
+**练习 3：知道，还是觉得？** 根据信息是要查证还是请人猜测，选一个合适的开头。比如 "Do you know when it started?" 或 "When do you think it started?"
 
 1. 你知不知道是谁改了这个设置？
 2. 你觉得是谁改了这个设置？
@@ -171,18 +171,18 @@
 
 - 对方是高管，又赶时间。Alex 只在两处用了委婉问："Can you check if…" 和 "Do you happen to know if…"，其余都直接问，所以客气又不拖沓。
 - "Do you happen to know if anyone used the room…" 问的是对方未必知道的事，用 "happen to know" 给了对方一个台阶。
-- "Could you press "Input" on the little remote and tell me what the screen says?" 和最后的 "Can you press it once more…?" 都是普通的请求，直接说就好，没必要再套一层。
+- "Could you press Input on the little remote and tell me what the screen says?" 和最后的 "Can you press it once more…?" 都是普通的请求，直接说就好，没必要再套一层。
 
 ## 常见错误
 
 - **Can you tell me what does it say?** 开头后面不倒装：Can you tell me what it says?
-- **Do you know is it on?** 是非问题要加 if：Do you know if it's on?
-- **Do you think what caused it?** "你觉得"类问题，疑问词放最前面：What do you think caused it?
-- **每个问题都套一层。** "Can you tell me if you could check if…" 太绕了。一句话里最多套一次。
+- **Do you know is it on?** 是非问题要加 if 或 whether，再用陈述语序：Do you know if it's on?
+- **Do you think what caused it?** 用 do you think 这个句型问原因，把 what 放在句首：What do you think caused it?
+- **一个请求套太多层。** `Can you tell me if you could check if…` 太绕了。只需要对方检查 VPN 时，问 "Could you check if the VPN is connected?"。
 
 ## 上班试试
 
-今天回复工单邮件时，至少用两次委婉问，比如 "Could you let me know if the issue is still happening?"、"Do you know if anyone else on your team is affected?"。写完把开头盖住，检查后半截是不是陈述句。
+今天回复工单邮件时，试着用一次委婉问，比如 "Could you let me know if the issue is still happening?"。写完检查一下，后半截的主语排在动词或助动词前面了吗？
 
 ## 记忆卡片
 
@@ -204,4 +204,4 @@
 
 ## 小结
 
-委婉问就是在前面套一句固定的话，比如 "Can you tell me…"、"Do you know if…"、"Do you remember…"，后面按陈述句的语序说，不用倒装。是非问题用 if 连接，疑问词问题保留疑问词，时态回到动词身上。对方可能不知道答案、写邮件、问不熟的人或敏感的事时，最适合用委婉问。问对方的看法用 "What do you think…"，疑问词放最前面。
+委婉问可以用 "Can you tell me…" 或 "Do you remember…" 开头。后半截按陈述语序说。是非问题用 if 或 whether 连接，疑问词保留在后半截的开头。把直接问句里借来的 do、does、did 去掉，普通动词恢复相应的形式。原句已有 be、表示完成的 have 或 can 等情态助动词时，把它放在主语后。用 "What do you think…" 问看法时，疑问词在整句的开头。

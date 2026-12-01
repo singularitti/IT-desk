@@ -25,10 +25,12 @@
 
 服务台上的大部分对话，翻来覆去就是这些问题。下面按一通电话从头到尾的顺序排好，每句后面是中文意思。先通读一遍，然后挑你最常用到的场景，大声读几遍。
 
-**开场和核实身份**
+**开场和查找账号**
 
 - 🔊 Hi, this is Alex from the IT Service Desk. How can I help you today?（您好，我是 IT 服务台的 Alex，今天有什么可以帮您？）
 - 🔊 Could I get your name and employee ID, please?（能告诉我您的名字和员工号吗？）
+
+姓名和员工号可以用来查找账号。需要核实身份时，按公司规定完成核实流程，别只凭员工号确认。
 
 **问清楚出了什么事**
 
@@ -66,7 +68,7 @@
 - 🔊 Is it working now?（现在好了吗？）
 - 🔊 Is there anything else I can help you with?（还有别的需要我帮忙的吗？）
 
-读的时候注意一件小事：能用 yes 或 no 回答的问题（比如 "Is it working now?"），句尾往上扬；用 what、when 这类词开头的问题（比如 "When did it start?"），句尾往下落。第 10 章会细讲，现在先有个印象就行。
+跟读时可以先试试两种常见的语调："Is it working now?" 句尾上扬，"When did it start?" 句尾下落。说话时的语调会随语境变化，第 10 章会具体讲。
 
 ## 卡住的时候，先用这两招
 
@@ -78,7 +80,7 @@
 - 🔊 Quick question. Are you on the VPN right now?
 - 🔊 Let me ask you this. Does it happen on other websites too?
 
-**第二招：想不起问句怎么倒装，就说陈述句，后面加个 "right?"。** 这和中文在句尾加"对吧"差不多，母语者天天这么说，完全不算错。
+**第二招：已经有线索时，用陈述句加 "right?" 来确认。** 这和中文在句尾加"对吧"差不多。要是还不知道情况，就问一个简短的问题，比如 "At home or in the office?"
 
 - 🔊 You're working from home today, right?
 - 🔊 It worked fine yesterday, right?
@@ -92,7 +94,7 @@
 
 **练习 2：看回答，想问句。** 下面是用户的回答，你刚才问的是什么？说出来，再看答案。
 
-1. "Since this morning, I think."
+1. "This morning, I think."
 2. "Just me. My coworker's is fine."
 3. "It says 'Can't connect to the server.'"
 4. "Yeah, I restarted it twice already."
@@ -103,7 +105,7 @@
 
 1. When did it start?
 2. Is it just you, or is anyone else having the same problem?
-3. What does it say, exactly?（或者 Are you getting any kind of error message?）
+3. What does it say, exactly?
 4. Have you tried restarting it?
 5. Are you in the office today, or working from home?
 6. Is there anything else I can help you with?
@@ -138,12 +140,12 @@
 > **User (Megan):** Hi Alex. My Outlook won't open. It just keeps loading and then nothing happens.
 > **Agent:** Okay, sorry about that. Could I get your name and employee ID, please?
 > **User (Megan):** Sure, it's Megan Lewis, and my ID is 40-28-17.
-> **Agent:** Thanks, Megan. So when did it start?
+> **Agent:** Thanks, Megan. I've found your account. So when did it start?
 > **User (Megan):** This morning. It was fine yesterday.
 > **Agent:** Got it. Are you getting any kind of error message?
 > **User (Megan):** No, it just shows the loading screen forever.
 > **Agent:** Okay. And is it just you, or is anyone else having the same problem?
-> **User (Megan):** I don't think so. Nobody on my team said anything.
+> **User (Megan):** I think it's just me. Nobody on my team has mentioned it.
 > **Agent:** Have you tried restarting your laptop?
 > **User (Megan):** Not yet, no.
 > **Agent:** Could you give that a try for me? I'll stay on the line.
@@ -172,12 +174,12 @@
 | 具体是什么情况？ | So what's going on with it? | It keeps freezing every few minutes. |
 | 有没有出现什么报错？ | Are you getting any kind of error message? | Yeah, a red box pops up. |
 | 报错具体写的是什么？ | What does it say, exactly? | It says "Something went wrong." |
-| 什么时候开始的？ | When did it start? | Since this morning, I think. |
+| 什么时候开始的？ | When did it start? | This morning, I think. |
 | 是每次都这样，还是偶尔？ | Does it happen every time, or just sometimes? | Just sometimes. Mostly in the afternoon. |
 | 只有您这样，还是别人也遇到了？ | Is it just you, or is anyone else having the same problem? | Just me. My coworker's is fine. |
 | 您今天在公司，还是在家办公？ | Are you in the office today, or working from home? | I'm at home today. |
 | 最近有没有什么变化，比如更新或装了新软件？ | Has anything changed recently, like an update or a new app? | Well, it did an update last night. |
-| 您目前都试过哪些办法了？ | What have you tried so far? | I restarted it and cleared my browser. |
+| 您目前都试过哪些办法了？ | What have you tried so far? | I restarted my laptop and cleared my browser cache. |
 | 试过重启吗？ | Have you tried restarting it? | Yeah, twice already. |
 | 能截个图发给我吗？ | Could you send me a screenshot of that? | Sure, sending it on Teams now. |
 | 我远程连一下您的电脑，可以吗？ | Is it okay if I connect to your computer remotely? | Yeah, go ahead. |
@@ -190,4 +192,4 @@
 
 ## 小结
 
-这二十句能撑起大部分日常的电话。今天先把它们用起来，用的时候卡住也没关系，记下卡在哪儿。卡住时，先说一句 "Okay, so…" 给自己留点时间；实在想不起问句怎么说，就说陈述句，再加个 "right?"。从下一章开始，我们看看问句为什么会卡住，以及怎么让它不再卡住。
+这二十句能撑起不少日常的电话。今天先把它们用起来，记下自己卡在哪儿。卡住时，可以先说一句 "Okay, so…" 给自己留点时间。手上有线索时，也可以用 "right?" 确认。下一章讲为什么开头容易卡住。

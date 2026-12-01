@@ -10,13 +10,13 @@
 
 | 字母 | 客服会问你 | 提前准备什么 |
 |---|---|---|
-| S | 具体是什么现象？ | 一句话说清楚：是每天晚上断网，还是一直很慢 |
-| C | 最近有什么变化？ | 换了路由器？搬了家？改了套餐？ |
-| O | 什么时候开始的，多久一次？ | 从周一开始，每天晚上八点左右 |
-| P | 影响到哪些设备？ | 所有设备都断，还是只有电脑 |
-| E | 有没有报错？ | 报错原文、截图、路由器指示灯的颜色 |
-| I | 对你影响多大？ | 在家办公，周四有个重要的会 |
-| T | 你已经试过什么？ | 重启过路由器，检查过网线 |
+| `S` | 具体是什么现象？ | 一句话说清楚：是每天晚上断网，还是一直很慢 |
+| `C` | 最近有什么变化？ | 换了路由器？搬了家？改了套餐？ |
+| `O` | 什么时候开始的，多久一次？ | 从周一开始，每天晚上八点左右 |
+| `P` | 哪些设备、在哪儿、用什么连接时会断？ | 所有设备都断还是只有电脑；是连 Wi-Fi 才断，还是插网线也断 |
+| `E` | 有没有报错？ | 报错原文、截图、路由器指示灯的颜色 |
+| `I` | 对你影响多大？ | 在家办公，周四有个重要的会 |
+| `T` | 你已经试过什么？ | 重启过路由器，检查过网线 |
 
 把最重要的几项写成两三句话，电话一接通就先说出来：
 
@@ -69,7 +69,7 @@
 - 🔊 Could I get a case number for this call?
 - 🔊 And can I get your name, in case I need to call back?
 
-编号一定要拿到，最好也记下客服的名字。下次再打电话时，可以说 "I called on Monday and spoke with Marcus. The case number is…"，对方马上就能查到之前的记录，你也不用从头讲一遍。
+能拿到编号就记下来，最好也记下通话日期和客服的名字。下次再打电话时，可以说 "I called on Monday and spoke with Marcus. The case number is…"，方便对方查记录。有的客服不给编号，那就记下日期、客服的名字和说好的下一步。
 
 挂电话之前，把下一步确认一遍，和你在服务台上收尾时做的一样：
 
@@ -89,7 +89,9 @@
 
 如果你已经试过某些办法，请对方记下来，下次就不用再试一遍：
 
-- 🔊 Could you make a note that I've already reset the router twice?
+- 🔊 Could you make a note that I've already restarted the router twice?
+
+关掉再打开路由器叫 restart。恢复出厂设置叫 factory reset，会清掉设置。和客服确认你们说的是哪一步。
 
 ## 跟我读
 
@@ -156,7 +158,7 @@ Hi, I'm calling about my laptop. The battery looks swollen, and it's pushing up 
 
 <details markdown="1"><summary>参考说法</summary>
 
-So just to confirm, I'll get seventy-five dollars back on my card in five to seven business days, and I'll get an email about it, right?
+So just to confirm, I'll get seventy-five dollars back on the same card I paid with in five to seven business days, and I'll get a confirmation email, right?
 
 </details>
 
@@ -183,9 +185,13 @@ So just to confirm, I'll get seventy-five dollars back on my card in five to sev
 > **User (Marcus):** Yes, someone eighteen or older needs to be there.
 > **Agent:** Okay. And will there be any charge for the visit?
 > **User (Marcus):** If the problem's on our side, there's no charge.
-> **Agent:** Great. Could I get a case number for this call?
+> **Agent:** And if the problem's on my end, how much could I be charged?
+> **User (Marcus):** There could be a ninety-nine-dollar service fee. The technician will let you know before doing any work.
+> **Agent:** Got it. Could I get a case number for this call?
 > **User (Marcus):** Sure, it's 7-7-4-0-1-2.
-> **Agent:** So that's 7-7-4, 0-1-2. And just to confirm, a technician's coming Wednesday between one and five, and there's no charge if it's on your end, right?
+> **Agent:** So that's 7-7-4, 0-1-2. And a technician's coming Wednesday between one and five, right?
+> **User (Marcus):** That's right.
+> **Agent:** And no charge if it's on your end, but there could be a ninety-nine-dollar fee if it's on mine, right?
 > **User (Marcus):** That's right.
 > **Agent:** Thanks, Marcus. Is there anything I need to do before then?
 > **User (Marcus):** Nope, just make sure they can get to the modem.
@@ -195,19 +201,19 @@ So just to confirm, I'll get seventy-five dollars back on my card in five to sev
 - Alex 一开口就说清楚了现象、时间和试过的办法，这就是按 SCOPE IT 准备的开场总结。Marcus 不用再问 "When did it start?" 或者 "Have you restarted the router?"。
 - 听到不熟悉的说法（signal errors），Alex 马上问："What does that usually mean?"
 - "Would it be possible to do Wednesday? I work from home, and…" 想换时间，先问，再说原因。
-- 编号分成两组念回去，最后用 ", right?" 把时间和费用一起确认。这些都是你在服务台上每天做的事，只是换了个位置。
+- 听到"我们这边的问题不收费"，Alex 接着问如果是自己这边的问题会收多少。最后，她把编号分成两组念回去，再分别确认时间和收费条件。
 
 ## 常见错误
 
 - **电话一接通就从头讲经过。** "So, last week, I was watching TV, and then…" 先用两三句话说出现象、时间和试过的办法，细节等对方问。
-- **没拿到编号就挂了。** 下次打电话又得从头讲一遍。
+- **挂电话前没问有没有编号。** 有就记下来，方便下次接着说。没有编号，也可以记下通话日期、客服名字和下一步。
 - **一不顺利就要找经理。** 先问 "Is there someone else who could look at this?"，真需要升级，再客气地提出来。
 - **在语音菜单里说一大段话。** 自动系统只听得懂关键词。
 - **挂电话前不确认下一步。** 用 ", right?" 把时间、费用和接下来谁做什么确认一遍。
 
 ## 上班试试
 
-下次需要打客服电话，或者在公司里给供应商的技术支持打电话之前，先花两分钟写下两三句开场总结，以及你最想问的三个问题。通话结束前，一定要拿到编号，并复述确认一遍。
+下次需要打客服电话，或者在公司里给供应商的技术支持打电话之前，先花两分钟写下两三句开场总结，以及你最想问的三个问题。通话结束前，问问有没有编号，有的话念回去确认一遍。最后再把说好的下一步复述一遍。
 
 ## 记忆卡片
 
@@ -229,8 +235,8 @@ So just to confirm, I'll get seventy-five dollars back on my card in five to sev
 | 明白。有没有别人能看看这个问题？ | I understand. Is there someone else who could look at this? | Let me get my supervisor. |
 | 如果这个办法不行，下一步是什么？ | What would be the next step if this doesn't work? | We'd send a technician out. |
 | 能请主管来接一下吗？这已经是我第三次打来了。 | Would it be possible to speak with a supervisor? This is the third time I've called about it. | Of course. One moment, please. |
-| 能帮我记一下我已经重置过两次路由器了吗？ | Could you make a note that I've already reset the router twice? | Sure, I've added that. |
+| 能帮我记一下我已经重启过两次路由器了吗？ | Could you make a note that I've already restarted the router twice? | Sure, I've added that. |
 
 ## 小结
 
-打客服电话时，你在服务台上的经验全都用得上。打之前，按 SCOPE IT 准备好两三句开场总结，再写下你最想问的几个问题。通话中，问原因、问对方能做什么、问时间、问费用，最后一定要拿到编号。办不下来时，先问 "Is there someone else who could look at this?"；需要找主管，也客气地提，并说明原因。挂电话之前，用 ", right?" 把下一步确认一遍。
+打客服电话之前，按 SCOPE IT 准备好两三句开场总结，再写下你最想问的几个问题。通话中，根据情况问原因、时间、费用，也问问对方能做什么。办不下来时，先问 "Is there someone else who could look at this?"；需要找主管，也客气地提，并说明原因。挂电话之前问有没有编号，再用 ", right?" 把下一步确认一遍。

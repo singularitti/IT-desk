@@ -32,11 +32,11 @@ have 后面跟的是动词的过去分词（tried、changed、installed）。服
 | delete | deleted |
 | move | moved |
 
-**Have 和 Did 怎么选？** 问句里如果有具体的过去时间（this morning、yesterday、at 9），用 did："Did you restart it this morning?" 没有具体时间，只是问"到现在为止有没有做过"，用 have："Have you restarted it?"
+**Have 和 Did 怎么选？** 问已经结束的时段或某次过去的动作，用 did，比如 "Did you restart it yesterday?" 把时间算到现在，问这段时间里做过什么，可以用 have，比如 "Have you restarted it since the update?" 像 this morning 这样的说法要看语境。早上还没过完，可以问 "Have you restarted it yet this morning?" 下午回头问，通常说 "Did you restart it this morning?"
 
-不过也别太纠结。美国人口语里常常用 did 代替 have，"Did you try restarting it?" 和 "Have you tried restarting it?" 都很自然。用错了对方也能听懂。
+美国口语里，排查时问 "Did you try restarting it?" 和 "Have you tried restarting it?" 都很自然。问某种情况持续到现在时，"How long has this been happening?" 用的还是 have。
 
-最值得背熟的一个句型是 **Have you tried + 动词 -ing？**，用来问"你试过……的办法吗"：
+问对方试过某个办法没有，可以用 "Have you tried signing out and back in?"。在 tried 后面说出试过的动作，动作词用 -ing 形式。
 
 - 🔊 Have you tried signing out and back in?
 - 🔊 Have you tried a different browser?
@@ -54,7 +54,7 @@ can you 随意一点，could you 稍微客气一点，对同事两个都可以�
 
 can 也可以问"能不能做到"：
 
-- 🔊 Can you get into your email on your phone?（你用手机能进邮箱吗？）
+- 🔊 Can you get into your email on your phone?（您用手机能进邮箱吗？）
 - 🔊 Can you see the little lock icon?（能看到那个小锁的图标吗？）
 
 ## Do you want me to… / Would you like me to…：提出帮忙
@@ -68,7 +68,7 @@ can 也可以问"能不能做到"：
 | Would you like me to…? | Would you like me to email you the steps? |
 | Should I…?（问对方希望你怎么做） | Should I go ahead and reset it? |
 
-注意 "Do you want me to send…" 这个结构：want 后面是 me，再接 to 加动词原形。中文"要不要我发给你"很容易直接翻成 "Do you want I send you…"，这是错的。
+注意 "Do you want me to send…" 这个结构：want 后面是 me，再接 to 加动词原形。中文"要不要我发给你"容易被直译成 `Do you want I send you…`。
 
 ## Can I… / Is it okay if I…：请求许可
 
@@ -79,7 +79,7 @@ can 也可以问"能不能做到"：
 - 🔊 Do you mind if I take control of your mouse for a minute?
 - 🔊 Would it be okay if I put you on a short hold?
 
-**"Do you mind if…?" 的回答要特别注意。** 这句话字面意思是"你介意……吗"，所以对方回答 "No" 或者 "Not at all"，意思是"不介意，你弄吧"。回答 "Yes" 反而是"我介意"。听到 "No, go ahead"，就可以开始了。
+**"Do you mind if…?" 的回答要特别注意。** 这句话问的是"您介意……吗"。"No, go ahead" 明确表示允许。要远程操作时，如果只听到 "Sure" 或一个不清楚的 yes/no，可以改问 "Just to confirm, is it okay if I take control now?" 征得明确同意后，再请对方在软件里允许控制。允许看屏幕和允许操作电脑是两件事。
 
 另外，IT 同行之间常说 "Can I remote in?"（我远程进去一下？），但很多用户不熟悉这个说法。对用户还是说 "connect to your computer remotely" 更清楚。
 
@@ -111,16 +111,16 @@ can 也可以问"能不能做到"：
 
 **练习 1：Did 还是 Have？** 用 did 或 have 开头，说出整句。
 
-1. 问他今天早上有没有重启
+1. 现在是下午，问他今天早上有没有重启
 2. 问他以前有没有遇到过这个问题
 3. 问他昨天有没有收到那封邮件
 4. 问他有没有试过换个浏览器
 
 <details markdown="1"><summary>看答案</summary>
 
-1. Did you restart it this morning?（有具体时间）
+1. Did you restart it this morning?（早上已经过去了）
 2. Have you had this problem before? 或 Has this happened before?
-3. Did you get that email yesterday?（有具体时间）
+3. Did you get that email yesterday?（昨天已经过去了）
 4. Have you tried a different browser?（Did you try a different browser? 在美式口语里也很自然）
 
 </details>
@@ -152,9 +152,7 @@ can 也可以问"能不能做到"：
 
 <details markdown="1"><summary>看答案</summary>
 
-1、2、4 都表示可以。3 是"稍等一下"，先别动。
-
-"Sure" 字面上像是"当然介意"，但母语者经常这么回答，意思是"当然可以"。听语气就能判断。
+1 和 2 都表示不介意。3 是请你等一下。4 常被用来表示"当然可以"，但在接管电脑前，听到一句 "Sure" 时可以用 "Is it okay if I take control now?" 再明确确认一次。等用户在软件里允许控制后，再操作。
 
 </details>
 
@@ -162,24 +160,24 @@ can 也可以问"能不能做到"：
 
 #### 对话：远程看一下（电话）
 
-> **Agent:** Okay, Aisha, I think it'll be faster if I take a look myself. Is it okay if I connect to your computer remotely?
-> **User (Aisha):** Sure, what do I need to do?
-> **Agent:** You should see a pop-up from Quick Assist in a second. Can you click "Allow" for me?
-> **User (Aisha):** Okay… done. I can see your cursor moving.
-> **Agent:** Great. Do you mind if I take control of your mouse for a minute?
-> **User (Aisha):** No, go ahead.
-> **Agent:** Thanks. Have you installed anything new this week?
-> **User (Aisha):** Um, maybe a PDF thing? Our client sent it over.
-> **Agent:** Okay, I see it here. Would you like me to remove it and see if that fixes things?
-> **User (Aisha):** Yeah, please.
-> **Agent:** Done. It's going to ask you to restart. Quick Assist will disconnect, but do you want me to stay on the line while it restarts?
+> **Agent:** Okay, Aisha, is it okay if I view your screen through Quick Assist?
+> **User (Aisha):** Yes, you can view it. I entered the Quick Assist code you gave me. Now there's an "Allow" button.
+> **Agent:** Can you click "Allow" to share your screen?
+> **User (Aisha):** Okay, done.
+> **Agent:** Thanks, I can see your screen now. Have you installed anything new this week?
+> **User (Aisha):** Um, maybe a PDF app? A client sent it over.
+> **Agent:** Let's leave that app alone while we check where it came from. Is it okay if I take control to check your default PDF app?
+> **User (Aisha):** Yes, go ahead.
+> **Agent:** I just sent the request. Can you click "Allow" to give me control?
+> **User (Aisha):** Okay, I clicked it.
+> **Agent:** Thanks. Looks like the default app was changed. Would you like me to show you where to check that setting?
 > **User (Aisha):** That'd be great, thanks.
 
 点评：
 
-- Alex 每一步动作之前都先征得同意：要远程连接时问 "Is it okay if…"，要控制鼠标时问 "Do you mind if…"，要卸载软件时问 "Would you like me to…"。这是远程支持的基本礼貌，很多公司也有这样的规定。
-- Aisha 回答 "No, go ahead."，意思是"不介意，你弄吧"。
-- "Have you installed anything new this week?" 没有具体的时间点，只是"这周以来"，用 have 很自然。
+- Alex 先征得同意查看屏幕。要操作电脑时，她又问了一次许可，等 Aisha 在 Quick Assist 里允许控制后才动手。
+- "Have you installed anything new this week?" 问的是从这周开始到现在的情况，用 have 很自然。
+- 软件来源还没查清时，Alex 先查看默认应用的设置。
 
 ## 常见错误
 
@@ -190,7 +188,7 @@ can 也可以问"能不能做到"：
 
 ## 上班试试
 
-今天每次需要远程连接，或者要让用户等一下，先问一句许可："Is it okay if I…?" 或者 "Do you mind if I…?"。再找一个机会主动提出帮忙："Would you like me to…?"
+今天需要远程查看、控制电脑或让用户稍等时，先说明要做的事，再用 "Is it okay if I…?" 征得同意。再找一个机会主动提出帮忙："Would you like me to…?"
 
 ## 记忆卡片
 
@@ -213,4 +211,4 @@ can 也可以问"能不能做到"：
 
 ## 小结
 
-问"做过没有"用 have，后面跟过去分词，最好用的句型是 "Have you tried + -ing?"；有具体过去时间时用 did。请人做事用 can you、could you；主动帮忙用 "Do you want me to…?"、"Would you like me to…?"；动对方的东西之前，用 "Is it okay if I…?"、"Do you mind if I…?" 先问一句。听到 "Do you mind…?" 的回答是 "No"，意思是可以。
+问截至现在的经历，可以用 have 加过去分词，比如 "Have you tried restarting it?"。问已经结束的时段，通常用 did。请人做事可以用 "Can you…?" 或 "Could you…?"，主动帮忙可以用 "Would you like me to…?"。查看屏幕和远程控制要分别征得同意，听到含糊的回答就再问清楚。

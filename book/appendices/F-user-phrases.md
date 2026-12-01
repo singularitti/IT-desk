@@ -36,14 +36,14 @@
 | It was working fine yesterday. | 昨天还好好的 | Did it restart for updates last night? |
 | I've tried everything. | 我全试过了 | Just so I don't repeat anything, what have you tried? |
 | I'm locked out. | 账号被锁了 | Are you seeing a message that says your account is locked? |
-| My password expired. | 密码过期了 | Are you on the office network, or at home? |
+| My password expired. | 密码过期了 | Are you at the office, at home, or somewhere else? |
 | It wants me to verify. | 它要我验证身份 | Is it asking for an Authenticator approval, or a code? |
 | I'm not getting the notification. | 收不到验证推送 | Did you get a new phone recently? |
 | The printer's jammed. | 打印机卡纸了 | Is there a message on the printer's screen? |
 | It's printing gibberish. | 打出来的是乱码 | Is it every document, or just one? |
 | My laptop won't charge. | 充不进电 | Is the little light on the charger on? |
 | The monitor isn't picking it up. | 显示器识别不到电脑 | Is the monitor showing "No signal"? |
-| It's super laggy on the VPN. | 连着 VPN 很卡 | Does it get better if you disconnect from the VPN? |
+| It's super laggy on the VPN. | 连着 VPN 很卡 | Is everything slow, or just certain apps? |
 | Can you just remote in? | 你直接远程进来吧 | Sure. You'll see a pop-up in a second. Can you click Allow? |
 | I'm in a meeting in five. | 我五分钟后有会 | Got it. Would a quick workaround help for now? |
 | No rush. | 不急 | Thanks! I'll get back to you by end of day. |

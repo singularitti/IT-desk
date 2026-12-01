@@ -14,6 +14,7 @@
 :root {
   --bg: #f6f4ef; --surface: #ffffff; --surface-2: #efece5; --fg: #1f2328; --muted: #686d76;
   --border: #e2ddd3; --accent: #1d7a6c; --accent-soft: #d9efe9; --user: #b0503a; --user-soft: #f7e3dc;
+  --accent-fg: #fff;
   --hl: #fff0b3; --shadow: 0 6px 24px rgba(30, 30, 20, .12);
   --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
           "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Roboto, sans-serif;
@@ -25,6 +26,7 @@
   :root:not([data-theme="light"]) {
     --bg: #16181d; --surface: #1e2128; --surface-2: #252932; --fg: #e7e5e0; --muted: #9aa0a9;
     --border: #2f343e; --accent: #57b9a8; --accent-soft: #1f3a36; --user: #e39079; --user-soft: #40291f;
+    --accent-fg: #16181d;
     --hl: #4b4120; --shadow: 0 6px 24px rgba(0, 0, 0, .45);
     color-scheme: dark;
   }
@@ -32,24 +34,27 @@
 :root[data-theme="dark"] {
   --bg: #16181d; --surface: #1e2128; --surface-2: #252932; --fg: #e7e5e0; --muted: #9aa0a9;
   --border: #2f343e; --accent: #57b9a8; --accent-soft: #1f3a36; --user: #e39079; --user-soft: #40291f;
+  --accent-fg: #16181d;
   --hl: #4b4120; --shadow: 0 6px 24px rgba(0, 0, 0, .45);
   color-scheme: dark;
 }
-html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+html { font-size: 17px; -webkit-text-size-adjust: 100%;
+       scroll-padding: 60px 0 calc(var(--player-clearance, 8px) + env(safe-area-inset-bottom)); }
 html[data-size="s"] { font-size: 15.5px; }
 html[data-size="l"] { font-size: 19px; }
 html[data-size="xl"] { font-size: 21px; }
 * { box-sizing: border-box; }
 body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font);
        line-height: 1.75; overflow-wrap: break-word; }
+body.modal-open { overflow: hidden; }
+[hidden] { display: none !important; }
 a { color: var(--accent); }
 button { font: inherit; color: inherit; }
 
 /* top bar */
 .topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px;
           height: 52px; padding: 0 8px; padding-top: env(safe-area-inset-top);
-          background: color-mix(in srgb, var(--bg) 88%, transparent);
-          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+          background: var(--bg);
           border-bottom: 1px solid var(--border); }
 .icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
             border: 0; background: transparent; border-radius: 10px; cursor: pointer; }
@@ -63,12 +68,12 @@ button { font: inherit; color: inherit; }
 /* drawer */
 .drawer { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, 330px);
           background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto;
-          transform: translateX(-102%); transition: transform .22s ease; padding: 12px 8px 40px;
+          padding: 12px 8px 40px;
           padding-top: calc(12px + env(safe-area-inset-top)); }
-.drawer.open { transform: none; box-shadow: var(--shadow); }
+.drawer[aria-modal="true"] { z-index: 46; box-shadow: var(--shadow); }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 10px; }
 .drawer-head a { font-weight: 700; color: var(--fg); text-decoration: none; }
-.scrim { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, .35); }
+.scrim { position: fixed; inset: 0; z-index: 45; background: rgba(0, 0, 0, .35); }
 .toc, .toc ol { list-style: none; margin: 0; padding: 0; }
 .toc .part > span { display: block; font-size: .78rem; color: var(--muted); letter-spacing: .04em;
                     padding: 14px 10px 4px; }
@@ -77,15 +82,14 @@ button { font: inherit; color: inherit; }
 .toc a:hover { background: var(--surface-2); }
 .toc a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
 @media (min-width: 1100px) {
-  .drawer { transform: none; top: 52px; padding-top: 12px; box-shadow: none; }
-  .drawer .close-btn, .drawer-head { display: none; }
-  .scrim { display: none; }
+  .drawer { top: 52px; padding-top: 12px; }
+  .drawer-head { display: none; }
   #menuBtn { display: none; }
   main { margin-left: 330px; }
 }
 
 /* reading column */
-main { padding: 8px 16px 40px; }
+main { padding: 8px 16px max(40px, calc(var(--player-clearance, 0px) + env(safe-area-inset-bottom))); }
 .doc { max-width: var(--col); margin: 0 auto; }
 .doc h1 { font-size: 1.75rem; line-height: 1.35; margin: 1.2rem 0 1rem; letter-spacing: .01em; }
 .part-label { margin: 1.4rem 0 0; color: var(--muted); font-size: .85rem; }
@@ -147,9 +151,9 @@ table.cards td:nth-child(2) { font-weight: 600; }
 .pill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 4px 14px;
         font-size: .85rem; cursor: pointer; line-height: 1.6; }
 .pill:hover { border-color: var(--accent); color: var(--accent); }
-.pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+.pill.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
 a.pill { text-decoration: none; display: inline-block; color: inherit; }
-a.pill.primary { color: #fff; }
+a.pill.primary { color: var(--accent-fg); }
 .turn { display: flex; gap: 10px; margin: 0; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
 .turn .who { flex: 0 0 4.6em; font-size: .8rem; font-weight: 700; padding-top: .22rem; line-height: 1.4;
              overflow: hidden; text-overflow: ellipsis; }
@@ -182,12 +186,11 @@ details[open] { padding-bottom: 6px; }
 
 /* pager */
 .pager { display: flex; justify-content: space-between; gap: 12px; max-width: var(--col); margin: 2.4rem auto 0;
-         padding: 0 0 120px; }
-.pager a { flex: 1; display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+         padding: 0; }
+.pager a { flex: 0 1 calc((100% - 12px) / 2); display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
            background: var(--surface); text-decoration: none; color: var(--fg); font-size: .9rem; line-height: 1.45; }
 .pager a small { display: block; color: var(--muted); font-size: .75rem; }
-.pager a.next { text-align: right; }
-.pager a[hidden] { display: block; visibility: hidden; }
+.pager a.next { text-align: right; margin-left: auto; }
 
 /* player */
 .player { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
@@ -199,7 +202,7 @@ details[open] { padding-bottom: 6px; }
 .player .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
 
 /* sheets */
-.sheet { position: fixed; z-index: 45; inset: auto 0 0 0; max-height: 85vh; overflow-y: auto; background: var(--surface);
+.sheet { position: fixed; z-index: 46; inset: auto 0 0 0; max-height: 85vh; overflow-y: auto; background: var(--surface);
          border-top: 1px solid var(--border); border-radius: 18px 18px 0 0; box-shadow: var(--shadow);
          padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
 @media (min-width: 720px) {
@@ -214,7 +217,7 @@ details[open] { padding-bottom: 6px; }
 .field input[type=range] { width: 100%; accent-color: var(--accent); }
 .seg { display: flex; gap: 6px; flex-wrap: wrap; }
 .seg button { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
-.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); border-color: var(--accent); }
 .results { list-style: none; padding: 0; margin: 0; }
 .results li a { display: block; padding: 10px 6px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg); }
 .results li a b { display: block; font-size: .85rem; color: var(--accent); }
@@ -229,28 +232,30 @@ details[open] { padding-bottom: 6px; }
 </head>
 <body>
 <header class="topbar">
-  <button class="icon-btn" id="menuBtn" aria-label="打开目录"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="icon-btn" id="menuBtn" aria-label="打开目录" aria-haspopup="dialog" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
   <a class="brand" href="#home">__TITLE__</a>
   <span class="crumb" id="crumb"></span>
-  <button class="icon-btn" id="searchBtn" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-  <button class="icon-btn" id="settingsBtn" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+  <button class="icon-btn" id="searchBtn" aria-label="搜索" aria-haspopup="dialog" aria-controls="search"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button class="icon-btn" id="settingsBtn" aria-label="设置" aria-haspopup="dialog" aria-controls="settings"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
 </header>
 
-<nav class="drawer" id="drawer" aria-label="目录">
+<div class="drawer" id="drawer" hidden>
   <div class="drawer-head"><a href="#home">__TITLE__</a>
     <button class="icon-btn close-btn" id="closeDrawer" aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-  <ol class="toc"><li><a href="#home">前言</a></li></ol>
-  <!--TOC-->
-</nav>
+  <nav aria-label="目录">
+    <ol class="toc"><li><a href="#home">前言</a></li></ol>
+    <!--TOC-->
+  </nav>
+</div>
 <div class="scrim" id="scrim" hidden></div>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!--CONTENT-->
-<nav class="pager" id="pager"><a id="prev" class="prev" href="#"></a><a id="next" class="next" href="#"></a></nav>
+<nav class="pager" id="pager" aria-label="章节导航"><a id="prev" class="prev" href="#"></a><a id="next" class="next" href="#"></a></nav>
 </main>
 
 <div class="player" id="player" hidden>
-  <div class="status" id="pStatus"></div>
+  <div class="status" id="pStatus" role="status"></div>
   <div class="row">
     <button class="pill primary" id="pDone" hidden>我说完了</button>
     <button class="pill" id="pPause">暂停</button>
@@ -260,7 +265,7 @@ details[open] { padding-bottom: 6px; }
   <div class="bar"><i id="pBar"></i></div>
 </div>
 
-<section class="sheet" id="settings" hidden aria-label="设置">
+<section class="sheet" id="settings" hidden role="dialog" aria-modal="true" aria-label="设置">
   <h2>设置 <button class="icon-btn" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
   <div class="field"><label for="rate">朗读速度：<span id="rateVal"></span></label>
     <input type="range" id="rate" min="0.6" max="1.3" step="0.05"></div>
@@ -281,9 +286,9 @@ details[open] { padding-bottom: 6px; }
   <p class="gloss">版本：__BUILD_DATE__</p>
 </section>
 
-<section class="sheet" id="search" hidden aria-label="搜索">
+<section class="sheet" id="search" hidden role="dialog" aria-modal="true" aria-label="搜索">
   <h2>搜索全书 <button class="icon-btn" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
-  <div class="field"><input type="search" id="q" placeholder="比如：VPN、Have you、二选一" autocomplete="off"></div>
+  <div class="field"><label for="q">关键词</label><input type="search" id="q" placeholder="比如：VPN、Have you、二选一" autocomplete="off"></div>
   <ul class="results" id="results"></ul>
 </section>
 
@@ -292,7 +297,6 @@ details[open] { padding-bottom: 6px; }
   "use strict";
   const NAV = /*NAV*/[];
   const AUDIO = /*AUDIO*/{};
-  const CLIPS = /*CLIPS*/{};
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
 
@@ -314,32 +318,86 @@ details[open] { padding-bottom: 6px; }
 
   function toast(msg) {
     const t = document.createElement("div");
-    t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+    t.className = "toast"; t.setAttribute("role", "status"); t.textContent = msg; document.body.appendChild(t);
     setTimeout(() => t.remove(), 2600);
   }
 
   // ---------- drawer & sheets
-  const drawer = $("#drawer"), scrim = $("#scrim");
-  const openDrawer = () => { drawer.classList.add("open"); scrim.hidden = false; };
-  const closeDrawer = () => { drawer.classList.remove("open"); scrim.hidden = true; };
-  $("#menuBtn").onclick = openDrawer;
-  $("#closeDrawer").onclick = closeDrawer;
-  scrim.onclick = () => { closeDrawer(); $$(".sheet").forEach(s => s.hidden = true); };
-  drawer.addEventListener("click", e => { if (e.target.closest("a")) closeDrawer(); });
-  function openSheet(id) { $$(".sheet").forEach(s => s.hidden = s.id !== id); scrim.hidden = false; }
-  $$(".sheet [data-close]").forEach(b => b.onclick = () => { b.closest(".sheet").hidden = true; scrim.hidden = true; });
+  const drawer = $("#drawer"), scrim = $("#scrim"), menuBtn = $("#menuBtn"), main = $("#main");
+  const desktop = matchMedia("(min-width: 1100px)");
+  const background = [$(".topbar"), main, $("#player"), drawer];
+  let overlay = null, overlayTrigger = null;
+  function openOverlay(panel, trigger, target) {
+    overlay = panel;
+    overlayTrigger = trigger;
+    window.scrollTo(window.scrollX, window.scrollY);
+    background.forEach(el => { el.inert = el !== panel; });
+    panel.hidden = false;
+    scrim.hidden = false;
+    document.body.classList.add("modal-open");
+    target.focus({ preventScroll: true });
+  }
+  function closeOverlay(restoreFocus = true) {
+    if (!overlay) return;
+    if (overlay === drawer) {
+      drawer.hidden = !desktop.matches;
+      ["role", "aria-modal", "aria-label"].forEach(attr => drawer.removeAttribute(attr));
+      menuBtn.setAttribute("aria-expanded", "false");
+    } else {
+      overlay.hidden = true;
+    }
+    overlay = null;
+    scrim.hidden = true;
+    document.body.classList.remove("modal-open");
+    background.forEach(el => { el.inert = false; });
+    if (restoreFocus) overlayTrigger.focus({ preventScroll: true });
+    overlayTrigger = null;
+  }
+  function syncDrawer() {
+    if (desktop.matches && overlay === drawer) {
+      closeOverlay(false);
+      ($(".toc .current", drawer) || $(".toc a", drawer)).focus({ preventScroll: true });
+    } else {
+      if (!desktop.matches && drawer.contains(document.activeElement)) menuBtn.focus({ preventScroll: true });
+      drawer.hidden = !desktop.matches && overlay !== drawer;
+    }
+  }
+  desktop.addEventListener("change", syncDrawer);
+  syncDrawer();
+  menuBtn.onclick = () => {
+    drawer.setAttribute("role", "dialog");
+    drawer.setAttribute("aria-modal", "true");
+    drawer.setAttribute("aria-label", "目录");
+    menuBtn.setAttribute("aria-expanded", "true");
+    openOverlay(drawer, menuBtn, $("#closeDrawer"));
+  };
+  [scrim, $("#closeDrawer"), ...$$(".sheet [data-close]")].forEach(el => { el.onclick = () => closeOverlay(); });
   document.addEventListener("keydown", e => {
-    if (e.key === "Escape") { $$(".sheet").forEach(s => s.hidden = true); closeDrawer(); }
+    if (!overlay) return;
+    if (e.key === "Escape") {
+      e.preventDefault();
+      closeOverlay();
+    }
+    if (e.key === "Tab") {
+      const items = $$("a[href], button, input, select", overlay).filter(el => el.getClientRects().length);
+      const first = items[0], last = items.at(-1);
+      if ((e.shiftKey && document.activeElement === first) || (!e.shiftKey && document.activeElement === last)) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      }
+    }
   });
 
   // ---------- routing
   const keys = NAV.map(n => n.key);
   let current = null;
-  function show(key) {
+  function show(key, moveFocus = false) {
     if (!keys.includes(key)) key = "home";
     if (current === key) return;
     if (current) store.set("scroll." + current, window.scrollY);
-    stopAll();
+    clearTimeout(scrollTimer);
+    closeOverlay(false);
+    stopAll(false);
     $$(".doc").forEach(s => s.hidden = s.id !== key);
     const sec = document.getElementById(key);
     if (!sec) return;
@@ -348,13 +406,22 @@ details[open] { padding-bottom: 6px; }
     const n = NAV.find(x => x.key === key);
     $("#crumb").textContent = key === "home" ? "" : n.title;
     document.title = (key === "home" ? "" : n.title + " · ") + "__TITLE__";
-    $$(".toc a").forEach(a => a.classList.toggle("current", a.getAttribute("href") === "#" + key));
+    $$(".toc a").forEach(a => {
+      const active = a.getAttribute("href") === "#" + key;
+      a.classList.toggle("current", active);
+      if (active) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current");
+    });
     const i = keys.indexOf(key);
     setPager($("#prev"), NAV[i - 1], "上一章");
     setPager($("#next"), NAV[i + 1], "下一章");
     if (key !== "home") store.set("last", key);
-    const y = store.get("scroll." + key, 0);
-    window.scrollTo(0, key === "home" ? 0 : y);
+    const y = key === "home" ? 0 : store.get("scroll." + key, 0);
+    window.scrollTo(0, y);
+    if (moveFocus) {
+      const target = window.scrollY ? main : $("h1", sec);
+      target.tabIndex = -1;
+      target.focus({ preventScroll: true });
+    }
   }
   function setPager(a, n, label) {
     if (!n) { a.hidden = true; return; }
@@ -363,59 +430,61 @@ details[open] { padding-bottom: 6px; }
   }
   function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
   let scrollTimer = 0;
+  history.scrollRestoration = "manual";
   window.addEventListener("scroll", () => {
     clearTimeout(scrollTimer);
     scrollTimer = setTimeout(() => { if (current && current !== "home") store.set("scroll." + current, window.scrollY); }, 300);
   }, { passive: true });
-  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+  window.addEventListener("hashchange", () => show(location.hash.slice(1), true));
+  document.addEventListener("click", e => {
+    const link = e.target.closest('a[href^="#"]');
+    if (!link || e.button !== 0 || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const hash = link.getAttribute("href");
+    const key = hash.slice(1);
+    if (!keys.includes(key)) return;
+    e.preventDefault();
+    if (key === current) {
+      closeOverlay();
+      return;
+    }
+    if (location.hash !== hash) history.pushState(null, "", hash);
+    show(key, true);
+  });
 
   // ---------- enhance a section the first time it is shown
-  const CJK = /[　-〿一-鿿＀-￯]/;
+  const SPEAKABLE = ".say[data-say], .say-cell[data-say], .say-q[data-say], .turn[data-say]";
   function enhance(sec) {
     if (sec.dataset.ready) return;
     sec.dataset.ready = "1";
-    // English table cells become speakable
-    // columns that show wrong or awkward English are left silent
-    const SILENT = /错误|直译|别这么问|追责|别扭|需要判断|IT 的叫法/;
+    $$(SPEAKABLE, sec).forEach(el => {
+      el.setAttribute("role", "button");
+      el.tabIndex = 0;
+    });
     $$("table", sec).forEach(table => {
       const heads = $$("thead th", table).map(th => th.textContent);
       if (heads.length >= 3) {
         table.classList.add("stack");
         $$("tbody tr", table).forEach(tr => $$("td", tr).forEach((td, i) => { td.dataset.label = heads[i] || ""; }));
       }
-      $$("tbody tr", table).forEach(tr => {
-        $$("td", tr).forEach((td, i) => {
-          const t = td.textContent.trim();
-          if (SILENT.test(heads[i] || "")) return;
-          if (/[A-Za-z]{2,}/.test(t) && !CJK.test(t)) { td.classList.add("say-cell"); td.dataset.say = cleanSay(t); }
-        });
-      });
     });
-    // quoted English in running text, and links to other chapters
+    // Link references to other chapters and appendices.
     const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
       acceptNode(n) {
         const p = n.parentElement;
         if (!p || p.closest(".say, .say-cell, .turn, a, code, pre, summary, h1, .gloss")) return NodeFilter.FILTER_REJECT;
-        return /"[^"]*[A-Za-z][^"]*"|第 \d+ 章|附录 [A-J]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+        return /第 \d+ 章|附录 [A-J]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
       }
     });
     const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
-    const re = /"([^"一-鿿]*[A-Za-z][^"一-鿿]*)"|第 (\d+) 章|附录 ([A-J])/g;
+    const re = /第 (\d+) 章|附录 ([A-J])/g;
     nodes.forEach(node => {
       const s = node.nodeValue; let last = 0, m; const frag = document.createDocumentFragment(); let changed = false;
       re.lastIndex = 0;
       while ((m = re.exec(s))) {
         frag.appendChild(document.createTextNode(s.slice(last, m.index)));
         let el;
-        if (m[1] !== undefined) {
-          el = document.createElement("span"); el.className = "say-q"; el.dataset.say = cleanSay(m[1]); el.textContent = m[0];
-        } else if (m[2] !== undefined) {
-          const k = "ch" + String(m[2]).padStart(2, "0");
-          if (keys.includes(k) && k !== sec.id) { el = document.createElement("a"); el.href = "#" + k; el.textContent = m[0]; }
-        } else {
-          const k = "app" + m[3];
-          if (keys.includes(k) && k !== sec.id) { el = document.createElement("a"); el.href = "#" + k; el.textContent = m[0]; }
-        }
+        const k = m[1] === undefined ? "app" + m[2] : "ch" + m[1].padStart(2, "0");
+        if (keys.includes(k) && k !== sec.id) { el = document.createElement("a"); el.href = "#" + k; el.textContent = m[0]; }
         frag.appendChild(el || document.createTextNode(m[0]));
         changed = changed || !!el;
         last = re.lastIndex;
@@ -432,7 +501,7 @@ details[open] { padding-bottom: 6px; }
     if (says.length) {
       const b = document.createElement("button");
       b.className = "pill primary"; b.type = "button"; b.textContent = "跟读模式（" + says.length + " 句）";
-      b.onclick = () => runShadow(sec);
+      b.onclick = () => runShadow(sec, b);
       bar.appendChild(b);
     }
     const files = AUDIO[sec.id];
@@ -499,211 +568,368 @@ details[open] { padding-bottom: 6px; }
     });
     return pool.length ? pool[n % pool.length] : a;
   }
-  function cleanSay(t) {
-    return t.replace(/▒+/g, "something").replace(/（[^）]*）/g, "").replace(/\s+\/\s+/g, ". ").replace(/[　-〿一-鿿＀-￯]/g, "")
-            .replace(/\s+/g, " ").trim();
+  // Countdown for a playback deadline or a practice gap. It only runs while unpaused.
+  function countdown(ms, s, action) {
+    let left = ms, started = 0, timer = null;
+    function suspend() {
+      if (timer === null) return;
+      clearTimeout(timer);
+      timer = null;
+      left = Math.max(0, left - (performance.now() - started));
+    }
+    function sync() {
+      if (s?.paused) {
+        suspend();
+      } else if (timer === null) {
+        started = performance.now();
+        timer = setTimeout(() => {
+          timer = null;
+          left = 0;
+          s?.events.removeEventListener("pausechange", sync);
+          action();
+        }, left);
+      }
+    }
+    s?.events.addEventListener("pausechange", sync);
+    sync();
+    return {
+      elapsed: () => ms - left + (timer === null ? 0 : performance.now() - started),
+      cancel() {
+        suspend();
+        s?.events.removeEventListener("pausechange", sync);
+      }
+    };
   }
-  let speakToken = 0;
-  function speakDevice(text, voice) {
+
+  let playback = null;
+  function stopSound() {
+    const active = playback;
+    playback = null;
+    active?.abort();
+  }
+  async function loadClip(clip, signal) {
+    const request = new AbortController();
+    const abort = () => request.abort();
+    signal.addEventListener("abort", abort, { once: true });
+    const timer = setTimeout(abort, 15000);
+    try {
+      const response = await fetch("audio/clips/" + clip + ".m4a", { signal: request.signal });
+      if (response.status === 200) return await response.blob();
+    } catch {
+      // Network and cache misses use the device voice.
+    } finally {
+      clearTimeout(timer);
+      signal.removeEventListener("abort", abort);
+    }
+    return null;
+  }
+  async function playClip(blob, timeout, s, signal) {
+    const url = URL.createObjectURL(blob);
+    try {
+      const audio = new Audio(url);
+      audio.playbackRate = prefs.rate;
+      audio.preservesPitch = true;
+      return await new Promise(resolve => {
+        let settled = false, attempt = 0;
+        const timer = countdown(timeout, s, () => finish(false));
+        const abort = () => finish(false);
+        function finish(ok) {
+          if (settled) return;
+          settled = true;
+          timer.cancel();
+          s?.events.removeEventListener("pausechange", sync);
+          signal.removeEventListener("abort", abort);
+          audio.onended = audio.onerror = null;
+          audio.pause();
+          resolve(ok ? 1000 * audio.currentTime / audio.playbackRate : null);
+        }
+        function sync() {
+          const id = ++attempt;
+          if (s?.paused) {
+            audio.pause();
+            return;
+          }
+          const failed = () => { if (id === attempt) finish(false); };
+          try {
+            audio.play().catch(failed);
+          } catch {
+            failed();
+          }
+        }
+        audio.onended = () => finish(true);
+        audio.onerror = abort;
+        signal.addEventListener("abort", abort, { once: true });
+        s?.events.addEventListener("pausechange", sync);
+        sync();
+      });
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
+  function speakDevice(text, voice, timeout, s, signal) {
+    if (!synth || !window.SpeechSynthesisUtterance) return Promise.resolve(null);
     return new Promise(resolve => {
-      if (!synth) { toast("这个浏览器不支持朗读"); resolve(0); return; }
-      const token = ++speakToken;
-      synth.cancel();
       const u = new SpeechSynthesisUtterance(text);
       const v = voice || agentVoice();
-      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+      if (v) u.voice = v;
+      u.lang = v?.lang || "en-US";
       u.rate = prefs.rate;
-      const t0 = performance.now();
-      let done = false;
-      const finish = () => { if (done) return; done = true; clearInterval(keep); resolve(token === speakToken ? (performance.now() - t0) : -1); };
-      u.onend = finish; u.onerror = finish;
-      // Chrome on desktop sometimes stalls long queues; nudge it.
-      const keep = setInterval(() => { if (synth.paused) synth.resume(); }, 5000);
-      setTimeout(() => synth.speak(u), 30);
-      // safety net in case onend never fires
-      setTimeout(finish, Math.max(6000, text.length * 220 / prefs.rate));
+      let started = false, settled = false;
+      const timer = countdown(timeout, s, () => finish(false));
+      const delay = countdown(30, s, () => {
+        if (signal.aborted) return finish(false);
+        started = true;
+        try {
+          if (synth.paused) synth.resume();
+          synth.speak(u);
+        } catch {
+          finish(false);
+        }
+      });
+      const abort = () => finish(false);
+      function finish(ok) {
+        if (settled) return;
+        settled = true;
+        const elapsed = Math.max(0, timer.elapsed() - 30);
+        timer.cancel();
+        delay.cancel();
+        s?.events.removeEventListener("pausechange", sync);
+        signal.removeEventListener("abort", abort);
+        u.onend = u.onerror = null;
+        if (started && !ok) synth.cancel();
+        resolve(ok ? elapsed : null);
+      }
+      function sync() {
+        if (!started) return;
+        if (s.paused) synth.pause(); else synth.resume();
+      }
+      u.onend = () => finish(true);
+      u.onerror = abort;
+      signal.addEventListener("abort", abort, { once: true });
+      s?.events.addEventListener("pausechange", sync);
     });
   }
-
-  // Natural-voice clips (Kokoro), made by tools/audio.py. Missing clip or offline file -> device voice.
-  const normKey = t => t.toLowerCase().replace(/[^a-z0-9']+/g, " ").trim();
-  const clipUrls = new Map();
-  let clipAudio = null;
-  async function clipUrl(id) {
-    if (clipUrls.has(id)) return clipUrls.get(id);
-    const r = await fetch("audio/clips/" + id + ".m4a");
-    if (!r.ok) throw new Error("missing clip");
-    const url = URL.createObjectURL(await r.blob());
-    clipUrls.set(id, url);
-    return url;
-  }
-  function stopSound() {
-    speakToken++;
-    if (synth) synth.cancel();
-    if (clipAudio) { const a = clipAudio; clipAudio = null; a.pause(); }
-  }
-  function speak(text, voice, clip) {
-    const id = prefs.engine === "natural" && location.protocol.startsWith("http") ? (clip || CLIPS[normKey(text)]) : null;
-    if (!id) return speakDevice(text, voice);
-    return new Promise(async resolve => {
-      const token = ++speakToken;
-      if (synth) synth.cancel();
-      if (clipAudio) { const old = clipAudio; clipAudio = null; old.pause(); }
-      let url;
-      try { url = await clipUrl(id); } catch (e) { resolve(token === speakToken ? await speakDevice(text, voice) : -1); return; }
-      if (token !== speakToken) { resolve(-1); return; }
-      const a = new Audio(url);
-      clipAudio = a;
-      a.playbackRate = prefs.rate;
-      a.preservesPitch = true;
-      const t0 = performance.now();
-      let done = false;
-      const finish = () => {
-        if (done) return;
-        done = true;
-        if (clipAudio === a) clipAudio = null;
-        resolve(token === speakToken ? performance.now() - t0 : -1);
-      };
-      a.onended = finish; a.onerror = finish; a.onpause = finish;
-      a.play().catch(finish);
-    });
-  }
-
-  // single taps
-  document.addEventListener("click", e => {
-    const el = e.target.closest(".say, .say-cell, .say-q, .turn");
-    if (!el || e.target.closest("a, button, summary")) return;
-    if (session) return;
-    const text = el.dataset.say; if (!text) return;
-    let voice = null;
-    if (el.classList.contains("turn") && el.classList.contains("user")) {
-      const dl = el.closest(".dialog"); voice = userVoice(dialogIndex(dl));
+  async function speak(text, voice, clip, s) {
+    stopSound();
+    const active = new AbortController();
+    playback = active;
+    const { signal } = active;
+    const timeout = Math.max(10000, text.length * 300 / prefs.rate);
+    try {
+      if (clip && prefs.engine === "natural" && /^https?:$/.test(location.protocol)) {
+        try {
+          const blob = await loadClip(clip, signal);
+          if (blob && !signal.aborted) {
+            const duration = await playClip(blob, timeout, s, signal);
+            if (duration !== null) return duration;
+          }
+        } catch {
+          // The browser may be unable to decode or play the clip.
+        }
+      }
+      if (signal.aborted) return null;
+      const duration = await speakDevice(text, voice, timeout, s, signal).catch(() => null);
+      if (duration === null && !signal.aborted && !s) toast("无法播放这句的语音。");
+      return duration;
+    } finally {
+      if (playback === active) playback = null;
     }
-    $$(".speaking").forEach(x => x.classList.remove("speaking"));
+  }
+
+  // ---------- individual lines
+  let activeTap = null;
+  function tapSpeak(el) {
+    if (session) return;
+    const dl = el.closest(".dialog");
+    const voice = dl && el.classList.contains("user") ? userVoice(dialogIndex(dl)) : null;
+    const tap = { el };
+    activeTap?.el.classList.remove("speaking");
+    activeTap = tap;
     el.classList.add("speaking");
-    speak(text, voice, el.dataset.clip).then(() => el.classList.remove("speaking"));
+    speak(el.dataset.say, voice, el.dataset.clip).then(() => {
+      if (activeTap !== tap) return;
+      activeTap = null;
+      el.classList.remove("speaking");
+    });
+  }
+  document.addEventListener("click", e => {
+    const el = e.target.closest(SPEAKABLE);
+    if (el && !e.target.closest("a, button, summary")) tapSpeak(el);
+  });
+  document.addEventListener("keydown", e => {
+    if (!e.target.matches(SPEAKABLE) || (e.key !== "Enter" && e.key !== " ")) return;
+    e.preventDefault();
+    if (!e.repeat) tapSpeak(e.target);
   });
   function dialogIndex(dl) { return $$(".dialog").indexOf(dl); }
 
   // ---------- guided sessions: shadowing, dialog, reply practice
   let session = null;
-  const player = $("#player"), pStatus = $("#pStatus"), pBar = $("#pBar"), pDone = $("#pDone");
-  function sleep(ms, s) {
+  const player = $("#player"), pStatus = $("#pStatus"), pBar = $("#pBar"), pDone = $("#pDone"), pPause = $("#pPause");
+  const pNext = $("#pNext"), pStop = $("#pStop");
+  new ResizeObserver(() => {
+    const height = player.hidden ? 0 : player.getBoundingClientRect().height;
+    document.documentElement.style.setProperty("--player-clearance", height ? (height + 24) + "px" : "8px");
+  }).observe(player);
+  function wait(ms, s, step, offerDone = false) {
     return new Promise(resolve => {
-      const end = performance.now() + ms;
-      const tick = () => {
-        if (!s.alive) return resolve(false);
-        if (s.skip) { s.skip = false; return resolve(true); }
-        if (s.paused) return setTimeout(tick, 120);
-        if (performance.now() >= end) return resolve(true);
-        setTimeout(tick, 80);
-      };
-      tick();
+      const { signal } = step;
+      const timer = ms === null ? null : countdown(ms, s, () => finish(true));
+      const abort = () => finish(false);
+      function finish(ready) {
+        timer?.cancel();
+        signal.removeEventListener("abort", abort);
+        if (offerDone && session === s && s.step === step) {
+          s.done = null;
+          if (document.activeElement === pDone) pPause.focus({ preventScroll: true });
+          pDone.hidden = true;
+        }
+        resolve(ready);
+      }
+      if (offerDone) {
+        pDone.hidden = false;
+        s.done = () => finish(true);
+      }
+      signal.addEventListener("abort", abort, { once: true });
     });
   }
-  function waitTap(ms, s) {
-    return new Promise(resolve => {
-      pDone.hidden = false;
-      let finished = false;
-      const done = () => { if (finished) return; finished = true; pDone.hidden = true; pDone.onclick = null; resolve(true); };
-      pDone.onclick = done;
-      if (prefs.reply === "auto") sleep(ms, s).then(done);
-      else (function poll() { if (!s.alive || s.skip) { s.skip = false; done(); } else if (!finished) setTimeout(poll, 120); })();
-    });
-  }
-  async function speakIn(s, text, voice, clip) {
-    while (s.alive) {
-      if (s.paused) { await sleep(150, s); continue; }
-      const ms = await speak(text, voice, clip);
-      if (!s.alive) return 0;
-      if (ms >= 0 && !s.paused) return ms;      // finished normally
-      if (s.skip) return 0;
-    }
-    return 0;
-  }
-  function startSession(label) {
-    stopAll();
-    session = { alive: true, paused: false, skip: false };
-    player.hidden = false; pDone.hidden = true;
-    $("#pPause").textContent = "暂停";
+  function startSession(label, trigger) {
+    stopAll(false);
+    session = { paused: false, events: new EventTarget(), trigger, step: null, done: null, finishTimer: null };
+    player.hidden = false;
+    pPause.hidden = pNext.hidden = false;
+    pPause.textContent = "暂停";
+    pStop.textContent = "停止";
+    pBar.style.width = "0";
     pStatus.textContent = label;
+    pPause.focus({ preventScroll: true });
     return session;
   }
-  function stopAll() {
-    if (session) session.alive = false;
+  function stopAll(restoreFocus = true) {
+    const s = session;
     session = null;
+    if (s) {
+      s.step?.abort();
+      clearTimeout(s.finishTimer);
+      if (restoreFocus && player.contains(document.activeElement) && !overlay) {
+        s.trigger.focus({ preventScroll: true });
+      }
+    }
+    activeTap = null;
     stopSound();
-    player.hidden = true; pDone.hidden = true;
-    $$(".speaking, .your-turn").forEach(x => x.classList.remove("speaking", "your-turn"));
-    $$(".dialog.reply").forEach(d => { d.classList.remove("reply"); $$(".revealed", d).forEach(t => t.classList.remove("revealed")); });
+    player.hidden = true;
+    pDone.hidden = true;
+    clearPracticeMarks();
   }
-  $("#pStop").onclick = stopAll;
-  $("#pNext").onclick = () => { if (session) { session.skip = true; stopSound(); } };
-  $("#pPause").onclick = () => {
+  function clearPracticeMarks() {
+    $$(".speaking, .your-turn").forEach(x => x.classList.remove("speaking", "your-turn"));
+    $$(".dialog.reply").forEach(d => {
+      d.classList.remove("reply");
+      $$(".revealed", d).forEach(t => t.classList.remove("revealed"));
+    });
+  }
+  pStop.onclick = () => stopAll();
+  pDone.onclick = () => session?.done?.();
+  pNext.onclick = () => {
     if (!session) return;
-    session.paused = !session.paused;
-    $("#pPause").textContent = session.paused ? "继续" : "暂停";
-    if (session.paused) stopSound();
+    if (!session.step) return stopAll();
+    session.step.abort();
+    stopSound();
   };
-  function focus(el) {
+  pPause.onclick = () => {
+    if (!session?.step) return;
+    session.paused = !session.paused;
+    pPause.textContent = session.paused ? "继续" : "暂停";
+    session.events.dispatchEvent(new Event("pausechange"));
+  };
+  function highlight(el) {
     $$(".speaking").forEach(x => x.classList.remove("speaking"));
     el.classList.add("speaking");
-    el.scrollIntoView({ block: "center", behavior: "smooth" });
+    centerInReader(el);
   }
-  async function runShadow(sec) {
+  function centerInReader(el) {
+    if (overlay) return;
+    const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+    el.scrollIntoView({ block: "center", behavior });
+  }
+  function finishSession(s, status) {
+    if (session !== s) return;
+    s.step = null;
+    pBar.style.width = "100%";
+    pStatus.textContent = status;
+    s.finishTimer = setTimeout(() => { if (session === s) stopAll(); }, 1500);
+  }
+  function haltSession(s) {
+    if (session !== s) return;
+    s.step = null;
+    clearPracticeMarks();
+    pStatus.textContent = "无法播放这句语音，练习已停止。请检查网络或更改设置中的发音方式。";
+    pStop.textContent = "关闭";
+    if (player.contains(document.activeElement)) pStop.focus({ preventScroll: true });
+    pPause.hidden = pNext.hidden = true;
+  }
+  async function runShadow(sec, trigger) {
     const items = $$(".say", sec);
-    const s = startSession("跟读模式：听一句，跟着说一句");
-    for (let i = 0; i < items.length && s.alive; i++) {
-      const el = items[i];
+    const s = startSession("跟读模式：听一句，跟着说一句", trigger);
+    for (const [i, el] of items.entries()) {
+      if (session !== s) return;
+      const step = s.step = new AbortController();
       pBar.style.width = (100 * i / items.length) + "%";
-      pStatus.textContent = "第 " + (i + 1) + " / " + items.length + " 句：先听";
-      focus(el);
-      const ms = await speakIn(s, el.dataset.say, null, el.dataset.clip);
-      if (!s.alive) break;
-      pStatus.textContent = "第 " + (i + 1) + " / " + items.length + " 句：轮到你说";
-      await sleep(Math.max(1500, ms * 1.2 + 1000), s);
+      const status = "第 " + (i + 1) + " / " + items.length + " 句：";
+      pStatus.textContent = status + "先听";
+      highlight(el);
+      const ms = await speak(el.dataset.say, null, el.dataset.clip, s);
+      if (step.signal.aborted) continue;
+      if (ms === null) return haltSession(s);
+      pStatus.textContent = status + "轮到你说";
+      await wait(Math.max(1500, ms * 1.2 + 1000), s, step);
     }
-    if (s.alive) { pBar.style.width = "100%"; pStatus.textContent = "这一章的句子读完了。"; setTimeout(() => { if (session === s) stopAll(); }, 1500); }
+    finishSession(s, "这一章的句子读完了。");
   }
-  async function runDialog(dl, reply) {
+  async function runDialog(dl, reply, trigger) {
     const turns = $$(".turn", dl);
-    const s = startSession(reply ? "接话练习：轮到 Alex 时，你来说" : "听对话");
+    const s = startSession(reply ? "接话练习：轮到 Alex 时，你来说" : "听对话", trigger);
     const uv = userVoice(dialogIndex(dl));
     if (reply) dl.classList.add("reply");
-    for (let i = 0; i < turns.length && s.alive; i++) {
-      const t = turns[i];
+    for (const [i, t] of turns.entries()) {
+      if (session !== s) return;
+      const step = s.step = new AbortController();
       pBar.style.width = (100 * i / turns.length) + "%";
       const isAgent = t.classList.contains("agent");
       if (reply && isAgent) {
         $$(".speaking").forEach(x => x.classList.remove("speaking"));
         t.classList.add("your-turn");
-        t.scrollIntoView({ block: "center", behavior: "smooth" });
+        centerInReader(t);
         pStatus.textContent = "轮到你了：你是 Alex，接着往下说。说完点\"我说完了\"，再听示范。";
         const words = t.dataset.say.split(/\s+/).length;
-        await waitTap(words * 600 + 2500, s);
-        if (!s.alive) break;
-        t.classList.remove("your-turn"); t.classList.add("revealed");
+        await wait(prefs.reply === "auto" ? words * 600 + 2500 : null, s, step, true);
+        if (session !== s) return;
+        t.classList.remove("your-turn");
+        if (step.signal.aborted) continue;
+        t.classList.add("revealed");
         pStatus.textContent = "示范说法：";
-        focus(t);
-        await speakIn(s, t.dataset.say, agentVoice(), t.dataset.clip);
       } else {
-        pStatus.textContent = (isAgent ? "Alex" : t.querySelector(".who").textContent) + " 在说……";
-        focus(t);
-        await speakIn(s, t.dataset.say, isAgent ? agentVoice() : uv, t.dataset.clip);
+        pStatus.textContent = (isAgent ? "Alex" : $(".who", t).textContent) + " 在说……";
       }
-      if (!s.alive) break;
-      await sleep(350, s);
+      highlight(t);
+      const ms = await speak(t.dataset.say, isAgent ? agentVoice() : uv, t.dataset.clip, s);
+      if (step.signal.aborted) continue;
+      if (ms === null) return haltSession(s);
+      await wait(350, s, step);
     }
-    if (s.alive) { pBar.style.width = "100%"; pStatus.textContent = "对话结束。"; setTimeout(() => { if (session === s) stopAll(); }, 1500); }
+    finishSession(s, "对话结束。");
   }
   document.addEventListener("click", e => {
     const b = e.target.closest(".dlg-bar button");
-    if (!b) return;
-    runDialog(b.closest(".dialog"), b.dataset.act === "reply");
+    if (b) runDialog(b.closest(".dialog"), b.dataset.act === "reply", b);
   });
 
   // ---------- settings
-  $("#settingsBtn").onclick = () => { loadVoices(); openSheet("settings"); };
+  const settings = $("#settings"), settingsBtn = $("#settingsBtn");
+  settingsBtn.onclick = () => {
+    loadVoices();
+    openOverlay(settings, settingsBtn, $("[data-close]", settings));
+  };
   const rate = $("#rate"), rateVal = $("#rateVal");
   rate.value = prefs.rate; rateVal.textContent = prefs.rate.toFixed(2) + "×";
   rate.oninput = () => { prefs.rate = parseFloat(rate.value); rateVal.textContent = prefs.rate.toFixed(2) + "×"; savePrefs(); };
@@ -718,19 +944,25 @@ details[open] { padding-bottom: 6px; }
     sync();
   }
   seg("#engineSeg", "engine"); seg("#userVoiceMode", "userVoices"); seg("#replyMode", "reply"); seg("#sizeSeg", "size", applyLook); seg("#themeSeg", "theme", applyLook);
-  $("#testVoice").onclick = () => speak("Hi, this is Alex from the IT Service Desk. How can I help you today?");
+  $("#testVoice").onclick = () => {
+    const sample = $("#ch00 .turn.agent[data-say]");
+    if (!sample) return;
+    stopAll(false);
+    speak(sample.dataset.say, null, sample.dataset.clip);
+  };
 
   // ---------- search
-  $("#searchBtn").onclick = () => { openSheet("search"); setTimeout(() => $("#q").focus(), 50); };
+  const search = $("#search"), searchBtn = $("#searchBtn"), query = $("#q");
+  searchBtn.onclick = () => openOverlay(search, searchBtn, query);
   let index = null, qTimer = 0;
   function buildIndex() {
     index = $$(".doc").map(s => ({ key: s.id, title: s.dataset.title, text: s.textContent.replace(/\s+/g, " ") }));
   }
-  $("#q").addEventListener("input", () => {
+  query.addEventListener("input", () => {
     clearTimeout(qTimer);
     qTimer = setTimeout(() => {
       if (!index) buildIndex();
-      const q = $("#q").value.trim(), ul = $("#results");
+      const q = query.value.trim(), ul = $("#results");
       ul.innerHTML = "";
       if (q.length < 2) return;
       const ql = q.toLowerCase(); let count = 0;
@@ -749,11 +981,8 @@ details[open] { padding-bottom: 6px; }
       if (!count) ul.innerHTML = '<li class="gloss">没找到。</li>';
     }, 180);
   });
-  $("#results").addEventListener("click", e => { if (e.target.closest("a")) { $("#search").hidden = true; scrim.hidden = true; } });
-
   // ---------- start
-  const start = location.hash.slice(1);
-  show(start || (store.get("last", null) ? "home" : "home"));
+  show(location.hash.slice(1) || "home");
   if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
     navigator.serviceWorker.register("sw.js").catch(() => {});
   }

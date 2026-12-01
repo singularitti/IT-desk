@@ -2,7 +2,7 @@
 
 网络问题有个麻烦的地方：用户看到的只是结果，"连不上""很慢""盘不见了"。原因却可能出在好几个地方：电脑本身、家里或酒店的网络、VPN、公司的服务器。光听用户描述，很难判断是哪一层出了问题。
 
-所以这类问题特别适合用排除法（第 13 章）：一次只换一个条件，看问题跟着谁走。普通网站能不能打开？换个网络行不行？断开 VPN 会不会快一点？同事能不能访问？每个回答都能排除一大片可能。这一章的四个场景，几乎每个都靠一两个排除法的问题找到原因。
+所以这类问题特别适合用排除法（第 13 章）：一次只换一个条件。普通网站能不能打开？换个网络行不行？同事能不能访问？公司允许断开 VPN 时，再用获准在 VPN 外访问的页面比较。每个回答都能帮你决定先查哪一段连接。
 
 ## VPN 连不上
 
@@ -31,20 +31,20 @@
 > **User (Lauren):** Um, actually, no. Nothing loads.
 > **Agent:** Okay, that's helpful. When you joined the hotel Wi-Fi, did a page pop up asking you to log in or accept some terms?
 > **User (Lauren):** I don't think so. Should it have?
-> **Agent:** A lot of hotels do that. Can you open a browser and go to neverssl.com? Plain sites like that usually bring up the hotel page.
-> **User (Lauren):** Oh, there it is. It wants my room number and last name.
-> **Agent:** Perfect, go ahead and fill that in. Can you get to websites now?
+> **Agent:** Can you check the Wi-Fi name and sign-in steps with the front desk? Once you've joined the hotel's official network, open its sign-in page the way the front desk showed you.
+> **User (Lauren):** Okay, I checked with them. It wants my room number and last name, just like they said.
+> **Agent:** Go ahead and follow the hotel's instructions on that page. Keep your work password and verification codes private. Can you reach other sites now?
 > **User (Lauren):** Yep, Google works.
 > **Agent:** Great. Now try the VPN again. What happens?
 > **User (Lauren):** It says connected!
-> **Agent:** Awesome. So the hotel's sign-in page was blocking everything. If it drops again tomorrow, check for that page first. Anything else I can help with?
+> **Agent:** Great. The VPN connected after you signed in to the hotel's Wi-Fi. If it happens again, check with the front desk about Wi-Fi access first. Anything else I can help with?
 > **User (Lauren):** Nope, that's it. Thanks, Alex.
 
 点评：
 
-- "Can you get to regular websites…?" 是这个场景里最重要的一问。普通网站都打不开，说明问题出在更底层的网络连接上，先别管 VPN。
+- "Can you get to regular websites…?" 是这个场景里最重要的一问。普通网站也打不开，可以先查网络连接和酒店的上网步骤。
 - 酒店、机场、咖啡馆的 Wi-Fi，常常要先在一个网页上登录或点同意。这个页面没打开之前，VPN 当然连不上。
-- "did a page pop up asking you to log in…?" 问的是用户看到了什么。换成 "Are you behind a captive portal?"，用户多半听不懂（第 14 章）。
+- "did a page pop up asking you to log in…?" 问的是用户看到了什么。酒店的网络名和登录步骤请前台确认，工作账号、密码和验证码留在公司认可的登录页面。
 - 最后一句告诉用户下次先检查什么，可能就省了一通电话。
 
 ### 三档说法
@@ -182,11 +182,11 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 > **User (Emily):** Home.
 > **Agent:** And are you connected to the VPN right now?
 > **User (Emily):** I thought so. Let me check… oh. It says disconnected.
-> **Agent:** That's probably it. The S drive only shows up when you're on the VPN. Can you connect and check again?
+> **Agent:** The S drive needs the company network. Can you connect to the VPN and check again?
 > **User (Emily):** Okay, connected… it's still not there.
 > **Agent:** Hmm, okay. Can you try typing the path into the address bar at the top? It's backslash, backslash, fs01, backslash, shared.
 > **User (Emily):** Okay… yep, I can see the folders now.
-> **Agent:** Great, so the drive itself is fine. It's just the drive mapping that's missing. Do you want me to map it back for you, so it shows up as S again?
+> **Agent:** Great, you can reach the folders by path. Let's check the drive mapping so it shows up as S again. Is that okay?
 > **User (Emily):** Yes, please.
 > **Agent:** Is it okay if I connect remotely? It'll only take a minute.
 
@@ -194,7 +194,7 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 
 - "When you open File Explorer… what do you see?" 让用户描述他看到的。如果问 "Is your drive mapped?"，用户多半不知道 mapped 是什么意思。
 - 先问地点和 VPN。在家办公时，公司的网络盘要连上 VPN 才看得到，这是最常见的原因。
-- 连上 VPN 还是没有，就用排除法：直接输入路径能打开，说明服务器和权限都没问题，只是盘符映射没了。问题一下子缩小到最容易修的那一种。
+- 连上 VPN 后，直接输入路径能访问这个文件夹，就可以先查 S 盘的映射。
 
 ### 三档说法
 
@@ -236,7 +236,7 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 - 🔊 Are you on Wi-Fi, or plugged in with a cable?（P：无线还是有线）
 - 🔊 How far are you from the router?（P：离路由器多远）
 - 🔊 Is it slow on your phone or other devices at home too?（排除法：别的设备也慢吗）
-- 🔊 Does it get any better if you disconnect from the VPN for a minute?（排除法：断开 VPN 试试）
+- 🔊 If you're allowed to disconnect from the VPN, does the page load any faster without it?（公司允许时，用获准在 VPN 外访问的页面比较）
 - 🔊 Has anything changed at home, like a new router or more people using the Wi-Fi?（C：家里有什么变化）
 - 🔊 Could you run a quick speed test for me?（E：用数字说话）
 - 🔊 How is it affecting your work?（I：影响有多大）
@@ -254,9 +254,9 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 > **User (Aisha):** Mornings are the worst. Like nine to eleven.
 > **Agent:** Got it. Are you on Wi-Fi, or plugged in with a cable?
 > **User (Aisha):** Wi-Fi. The router's downstairs, and I work in the spare room upstairs.
-> **Agent:** Okay, that might be part of it. Does it get any better if you disconnect from the VPN for a minute?
-> **User (Aisha):** Let me try… yeah, SharePoint loads way faster.
-> **Agent:** That's really helpful. Could you reconnect and run a quick speed test for me? Just go to speedtest.net and click Go.
+> **Agent:** Okay, that might be part of it. Our policy lets us test this company help page off the VPN. Can you compare how it loads with the VPN on and off?
+> **User (Aisha):** Let me try… yeah, the help page loads way faster off the VPN.
+> **Agent:** That's helpful. Could you reconnect and run the approved connection test from our help page?
 > **User (Aisha):** It says 12 down, 3 up.
 > **Agent:** Okay, that's on the low side for working from home. So just to recap, it's worst in the mornings, you're upstairs on Wi-Fi, and things speed up when you're off the VPN. Is that right?
 > **User (Aisha):** Yep, that's it.
@@ -266,7 +266,7 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 点评：
 
 - "Is everything slow, or mostly Teams and SharePoint?" 是从宽到窄的第一问。所有东西都慢，多半是家里网络的问题；只有公司的应用慢，就要考虑 VPN。
-- "Does it get any better if you disconnect from the VPN for a minute?" 一个排除法的问题，就把范围缩小到了 VPN。
+- "Can you compare how it loads with the VPN on and off?" 用同一个获准访问的页面比较。结果能帮网络组判断要不要先查 VPN 路径。
 - 请用户跑一次测速，拿到具体的数字。用户说"很慢"是感受，测速结果才是可以写进工单的证据。
 - 最后的建议用的是 "would it be possible…"，因为是请用户改变工作习惯，所以说得更客气一点（第 11 章）。
 
@@ -299,7 +299,7 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 > 1. Is everything slow, or mainly certain apps like Teams or SharePoint?
 > 2. Is it worse at certain times of day?
 > 3. Are you on Wi-Fi or a cable?
-> 4. Could you run a speed test at speedtest.net and send me a screenshot?
+> 4. Could you run the approved connection test from our help page and tell me the download and upload speeds?
 >
 > If it's easier to talk it through, just reply with a good time and I'll give you a call.
 >
@@ -309,18 +309,18 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 
 ## 练一练
 
-**练习 1：用排除法。** 每种情况，问一个能排除一大片可能的问题。
+**练习 1：用排除法。** 每种情况，问一个能帮你决定先查哪里的问题。
 
 1. VPN 连不上，你想先排除家里或酒店网络的问题
 2. 网络盘不见了，你想先排除 VPN 的问题
-3. SharePoint 打开很慢，你想看看是不是 VPN 的影响
+3. 网页打开很慢，你想对比连着 VPN 和断开 VPN 的表现。公司允许断开 VPN，这个网页也获准在 VPN 外访问
 4. 座位上的 Wi-Fi 老断，你想看看是不是电脑本身的问题
 
 <details markdown="1"><summary>参考说法</summary>
 
 1. Can you get to regular websites, like google.com?（或者 Does it connect if you switch to your phone's hotspot?）
-2. Are you connected to the VPN right now?
-3. Does it get any better if you disconnect from the VPN for a minute?
+2. What status does your VPN app show right now?
+3. Can you compare how the page loads with the VPN on and off?
 4. Does it stay connected if you plug into the dock?（或者 Does it happen in other parts of the building too?）
 
 </details>
@@ -350,10 +350,10 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 
 <details markdown="1"><summary>参考说法</summary>
 
-1. 问题在更底层的网络连接上，先别管 VPN：Are you at home, or somewhere else, like a hotel? 或者 Did a sign-in page pop up when you joined the Wi-Fi?
+1. 可以先查普通网络：Are you at home, or somewhere else, like a hotel? 或者 Did a sign-in page pop up when you joined the Wi-Fi?
 2. 先征得同意，再动手：Okay. Can I switch you back to Brightline-Corp?
 3. 继续收集信息：Is it slow all day, or at certain times? 或者 Could you run a quick speed test for me?
-4. 服务器和权限都没问题，只是盘符映射没了：Do you want me to map it back for you, so it shows up as S again?
+4. 路径能用，可以先查盘符映射：Can I check the drive mapping so it shows up as S again?
 
 </details>
 
@@ -374,14 +374,14 @@ VPN 连不上的时候，Teams 和 Outlook 一般还能用，所以用户常常�
 | 您坐在楼里哪个位置？ | Where in the building are you sitting? | Third floor, east side. |
 | 是整栋楼都这样，还是只有您的座位？ | Does it happen everywhere in the building, or just at your desk? | Just at my desk. |
 | 上面显示您连的是哪个网络？ | Which network does it say you're connected to? | Brightline-Guest. |
-| 插上扩展坞用有线，还会断吗？ | Does it stay connected if you plug into the dock? | No, it's fine on the cable. |
+| 插上扩展坞用有线，能保持连接吗？ | Does it stay connected if you plug into the dock? | Yes, it's fine on the cable. |
 | 打开文件资源管理器，点"此电脑"，您看到什么？ | When you open File Explorer and click "This PC," what do you see? | Just my C drive. |
 | 是完全不见了，还是上面有个红叉？ | Is it missing completely, or is there a red X on it? | There's a red X. |
-| 您现在连着 VPN 吗？ | Are you connected to the VPN right now? | Oh, it says disconnected. |
+| 您的 VPN 软件现在显示什么状态？ | What status does your VPN app show right now? | It says "Disconnected." |
 | 能试试在地址栏里直接输入完整路径吗？ | Can you try typing the full path into the address bar? | Okay, I can see the folders now. |
 | 是所有东西都慢，还是主要是某几个应用？ | Is everything slow, or mostly certain apps? | Mostly Teams and SharePoint. |
 | 是一整天都慢，还是某些时候？ | Is it slow all day, or at certain times? | Mornings are the worst. |
-| 断开 VPN 一会儿，会不会快一点？ | Does it get any better if you disconnect from the VPN for a minute? | Yeah, way faster. |
+| 如果允许断开 VPN，这个页面会快一点吗？ | If you're allowed to disconnect from the VPN, does the page load any faster without it? | Yeah, way faster. |
 | 能帮我测一下网速吗？ | Could you run a quick speed test for me? | It says 12 down, 3 up. |
 
 ## 小结

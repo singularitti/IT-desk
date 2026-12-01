@@ -8,16 +8,16 @@
 
 ### 按这个顺序问
 
-- 🔊 What happens when you try to sign in?（S：登录时是什么情况）
 - 🔊 Before we fix it, could I get your employee ID? It's just to verify your account.（核实身份，按公司规定）
 - 🔊 And can you confirm your manager's name for me?（核实身份）
+- 🔊 What happens when you try to sign in?（S：登录时是什么情况）
 - 🔊 Does it say your password has expired, or that it's incorrect?（E：提示是"过期"还是"不对"）
 - 🔊 Do you remember roughly when you last changed it?（C：上次改密码大概是什么时候）
 - 🔊 Is it just your laptop, or are Outlook and Teams on your phone asking too?（P：哪些设备受影响）
 - 🔊 Are you in the office, or working from home?（P：人在哪儿）
 - 🔊 Have you tried the self-service reset page?（T：试过自助重置吗）
 - 🔊 Is there anything urgent waiting on this, like a meeting?（I：有没有急事等着）
-- 🔊 I'm sending a reset link to the mobile number on your profile. Did a text come through?（操作：发重置链接）
+- 🔊 Can you open the self-service reset page from our company portal?（操作：请您自己从公司门户打开自助重置页面）
 - 🔊 Can you try signing in with the new one now?（测试：用新密码登录）
 
 ### 示范对话
@@ -34,9 +34,9 @@
 > **User (Tom):** It says "Your password has expired and must be changed." But when I try to change it, it says my old one is wrong.
 > **Agent:** Okay, no worries. Have you tried the self-service reset page?
 > **User (Tom):** No, I didn't know there was one.
-> **Agent:** No problem. I'm sending a reset link to the mobile number on your profile. Did a text come through?
-> **User (Tom):** Yep, just got it.
-> **Agent:** Great. Open the link and pick a new password. You don't need to share it with me.
+> **Agent:** Can you open the self-service reset page from our company portal?
+> **User (Tom):** Yep, I've got it open.
+> **Agent:** Great. Follow the steps on the page to pick a new password. You don't need to share it with me.
 > **User (Tom):** Okay… done. It says it's been updated.
 > **Agent:** Perfect. Can you try signing in on your laptop with the new one now? It might take a few seconds.
 > **User (Tom):** I'm in!
@@ -47,7 +47,7 @@
 
 - 动手之前先核实身份，按公司规定问了员工号和经理的名字。问的时候补了一句原因："It's just to verify your account."，这就是第 11 章讲的"先问，再说原因"。
 - "Does the message say your password has expired, or that it's incorrect?" 用二选一把两种情况分开：过期了就重置；提示不对，就要先弄清楚是不是记错了旧密码。
-- "You don't need to share it with me." Alex 主动告诉用户不用说出新密码，这本身也是在给用户示范安全习惯。
+- 请用户自己从熟悉的公司门户打开自助重置页面。要是用户用不了已经登记的验证方式，就按公司的账号恢复流程处理。Alex 也提醒他："You don't need to share it with me."
 - 最后提醒一句 Outlook 和 Teams 可能还会要一次新密码，免得用户以为又出了问题，再打一次电话。
 
 ### 三档说法
@@ -66,7 +66,7 @@
 |---|---|---|
 | "It's not taking my password." | 系统不认我的密码 | Does it say it's incorrect, or that it's expired? |
 | "I think I fat-fingered it." | 我大概按错键了 | No problem. How many times did you try? |
-| "The link they texted me is dead." | 短信里的链接打不开了 | Did you open it right away, or a while later? |
+| "The reset page won't load." | 自助重置页面打不开 | Did you open it from our company portal? |
 | "It keeps asking me for my password." | 它一直让我输密码 | Is that on your laptop, or in Outlook on your phone? |
 
 ### 换成 Teams 或邮件
@@ -75,11 +75,11 @@
 
 > Alex: Hi Tom, I saw your message about the expired password. Got a minute?
 >
-> Alex: First, could you confirm your employee ID? It's just to verify your account.
+> Alex: First, let's verify your identity using our company's usual process.
 >
-> Alex: Thanks! I've sent a reset link to the mobile number on your profile. Did a text come through?
+> Alex: Thanks! Can you open the self-service reset page from our company portal?
 >
-> Alex: Great. Go ahead and pick a new password. No need to share it with me.
+> Alex: Great. Follow the steps on the page to pick a new password. No need to share it with me.
 >
 > Alex: Can you try signing in on your laptop and let me know how it goes?
 
@@ -87,8 +87,8 @@
 
 ### 按这个顺序问
 
-- 🔊 What does the screen say?（E：屏幕上写的什么）
 - 🔊 Can I see your badge real quick? It's just to verify your account.（核实身份，按公司规定）
+- 🔊 What does the screen say?（E：屏幕上写的什么）
 - 🔊 Did you change your password recently?（C：最近改过密码吗）
 - 🔊 When did it first lock you out?（O：第一次被锁是什么时候）
 - 🔊 Does it lock again after it's unlocked, or was it just this once?（O：是反复被锁，还是只有这一次）
@@ -96,7 +96,7 @@
 - 🔊 Has any of them been asking you for a password lately?（让用户描述他看到的）
 - 🔊 Is it possible one of them still has your old password saved?（C：说成一种可能，免得用户觉得被追责）
 - 🔊 Is anything urgent waiting on this?（I：有没有急事）
-- 🔊 Could you update the password on your phone now, while you're here?（测试：当场更新手机上的密码）
+- 🔊 Could you sign in again on your phone now, while you're here?（测试：当场在手机上重新登录）
 - 🔊 Can you try signing in on your laptop now?（测试：再登录一次）
 
 ### 示范对话
@@ -116,7 +116,7 @@
 > **User (Hannah):** My phone. And my old laptop at home, I think.
 > **Agent:** Has either of them been asking you for a password lately?
 > **User (Hannah):** Oh! My phone's been bugging me for days. I just keep hitting Cancel.
-> **Agent:** That's probably it. When a device still has your old password saved, it keeps trying it in the background, and every try counts as a failed sign-in. I've unlocked your account. Could you update the password on your phone now, while you're here?
+> **Agent:** That could be related. A device that keeps trying an old password can trigger a lockout. I've unlocked your account. Could you sign in again on your phone now, while you're here?
 > **User (Hannah):** Sure… okay, it's syncing.
 > **Agent:** Perfect. And when you get home, could you either sign out of work email on the old laptop, or update it there too?
 > **User (Hannah):** Will do. Thanks so much!
@@ -125,8 +125,8 @@
 
 - 在柜台上，可以按公司规定看工牌核实身份，同样补一句原因。
 - "does it lock again after we unlock it, or is today the first time?" 用二选一问频率。偶尔输错一次和反复被锁，原因完全不同。
-- Alex 没有问 "Did you type the wrong password too many times?"，而是问其他设备最近有没有在要密码，让用户描述他看到的。Hannah 自己就想起来了。
-- 解释原因时说的是"设备在后台用旧密码反复尝试"，没有怪用户。
+- `Did you type the wrong password too many times?` 听起来像在追责。Alex 问其他设备最近有没有在要密码，Hannah 自己就想起来了。
+- Alex 把设备反复尝试旧密码当作一个可能的原因。更新登录后如果还是反复被锁，可以再查登录记录。
 
 ### 三档说法
 
@@ -158,7 +158,7 @@
 > 2. Which devices have your work email set up, such as your phone, a tablet, or an older laptop?
 > 3. Have any of them been asking you for a password lately?
 >
-> A device with an old saved password is the most common cause, so updating it there usually stops the lockouts.
+> A device may still be trying to sign in with an old password. If an app you opened asks you to sign in, try signing in again there and let me know if the lockout comes back.
 >
 > Thanks,
 >
@@ -173,8 +173,8 @@
 - 🔊 Do you still have the old phone, or did you trade it in?（C：旧手机还在吗）
 - 🔊 Did you install the Authenticator app on the new one?（P：新手机上装了吗）
 - 🔊 When you open the app, do you see your Brightline account in it?（让用户描述他看到的）
-- 🔊 For security, I'm going to call you back on the number in the company directory. Is that still your number?（核实身份，按公司规定）
-- 🔊 Do you have your laptop in front of you?（准备操作）
+- 🔊 For security, I'm going to call you back on the number in the company directory. Is this a good time?（核实身份，按公司规定）
+- 🔊 Do you have another sign-in method already set up, like a security key?（还有已经登记的验证方式吗）
 - 🔊 Do you see a button that says "Add sign-in method"?（让用户描述他看到的）
 - 🔊 What do you see on your laptop now?（测试）
 - 🔊 Did the test notification come through on your phone?（测试）
@@ -191,29 +191,29 @@
 > **User (Olivia):** I traded it in. It's gone.
 > **Agent:** No problem. Did you install the Authenticator app on the new one?
 > **User (Olivia):** I did, but it's empty. There's nothing in it.
-> **Agent:** Got it, so the app's there, but your Brightline account isn't. Since I need to reset your sign-in method, I have to verify you first. For security, I'm going to hang up and call you back on the number in the company directory. Is that still your number?
-> **User (Olivia):** Yep, I kept the same number.
+> **Agent:** Got it, so the app's there, but your Brightline account isn't. Before we change anything on your account, I need to verify your identity. I'll call you back on the number in the company directory. Is this a good time?
+> **User (Olivia):** Yep, now's good.
 > **Agent:** Great. Talk to you in a sec.
 > **User (Olivia):** Hello?
-> **Agent:** Hi Olivia, it's Alex again. Thanks for picking up. I've removed the old phone from your account. Do you have your laptop in front of you?
-> **User (Olivia):** Yep.
-> **Agent:** I just sent you a link in Teams. It opens your sign-in settings. Do you see a button that says "Add sign-in method"?
+> **Agent:** Hi Olivia, it's Alex again. Thanks for completing the identity check. Do you have another sign-in method already set up, like a security key?
+> **User (Olivia):** Yeah, I've got my security key here.
+> **Agent:** Great. Open your security settings from the company portal and sign in with that key. Do you see a button that says "Add sign-in method"?
 > **User (Olivia):** Yes.
 > **Agent:** Click it and choose Authenticator app. What do you see on your laptop now?
 > **User (Olivia):** A QR code.
-> **Agent:** Perfect. Open Authenticator on your phone, tap the plus sign, choose Work or school account, and scan the QR code. And just so you know, you'll never need to share a code with me. You'll just tap Approve on your phone.
+> **Agent:** Perfect. Open Authenticator on your phone, tap the plus sign, choose Work or school account, and scan the QR code. Let me know when you've done that.
 > **User (Olivia):** Okay, scanned. Now it's sending me a test.
-> **Agent:** Go ahead and approve it. Did it go through?
+> **Agent:** For the test you just started, enter the number from your laptop into Authenticator. Keep the number to yourself. Did it go through?
 > **User (Olivia):** It says "Notification approved."
-> **Agent:** Awesome. Can you try signing in to Outlook on the web again?
+> **Agent:** Awesome. Can you try signing in to Outlook on the web now? When we know the new phone works, we'll remove the old one from your account.
 > **User (Olivia):** It worked!
 
 点评：
 
-- "Do you still have the old phone, or did you trade it in?" 是这个场景里最关键的一问。旧手机还在，用户可以先用旧手机批准登录，再自己把新手机加上；旧手机没了，才需要 IT 重置验证方式。
-- 重置验证方式风险比较高，Alex 按公司规定挂断后回拨到通讯录里的号码，确认是本人。挂断之前先说明原因："For security…"，用户就不会觉得奇怪。
+- "Do you still have the old phone, or did you trade it in?" 问清楚手上还有哪些验证方式。旧手机不在了，可以像 Olivia 一样用已登记的安全密钥。如果没有可用的验证方式，先按公司规定核实身份，再走获准的账号恢复流程。
+- Alex 按公司规定回拨到通讯录里的号码，并在更改账号设置前完成身份核实。
 - "So the app's there, but your Brightline account isn't." 是复述确认，把用户说的 "it's empty" 换成更准确的说法。
-- Alex 主动说 "you'll never need to share a code with me"。这句话也是安全提醒：以后有人冒充 IT 来要验证码，用户就知道不对劲。第 24 章会讲这类安全事件。
+- "Keep the number to yourself." 确认是自己刚发起的验证，才把电脑上的数字输进 Authenticator。意外弹出的验证请求要拒绝并报告，第 24 章会讲怎么问。
 
 ### 三档说法
 
@@ -233,7 +233,7 @@
 | "I swapped phones over the weekend." | 周末换了手机 | Do you still have the old one, or did you trade it in? |
 | "It wants me to type in a number." | 它让我输入一个数字 | Do you see a two-digit number on your laptop screen? |
 
-最后一行说的是"数字匹配"：电脑屏幕上会显示一个两位数，用户把它输到手机上。你只需要确认他看到了这个数字，不需要、也不应该让他把数字念给你：这个数字是用来输进手机的，不是用来告诉别人的。
+最后一行说的是"数字匹配"。用户在电脑上发起登录时，电脑会显示一个数字；用户自己把它输进手机上的 Authenticator。你可以问对方是否看到了数字，别让他念出来。
 
 ### 换成 Teams 或邮件
 
@@ -264,35 +264,35 @@
 - 🔊 Do you know who owns the site, or who usually approves access?（谁来批准）
 - 🔊 Have you clicked "Request access" already?（T：已经申请过吗）
 - 🔊 Is there a deadline on this?（I：有多急）
-- 🔊 So just to confirm, you need edit access to the Marketing site, and Jen can approve it, right?（复述确认）
+- 🔊 So just to confirm, you need to edit the budget spreadsheet by Friday, right?（复述确认：周五前要编辑预算表）
 
 ### 示范对话
 
-#### 对话：调到新部门，打不开团队网站（Teams 聊天）
+#### 对话：调到新部门，打不开预算表（Teams 聊天）
 
-> **User (Carlos):** hey, I can't get into the campaign folder on SharePoint
+> **User (Carlos):** hey, I can't open the campaign budget spreadsheet on SharePoint
 > **Agent:** Hi Carlos! Happy to help. Could you paste the link here?
-> **User (Carlos):** brightline.sharepoint.com/sites/Marketing
+> **User (Carlos):** here you go, it's the link to the budget spreadsheet
 > **Agent:** Thanks. What happens when you click it? Does it say you need permission, or does it not load at all?
 > **User (Carlos):** it says "You need permission to access this item"
 > **Agent:** Got it. Were you able to open it before, or is this your first time?
 > **User (Carlos):** first time, I just moved to the marketing team
-> **Agent:** Ah, welcome to the team! Do you need to edit the files, or just view them?
+> **Agent:** Ah, welcome to the team! Do you need to edit the spreadsheet, or just view it?
 > **User (Carlos):** edit, I'm supposed to update the budget sheet
 > **Agent:** Okay. Do you know who owns the site, or who usually approves access?
 > **User (Carlos):** probably Jen Morales, she's my manager
-> **Agent:** Perfect. Is there a deadline on this?
+> **Agent:** Thanks, I'll check who can approve it. Is there a deadline on this?
 > **User (Carlos):** kinda, the budget's due Friday
-> **Agent:** Understood. So just to confirm, you need edit access to the Marketing site, and Jen can approve it, right?
+> **Agent:** Understood. So just to confirm, you need to edit the budget spreadsheet by Friday, right?
 > **User (Carlos):** yep
-> **Agent:** Great. I'm sending the request to Jen now. Once she approves, it usually starts working within 15 minutes. Your ticket number is INC0012388.
+> **Agent:** Great. I'll confirm who owns the file and route the request for edit access to that spreadsheet. Your ticket number is INC0012388. I'll let you know when I hear back.
 
 点评：
 
 - 聊天里每条消息只问一件事，用户回一个短句就行（第 16 章）。
-- "Does it say you need permission, or does it not load at all?" 把权限问题和网络问题分开。提示没权限，就不用再去查网络。
-- "Do you need to edit the files, or just view them?" 问清楚要什么权限，只开需要的那一级。
-- 开权限要按公司流程走，通常要网站的负责人或用户的经理批准。Alex 问的是 "who usually approves access?"，没有自己直接把权限开了。
+- "Does it say you need permission, or does it not load at all?" 帮你决定先查哪里。看到权限提示，可以先核对登录账号和这份文件的权限。
+- "Do you need to edit the spreadsheet, or just view it?" 问清楚对方需要哪份文件、要编辑还是只看。Carlos 只要改预算表，申请就写这份文件。
+- Alex 先核实谁负责这份文件，再按公司流程送审。Carlos 给的名字可以作为线索，什么时候能开通得等审批。
 
 ### 三档说法
 
@@ -320,11 +320,11 @@
 >
 > Thanks for your request. To set up access to the right place, could you reply with:
 >
-> 1. The link to the folder or site
+> 1. The link to the file, folder, or site you need
 > 2. Whether you need to edit files or just view them
-> 3. Who owns the site or usually approves access (often your manager)
+> 3. Who you think owns it or usually approves access
 >
-> Once the owner approves, access usually starts working within 15 minutes.
+> I'll confirm who can approve it and let you know when I hear back.
 >
 > Thanks,
 >
@@ -343,14 +343,14 @@
 
 <details markdown="1"><summary>看答案</summary>
 
-1. What does the screen say?
-2. Can I see your badge real quick? It's just to verify your account.
+1. Can I see your badge real quick? It's just to verify your account.
+2. What does the screen say?
 3. Did you change your password recently?
 4. Does it lock again after it's unlocked, or was it just this once?
 5. Do you have work email on any other devices?
 6. Is it possible one of them still has your old password saved?
 
-第 1、2 句的顺序可以对调：先核实身份，再问屏幕上写的什么，也完全没问题。
+柜台上可以先看工牌；接电话时，用户可能一开口就把报错念给你听。查询或更改账号之前，要先按公司规定核实身份。
 
 </details>
 
@@ -364,9 +364,9 @@
 <details markdown="1"><summary>参考说法</summary>
 
 1. You don't need to share your password with me. Let's reset it from the self-service page, so only you know the new one.
-2. Please don't share any codes with me. When the notification shows up, just tap Approve.
-3. I'm sending a reset link to the mobile number on your profile, so you can pick a new one yourself.
-4. I know you're in a hurry. It'll just take a second. Could I get your employee ID?
+2. If you just started the sign-in, enter the number from your screen in Authenticator. Keep it to yourself. If the request is unexpected, deny it and report it to IT.
+3. Can you open the self-service reset page from our company portal? You can pick a new password there.
+4. I know you're in a hurry. We'll need to verify your identity first. Could I get your employee ID?
 
 </details>
 
@@ -380,7 +380,7 @@
 
 1. It looks like there were a few failed sign-ins. Do you have work email on any other devices?
 2. No problem, that happens a lot. Did you install Authenticator on the new phone?
-3. It looks like your account isn't on that site yet. Do you know who usually approves access?
+3. Do you need the whole folder or just one file? I can check who approves access.
 
 </details>
 
@@ -420,8 +420,8 @@
 | 最近有哪台设备一直在要密码吗？ | Has any of them been asking you for a password lately? | My phone has, actually. |
 | 旧手机还在，还是已经换掉了？ | Do you still have the old phone, or did you trade it in? | I traded it in. |
 | 打开 App，能看到公司的账号吗？ | When you open the app, do you see your Brightline account in it? | No, it's empty. |
-| 为了安全，我回拨到通讯录里的号码。这个号码还是您的吗？ | For security, I'm going to call you back on the number in the company directory. Is that still your number? | Yep, same number. |
-| 您永远不需要把验证码告诉我。 | You'll never need to share a code with me. | Got it. |
+| 为了安全，我会回拨到通讯录里的号码。您现在方便吗？ | For security, I'm going to call you back on the number in the company directory. Is this a good time? | Yep, now's good. |
+| 请不要把屏幕上显示的数字告诉别人。 | Keep the number on your screen to yourself. | Got it. |
 | 您想打开的是哪个文件夹或网站？ | Which folder or site are you trying to open? | The Marketing site on SharePoint. |
 | 提示是需要权限，还是根本打不开？ | Does it say you need permission, or does it not load at all? | It says I need permission. |
 | 您是要编辑文件，还是只看？ | Do you need to edit the files, or just view them? | I need to edit them. |
@@ -429,4 +429,4 @@
 
 ## 小结
 
-账号类的问题，第一步永远是按公司规定核实身份，问的时候补一句原因。接着用二选一把情况分开：过期还是输错，偶尔被锁还是反复被锁，旧手机在还是不在，要编辑还是只看。从头到尾不问密码、不问验证码，还要主动告诉用户不用说。用户哪里做得不对，就把原因说成设备或系统的事，别问得像在追责。
+查账号或改设置前，先按公司规定核实身份，问的时候补一句原因。用二选一把情况分开：过期还是输错，偶尔被锁还是反复被锁，旧手机在还是不在，要编辑还是只看。密码和验证码由用户自己输入，验证请求也只批准自己发起的。要开文件权限，先问清楚需要哪份文件，再核实该由谁来批。

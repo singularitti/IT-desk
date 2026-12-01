@@ -20,28 +20,28 @@
 
 **第一步，要办成的事：** 判断这套公寓值不值得租，弄清楚每个月要花多少钱，知道怎么申请。
 
-**第二步，要弄清楚的信息：** 租金包括什么、押金、租期、能不能养猫、停车、维修、噪音、什么时候能入住、怎么申请。
+**第二步，要弄清楚的信息：** 每月租金、租金包括什么、押金、租期、能不能养猫、停车费是否包含在租金里、怎么报修、晚上的噪音、最早什么时候能入住、怎么申请。
 
 **第三步和第四步，开头和问句：**
 
 | 想知道 | 基础 | 自然 | 得体 |
 |---|---|---|---|
-| 租金包括什么 | What's included? | What's included in the rent? | Could you tell me which utilities are included in the rent? |
-| 押金 | How much is the deposit? | How much is the security deposit? | Could you tell me how much the security deposit is? |
+| 每月租金（★） | How much is the rent? | How much is the rent per month? | Could you tell me what the monthly rent is? |
+| 租金包括什么 | What does the rent cover? | What's included in the rent? | Could you tell me what's included in the rent? |
+| 押金（★） | How much is the deposit? | How much is the security deposit? | Could you tell me how much the security deposit is? |
 | 租期 | How long is the lease? | What's the lease term? | Could you tell me how long the lease is? |
-| 养猫 | Are cats okay? | Is it okay to have a cat? | What's your pet policy? |
-| 停车 | Is there parking? | Does it come with a parking spot, or is that extra? | How does parking work for residents? |
-| 维修 | Who fixes things? | How do maintenance requests work? | If something breaks, how quickly does someone usually come out? |
-| 噪音 | Is it quiet? | How's the noise level, especially at night? | Have other residents mentioned any noise issues? |
-| 入住时间 | When can I move in? | What's the earliest I could move in? | Could you tell me the earliest move-in date? |
+| 养猫 | Are cats okay? | Is it okay to have a cat? | Could you tell me whether cats are allowed? |
+| 停车费是否包含在租金里 | Is parking included? | Does it come with a parking spot, or is that extra? | Could you tell me whether a parking spot is included in the rent? |
+| 怎么报修 | How do I ask for a repair? | How do maintenance requests work? | Could you walk me through how to request a repair? |
+| 晚上的噪音 | Is it quiet at night? | How's the noise level at night? | Could you tell me what the noise level is like at night? |
+| 最早入住时间（★） | How soon can I move in? | What's the earliest I could move in? | Could you tell me the earliest move-in date? |
 | 申请 | How do I apply? | What's the next step if I want it? | Could you tell me what the application process looks like? |
-| 收尾 | Anything else? | Is there anything I haven't asked that I should? | Is there anything else a new tenant should know? |
 
-最后一个问题换个说法，在任何场合都能用，比如 "Is there anything else I should know?"。对方比你熟悉情况，他想到的，往往正是你没想到的。
+问完想知道的事，还可以用一句 "Is there anything else I should know?" 收尾。对方比你熟悉情况，可能会想起你还没问到的事。
 
-星号打在"租金包括什么""押金""入住时间"这三个上：它们直接决定你租不租得起、搬不搬得进来。
+每月租金、押金和最早入住时间这三个问题先打星。它们关系到你租不租得起、能不能按时搬进来。
 
-**第五步，用完再改：** 看完房回家，你发现有一件事忘了问：如果中途要搬走，提前解约怎么办？另外，对方说过一句 "Electric and internet are on you."，你当时没太听懂，后来才明白 "on you" 的意思是"你自己付"。把这两件事补进问题单：
+**第五步，练，然后用，用完再改：** 出门前把问句说几遍，尤其是打星的三句。看完房回家，你发现有一件事忘了问：如果中途要搬走，提前解约怎么办？另外，对方说过一句 "Electric and internet are on you."，你当时没太听懂，后来才明白 "on you" 的意思是"你自己付"。把这两件事补进问题单：
 
 - 🔊 What happens if I need to break the lease early?
 - 🔊 Sorry, when you say it's on me, do you mean I pay for it myself?
@@ -113,13 +113,14 @@
 
 ## 跟我读
 
+- 🔊 How much is the rent per month?
 - 🔊 What's included in the rent?
 - 🔊 How much is the security deposit?
 - 🔊 Is it a twelve-month lease?
 - 🔊 Is it okay to have a cat?
 - 🔊 Does it come with a parking spot, or is that extra?
 - 🔊 How do maintenance requests work?
-- 🔊 How's the noise level, especially at night?
+- 🔊 How's the noise level at night?
 - 🔊 What's the earliest I could move in?
 - 🔊 What's the next step if I want it?
 - 🔊 Is there anything I haven't asked that I should?
@@ -129,30 +130,29 @@
 
 ## 练一练
 
-**练习 1：准备一次看牙。** 你第一次去一家新的牙科诊所，想洗牙，顺便问问一颗牙偶尔疼的事。按这五个步骤，写下要办成的事和要弄清楚的信息，再写出至少六个问句，并在最重要的三个旁边打星号。
+**练习 1：准备一次看牙。** 你第一次去一家新的牙科诊所，想洗牙，顺便问问一颗牙偶尔疼的事。按本章的五步准备。写下要办成的事和要弄清楚的信息，给每条信息挑开头，再写出至少六个问句，给最重要的三个打星。说几遍，模拟问一轮，记下想补问的事。
 
 <details markdown="1"><summary>参考说法</summary>
 
-- 要办成的事：洗牙；弄清楚那颗牙要不要紧；知道要花多少钱。
-- 要弄清楚的信息：保险报不报、费用、牙疼的原因、要不要再来、平时要注意什么。
-- 问句：
-  - Do you take my insurance?
-  - How much will the cleaning be, after insurance?
-  - Could you take a look at one of my teeth? It hurts sometimes when I drink something cold.
-  - What do you think is causing it?
-  - Is it something I need to fix right away, or can it wait?
-  - Will I need to come back for that?
-  - Is there anything I should be doing differently at home?
-  - Is there anything I haven't asked that I should?
-
-星号可以打在保险、牙疼的原因和要不要马上处理这三个上。第三句是"先问，再说原因"。
+1. 要办成的事：洗牙，弄清楚那颗牙为什么疼、要不要马上处理，先了解费用。
+2. 要弄清楚的信息：诊所是否在我的牙科保险计划网络内、预计自付多少、能不能顺便检查那颗牙、牙疼的原因、要不要马上处理、需不需要回来复诊、在家有没有要注意的事。
+3. 可以用这些开头："Are you…?"、"Could you…?"、"What…?"、"Is it…?"、"Will I…?"、"Is there…?"。
+4. 问句和星号：
+   - ★ "Are you in network with my dental plan?"
+   - "Could you estimate what I'd pay out of pocket for the cleaning?"
+   - "Could you take a look at one of my teeth? It hurts sometimes when I drink something cold."
+   - ★ "What do you think is causing the pain?"
+   - ★ "Is it something that needs treatment right away, or can it wait?"
+   - "Will I need a follow-up visit?"
+   - "Is there anything I should be doing differently at home?"
+5. 把问句大声说几遍。问保险时，把 `my dental plan` 换成保险卡上具体的计划名称。模拟时如果发现不清楚自付估计包括哪些项目，可以补问 "What does that estimate include?"。
 
 </details>
 
 **练习 2：给信息挑开头。** 你要去健身房办卡。下面每条信息，挑一个开头，说出问句。
 
 1. 每个月多少钱
-2. 要不要签合同
+2. 有没有最短合约期
 3. 能不能带朋友来
 4. 早上几点开门
 5. 不想办了怎么取消
@@ -160,7 +160,7 @@
 <details markdown="1"><summary>参考说法</summary>
 
 1. How much is it per month?
-2. Is there a contract, or is it month-to-month?
+2. Is there a minimum commitment?
 3. Is it okay to bring a friend?
 4. What time do you open in the morning?
 5. How does canceling work?（或者 What happens if I want to cancel?）
@@ -176,7 +176,9 @@
 #### 对话：去看一套出租公寓（当面）
 
 > **User (Nicole):** So this is the living room. Lots of natural light, as you can see.
-> **Agent:** It's really nice. Quick question, what's included in the rent?
+> **Agent:** It's really nice. Quick question, how much is the rent per month?
+> **User (Nicole):** It's fifteen fifty a month.
+> **Agent:** And what's included in the rent?
 > **User (Nicole):** Water and trash are included. Electric and internet are on you.
 > **Agent:** Got it. Do you know roughly how much the electric bill runs in the summer?
 > **User (Nicole):** Most people in a one-bedroom pay around a hundred a month.
@@ -200,7 +202,7 @@
 
 点评：
 
-- 打了星号的三个问题，租金包括什么、押金、入住时间，都问到了。
+- 打了星号的三个问题都问到了：每月租金、押金和最早入住时间。
 - 有两处是临时追问：听到 "Electric and internet are on you"，接着问电费大概多少；听到 pet deposit，接着问 "Is that refundable?"。准备好的问题单是骨架，追问让对话活起来。这和第 27 章讲的"顺着对方的话往下问"是一个道理。
 - "What happens if I need to break the lease early?" 是上次看完房补进问题单的，这次就用上了。
 - 最后那句 "Is there anything I haven't asked that I should?" 问出了洗衣房的情况，这是问题单上没有的。
@@ -220,13 +222,14 @@
 
 | 中文意思 | English | 对方可能的回答 |
 |---|---|---|
+| 每月租金是多少？ | How much is the rent per month? | Fifteen fifty a month. |
 | 租金包括什么？ | What's included in the rent? | Water and trash. |
 | 押金是多少？ | How much is the security deposit? | One month's rent. |
 | 是一年的租约吗？ | Is it a twelve-month lease? | Yes, but we also have six-month leases. |
 | 可以养猫吗？ | Is it okay to have a cat? | Cats are fine, with a pet deposit. |
 | 带停车位吗，还是要另外付钱？ | Does it come with a parking spot, or is that extra? | One spot is included. |
 | 报修是什么流程？ | How do maintenance requests work? | You submit them through the resident portal. |
-| 噪音怎么样，尤其是晚上？ | How's the noise level, especially at night? | It's pretty quiet, especially at night. |
+| 晚上吵不吵？ | How's the noise level at night? | It's pretty quiet at night. |
 | 最早什么时候能搬进来？ | What's the earliest I could move in? | It's available on the first. |
 | 如果我想租，下一步怎么办？ | What's the next step if I want it? | You'd fill out an application online. |
 | 有没有什么我该问却没问的？ | Is there anything I haven't asked that I should? | Maybe ask about laundry. |
@@ -236,7 +239,7 @@
 | 大家一般都会问些什么？ | What do people usually ask about? | Mostly parking and pets. |
 | 新租户还有什么需要知道的吗？ | Is there anything else a new tenant should know? | You'll want to ask about parking. |
 | 每个月多少钱？ | How much is it per month? | Forty-five dollars. |
-| 是签合同，还是按月付？ | Is there a contract, or is it month-to-month? | It's month-to-month. |
+| 有没有最短合约期？ | Is there a minimum commitment? | Yes, three months. |
 | 不想办了怎么取消？ | How does canceling work? | Just give us thirty days' notice. |
 
 ## 小结

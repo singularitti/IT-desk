@@ -43,6 +43,8 @@
 > 2. Is it all emails, or just some?
 > 3. Could you send me a screenshot of the error?
 
+请用户只截报错区域，发送前把账号、文件内容和其他敏感信息遮住。
+
 **短一点没关系。** 聊天里用短句甚至半句话都很正常：
 
 > Which browser?
@@ -57,6 +59,9 @@
 
 - 🔊 Would it be easier to jump on a quick call?
 - 🔊 Mind if I share my screen to show you where it is?
+- 🔊 Can you pause screen sharing while you sign in?
+
+远程协助时也一样，先暂停共享或断开连接，再让用户输入密码或验证码。
 
 ## 柜台
 
@@ -132,7 +137,7 @@
 
 <details markdown="1"><summary>参考写法</summary>
 
-> Hi Kevin, it's Alex from IT, about your OneDrive ticket. Quick question: do you see a red X on the little cloud icon near the clock?
+> Hi Kevin, it's Alex from IT, about your OneDrive ticket. Quick question: what status does OneDrive show when you click the cloud icon near the clock?
 
 </details>
 

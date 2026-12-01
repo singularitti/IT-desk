@@ -38,9 +38,9 @@
 - 🔊 Hi, can we get a table for two?
 - 🔊 How long is the wait?
 - 🔊 What do you recommend?
-- 🔊 Does this have nuts in it? I'm allergic.
+- 🔊 I have a peanut allergy. Could you check with the kitchen whether this dish contains peanuts or might come into contact with them during prep?
 - 🔊 Could we get the check, please?
-- 🔊 Can we split the check?（我们能分开结账吗？）
+- 🔊 Could we get separate checks?（能给我们各开一张账单吗？）
 - 🔊 Could I get a box for this?（能给我个盒子打包吗？）
 
 在美国的餐厅里，结账一般说 the check，说 the bill 对方也听得懂，只是偏英式。点菜时说 "Can I get…?" 或者 "I'll have…"，比 "I want…" 自然得多。
@@ -50,8 +50,11 @@
 **打电话预约**
 
 - 🔊 Hi, I'd like to make an appointment. What's the earliest you have?
-- 🔊 Do you take my insurance?（你们收我的保险吗？）
+- 🔊 Are you in network with my insurance plan?（你们在我的保险计划的网络内吗？）
+- 🔊 Could you estimate what I'd pay out of pocket for the visit?（能估一下这次看诊我要自付多少吗？）
 - 🔊 Do I need to bring anything?
+
+问保险时，把 `my insurance plan` 换成保险卡上具体的计划名称。诊所接受某家保险公司的保险，和诊所在你这份计划的网络内，是两回事。自付金额可以先问个估计。
 
 **看病的时候**
 
@@ -66,7 +69,7 @@
 
 医生和药剂师常用一些你不熟的说法。听不懂就用第 9 章的办法问清楚，和健康有关的事千万别装懂：
 
-- 🔊 Sorry, when you say twice a day, do you mean morning and night?
+- 🔊 Sorry, when you say twice a day, what times should I take it?
 
 ## 银行
 
@@ -145,13 +148,13 @@
 
 **练习 2：先问，再说原因。** 把下面"先说原因"的意思，改成先问、再说原因。
 
-1. 因为我对花生过敏，所以想问这道菜里有没有花生。
+1. 因为我对花生过敏，所以想请服务员问问厨房：这道菜里有没有花生，准备时会不会接触到花生？
 2. 因为我下午四点要去接孩子，所以想问修理工能不能早一点来。
 3. 因为这是送人的礼物，所以想问能不能周五前送到。
 
 <details markdown="1"><summary>参考说法</summary>
 
-1. Does this have peanuts in it? I'm allergic.
+1. Could you check with the kitchen whether this dish contains peanuts or might come into contact with them during prep? I have a peanut allergy.
 2. Would it be possible for someone to come a little earlier? I have to pick up my kid at four.
 3. Is there any way to get it here by Friday? It's a gift.
 
@@ -180,27 +183,25 @@
 > **User (Pharmacist):** Sure. And your date of birth?
 > **Agent:** March 3rd, 1990.
 > **User (Pharmacist):** Okay… it looks like it's still being filled. It'll be about fifteen minutes.
-> **Agent:** No problem. Is there any way to get it a little faster? I have to get back to work.
-> **User (Pharmacist):** Let me see what I can do. Give me five minutes.
-> **Agent:** Thanks so much. Quick question while I wait. Should I take it with food?
-> **User (Pharmacist):** Yes, with food, twice a day. It can upset your stomach otherwise.
-> **Agent:** Got it. And are there any side effects I should watch out for?
-> **User (Pharmacist):** Some people feel a little drowsy. If anything feels off, just give us a call.
-> **Agent:** Okay. Just to confirm, twice a day with food, right?
-> **User (Pharmacist):** That's right. And finish the whole thing, even if you feel better.
-> **Agent:** Will do. Thanks!
+> **Agent:** Could I come back after work to pick it up? I have to get back to the office.
+> **User (Pharmacist):** Sure. We close at seven. We can text you when it's ready.
+> **Agent:** Thanks. Quick question for when I come back. Could you go over how to take it with me then?
+> **User (Pharmacist):** Of course. Just ask for the pharmacist when you pick it up.
+> **Agent:** Great. So I'll get a text when it's ready, and I can pick it up anytime before seven, right?
+> **User (Pharmacist):** That's right.
+> **Agent:** Perfect. Thanks!
 
 点评：
 
-- "Is there any way to get it a little faster? I have to get back to work." 用的是"有没有办法通融"的开头，后面补了一句原因。药剂师听了理由，更愿意帮你提前。
-- "Quick question while I wait." 是一句垫话，告诉对方接下来要问问题。
-- 最后用 "twice a day with food, right?" 把吃法确认一遍。和健康、和钱有关的事，确认一遍总是值得的。
+- Alex 先问能不能下班后回来取，再说明自己得赶回办公室。药剂师告诉她什么时候关门，还可以发短信通知。
+- "Quick question for when I come back." 是一句垫话。Alex 接着问，回来取药时能不能请药剂师讲一下具体吃法。
+- 最后用 ", right?" 把短信通知和最晚取药时间确认一遍。
 
 ## 常见错误
 
 - **I want a coffee.** 在美国点东西，"I want…" 听起来有点像小孩要东西。说 "Can I get a coffee?" 或者 "I'll have a coffee."。
 - **Give me the bill.** 太冲，而且美国一般说 check：Could we get the check, please?
-- **I want return this.** 语法也不对。说 "I'd like to return this." 或者 "Can I return this?"。
+- **`I want return this.`** 语法不对。说 "I'd like to return this." 或者 "Can I return this?"。
 - **一开口先说好几个 sorry。** "Sorry, sorry, excuse me, sorry…" 店员本来就是来帮你的，说一句 "Hi, quick question." 就够了。
 - **约好了时间就挂电话。** 用 ", right?" 把时间、地点、金额再确认一遍。
 
@@ -218,8 +219,8 @@
 | 这件有中号的吗？ | Do you have this in a medium? | Let me check in the back. |
 | 你们的退货政策是什么？ | What's your return policy? | Thirty days with a receipt. |
 | 没有小票能退吗？ | Can I return it without a receipt? | We can do store credit. |
-| 这道菜里有坚果吗？我过敏。 | Does this have nuts in it? I'm allergic. | Yes, there are almonds in the sauce. |
-| 我们能分开结账吗？ | Can we split the check? | Sure, no problem. |
+| 我对花生过敏。能帮我问问厨房，这道菜里有没有花生，准备时会不会接触到花生？ | I have a peanut allergy. Could you check with the kitchen whether this dish contains peanuts or might come into contact with them during prep? | Let me check with the kitchen before you order. |
+| 能给我们各开一张账单吗？ | Could we get separate checks? | Sure, no problem. |
 | 能给我个盒子打包吗？ | Could I get a box for this? | Of course, I'll bring one over. |
 | 我需要带什么东西吗？ | Do I need to bring anything? | Just your insurance card and ID. |
 | 这个药要吃多久？ | How long should I take this for? | For ten days. |

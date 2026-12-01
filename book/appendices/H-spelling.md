@@ -1,26 +1,26 @@
 # 附录 H　字母、数字和符号怎么念
 
-## 字母：NATO 音标字母
+## 用 NATO 拼读字母表确认字母
 
-电话里，B 和 D、M 和 N、F 和 S 很难分清。用下面的词来确认："Is that B as in Bravo?"
+电话里，B 和 D、M 和 N、F 和 S 很难分清。先说字母，再用一个词确认。比如，对方拼了一个 B，你可以问："Is that B as in Bravo?"
 
-| 字母 | 读作 | 字母 | 读作 |
-|---|---|---|---|
-| A | Alpha | N | November |
-| B | Bravo | O | Oscar |
-| C | Charlie | P | Papa |
-| D | Delta | Q | Quebec |
-| E | Echo | R | Romeo |
-| F | Foxtrot | S | Sierra |
-| G | Golf | T | Tango |
-| H | Hotel | U | Uniform |
-| I | India | V | Victor |
-| J | Juliett | W | Whiskey |
-| K | Kilo | X | X-ray |
-| L | Lima | Y | Yankee |
-| M | Mike | Z | Zulu |
+| 字母 A–M | 字母 N–Z |
+|---|---|
+| **A** as in Alfa | **N** as in November |
+| **B** as in Bravo | **O** as in Oscar |
+| **C** as in Charlie | **P** as in Papa |
+| **D** as in Delta | **Q** as in Quebec |
+| **E** as in Echo | **R** as in Romeo |
+| **F** as in Foxtrot | **S** as in Sierra |
+| **G** as in Golf | **T** as in Tango |
+| **H** as in Hotel | **U** as in Uniform |
+| **I** as in India | **V** as in Victor |
+| **J** as in Juliett | **W** as in Whiskey |
+| **K** as in Kilo | **X** as in X-ray |
+| **L** as in Lima | **Y** as in Yankee |
+| **M** as in Mike | **Z** as in Zulu |
 
-很多美国人不熟悉这套字母，会用常见的名字或单词代替："B as in boy"、"M as in Mary"、"S as in Sam"。听到这种说法也一样能懂。
+很多美国人不熟悉这套字母，会用常见的名字来拼读。比如，对方可能说 "That's B as in Bob."，也可能用 "M as in Mary" 或 "S as in Sam"。听到这种说法也一样能懂。
 
 ## 数字
 
@@ -57,9 +57,11 @@
 
 ## 例子
 
-- 邮箱 megan.lewis@brightline.com：M-E-G-A-N dot L-E-W-I-S at brightline dot com
-- 网络路径 \\fs01\finance：backslash backslash F-S-zero-one backslash finance
-- 网址 portal.brightline.com/hr：portal dot brightline dot com slash H-R
+下面的邮箱和网址都用保留给示例的 example.com；网络路径和电脑名称也是练习用的。
+
+- 邮箱 `megan.lewis@example.com`：M-E-G-A-N dot L-E-W-I-S at example dot com
+- 网络路径 `\\fs01\finance`：backslash backslash F-S-zero-one backslash finance
+- 网址 `portal.example.com/hr`：portal dot example dot com slash H-R
 - 电脑名称 BL-LAP-1150：B-L dash L-A-P dash 1-1-5-0
 
 ## 键盘上的键
@@ -75,7 +77,7 @@
 | Enter | enter |
 | Backspace | backspace |
 | Delete | delete |
-| F5 | F5 |
+| `F5` | the F5 key（F5 念 eff five） |
 | Print Screen | print screen |
 | 方向键 | the arrow keys |
 | 空格键 | the space bar |

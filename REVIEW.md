@@ -21,14 +21,14 @@ Output formats, all generated from the Markdown in `book/`:
 | Sentence clips | `tools/audio.py` (Kokoro TTS) | `ebook/audio/clips/<id>.m4a` |
 | Chapter tracks (shadowing, dialog, reply) | `tools/audio.py` | `ebook/audio/chNN-{shadow,dialog,reply}.m4a` |
 
-Current size of the book: 32 chapters (00–31), 10 appendices (A–J) and a preface. It has about 1,100 🔊 lines, 53 dialogs, 476 flashcard rows (456 unique notes) and about 3,800 voiced sentences.
+The book contains 32 chapters (00–31), 10 appendices (A–J) and a preface. Run `uv run --locked tools/build.py check` for the current exercise and card counts and `uv run --locked tools/audio.py --list` for the number of recordings.
 
 ## 2. The ideas behind the content
 
 Judge the book against these intentions. Do not argue them away; report places where the book fails to carry them out.
 
-1. **Why questions are hard.** Chinese marks a question at the end (吗/呢/吧) and can start as a statement. English marks it at the first word (auxiliary or wh-word), which also commits you to tense, person and politeness before you speak. Chapter 1 explains this, and it is the root idea of the whole book. Second-language research (Pienemann et al. 1988; Spada & Lightbown 1999) shows that questions are learned in stages. "Statement + rising tone" is an early stage that natives also use, so it can serve as a legitimate fallback.
-2. **Make the start automatic.** A question is split into four parts: 垫话 (filler/lead-in), 开头 (opener), 正题 (content) and 收尾 (tail). Lead-ins and openers are memorised chunks, so only the content has to be built live (ch3). The auxiliary is chosen by time alone: now/usually, before, so far, or a request (ch4–5).
+1. **Why questions are hard.** Many Mandarin yes/no questions keep the statement order and add 吗. Many English yes/no questions begin with an auxiliary, so the speaker chooses the opening before the rest of the sentence. Chapter 1 explains this, and it is the root idea of the whole book. Second-language research (Pienemann et al. 1988; Spada & Lightbown 1999) shows that questions are learned in stages. "Statement + rising tone" is an early stage that natives also use, so it can serve as a legitimate fallback.
+2. **Make the start automatic.** A question is split into four parts: 垫话 (filler/lead-in), 开头 (opener), 正题 (content) and 收尾 (tail). Lead-ins and openers are memorised chunks, so only the content has to be built live (ch3). Chapters 4–5 contrast habits, completed events, experience up to now, and requests. The verb construction, subject and intended meaning determine the opener.
 3. **Three ways to ask, plus a fallback.**
    - 直接问 (direct)
    - 委婉问 (indirect: "Can you tell me…" + statement order)
@@ -68,10 +68,11 @@ Committed (source):
 - `book/`: the manuscript. `intro.md` (preface/home page), `chapters/00–31`, `appendices/A–J`, `STYLE.md`.
 - `tools/build.py`: checks the manuscript (`uv run tools/build.py check`) and builds HTML, EPUB, Anki deck and combined Markdown.
 - `tools/audio.py`: voices every speakable line with Kokoro and builds the chapter tracks.
+- `tools/verify.py`: validates the generated web book, audio inventory, EPUB and Anki package against the manuscript.
 - `tools/template.html`: the web e-book shell (CSS + JS).
 - `tools/static/`: the app icon (`icon.svg`), the EPUB cover (`cover.svg`), PWA manifest, service worker, EPUB CSS. PNG versions are not committed: `build.py` renders `ebook/icon-192.png`, `ebook/icon-512.png` and the EPUB cover PNG from the SVGs with resvg (the `resvg-py` package), using the system's fonts.
 - `.github/workflows/pages.yml`: CI that runs both scripts, uploads the EPUB and Anki deck as an artifact, and deploys `ebook/` to GitHub Pages.
-- `pyproject.toml`, `uv.lock`: Python dependencies, managed by uv (Python 3.14).
+- `.python-version`, `pyproject.toml`, `uv.lock`: interpreter and locked dependencies, managed by uv.
 - `README.md`, `REVIEW.md`, `LICENSE`.
 
 Never committed (generated or downloaded; all reproducible):
@@ -79,7 +80,6 @@ Never committed (generated or downloaded; all reproducible):
 - `ebook/`: all outputs.
 - `.cache/kokoro/`: the Kokoro model files (~350 MB).
 - `.cache/kokoro-wav/`: one WAV per voiced sentence, a speed-up cache.
-- `.cache/mix/`, `.cache/epub/`, `.cache/anki-media/`: temporary build files.
 - `.venv/`: the uv environment.
 
 The two reference books the author supplied are copyrighted PDFs in `~/Downloads/temp/`. They must never be copied into the repository. You may read them to check that the book does not reproduce their text:
@@ -90,8 +90,8 @@ The two reference books the author supplied are copyrighted PDFs in `~/Downloads
 
 The author is careful about their machine. Follow these strictly.
 
-- **Stay inside the repository.** Do not install system software (no Homebrew, no pip, no global npm) and do not change anything outside `~/.ghq/github.com/singularitti/IT-desk`. The only exception is uv's own cache, which uv manages.
-- **Python:** use `uv` only. `uv run …` uses the project environment in `.venv/`, which runs on the author's existing Python 3.14. Do not use `/usr/bin/python3`, and do not create other environments.
+- **Stay inside the repository.** Do not install system software (no Homebrew, no pip, no global npm) and do not change anything outside the current repository checkout. The only exception is uv's own cache, which uv manages.
+- **Python:** use `uv` only. `uv run …` uses the project environment in `.venv/`, using the interpreter pinned by `.python-version`. Do not use `/usr/bin/python3`, and do not create other environments.
   - A tool you need only for reviewing (e.g. a speech-to-text model) is a large download. Ask the author first. If approved, use a throwaway uv environment, e.g. `uv run --with <package> …`, and do not add it to `pyproject.toml` unless asked.
 - **Already installed by the author, not by this project:**
   - `uv`
@@ -103,15 +103,15 @@ The author is careful about their machine. Follow these strictly.
 - **Downloads the commands make by themselves:**
   - `uv run` installs the locked PyPI packages into `.venv/`.
   - `tools/audio.py` downloads `kokoro-v1.0.onnx` and `voices-v1.0.bin` from the kokoro-onnx GitHub release into `.cache/kokoro/` the first time.
-- **Everything generated can be deleted and rebuilt:**
-  - Delete `ebook/` and `.cache/` and `.venv/` at any time.
-  - Rebuild with `uv run tools/audio.py` (about 20 minutes from scratch; incremental afterwards), then `uv run tools/build.py`.
+- **Rebuilding generated editions**
+  - Start in a fresh source checkout to test a cold build. Keep completed audit reports, transcripts and their input manifests when clearing build caches.
+  - Rebuild with `uv run --locked tools/audio.py`, then `uv run --locked tools/build.py`. Run `uv run --locked tools/audio.py --list` to count missing sentence recordings before a local build.
 - **Git.** Do not commit generated files, do not push, and do not change git history. Only commit if the author asks.
 - **Default mode is report-only.** Do not edit files unless the author asks you to fix things. If you are asked to fix:
   - follow `book/STYLE.md`;
   - run `uv run tools/build.py check` (it must end with `warnings=0`);
   - run `uv run tools/audio.py` if any spoken English changed;
-  - run `uv run tools/build.py`.
+  - run `uv run --locked tools/build.py` and `uv run --locked tools/verify.py`.
 
 ## 5. What to check
 
@@ -123,14 +123,10 @@ The author is careful about their machine. Follow these strictly.
   - HTML rendering: dialogs, `<details markdown="1">`, table wrapping.
   - The EPUB preprocessing: parts as level-1 headings, chapters demoted, dialog turns split into paragraphs, speaker names shown.
   - The Anki model: two card templates, audio fields with a fallback to Anki's `{{tts}}`, stable GUIDs.
-- **Matching between Python and the page.** Clips are matched to page text by a normalised key. Confirm these pairs agree:
-  - `norm_key()` (Python) and `normKey()` (JS);
-  - `tts_text()` and `cleanSay()`;
-  - `SILENT_HEADS` and the JS `SILENT` regex: columns showing wrong English must never be voiced;
-  - `agent_texts()`, which must cover what the page makes tappable (`.say`, `.say-cell`, `.say-q`).
-
-  Measure how many tappable elements in the built page have no clip. Look for mismatches that silently fall back to the device voice.
-- **Voices.** `user_voice()` must give every dialog a voice that matches the speaker's gender, using `FEMALE_NAMES` and `MALE_NAMES`. Verify all 53 dialogs (snippet below).
+- **Audio and page text.** Inspect the speech elements produced by `SpeechMarkup` and `speech_lines()`. Every tappable example and dialog turn has its spoken form in `data-say`. With a full audio build it also has an exact `data-clip` for that text, punctuation and voice. Check that incorrect English in silent table columns and inline code has no play control.
+  - Run `uv run --locked tools/verify.py` to check all clip references and Anki media.
+  - Check that a declarative question and the same words spoken as a statement still point to distinct recordings.
+- **Voices.** `user_voice()` must give every dialog a voice that matches the speaker's gender, using `FEMALE_NAMES` and `MALE_NAMES`. Verify every dialog (snippet below).
 - **`tools/audio.py`**
   - Caching by clip id.
   - Stale clips are removed.
@@ -153,12 +149,12 @@ The author is careful about their machine. Follow these strictly.
 - **`.github/workflows/pages.yml`**
   - Action versions.
   - Permissions.
-  - The cache key and restore keys.
-  - The apt install of `ffmpeg pandoc`. The Ubuntu pandoc is older than the local 3.x; check that `--split-level` is supported.
+  - The WAV cache follows the set of spoken clip IDs. The encoded audio cache also tracks the chapter playlists, encoder and production code. An exact encoded-audio hit skips generation and still runs the complete-edition verifier.
+  - Check the runner's FFmpeg, Pandoc and CJK font dependencies and test its supported EPUB split option.
   - The artifact upload.
   - The Pages deploy.
 
-  This workflow has **never run yet**, because nothing has been pushed. Review it with extra care.
+  Check the workflow history for the revision under review. A local build and a deployment of an earlier revision are separate results.
 
 ### 5.2 Book text
 
@@ -263,7 +259,7 @@ EOF
 
 ## 7. Known open items
 
-- The CI workflow and GitHub Pages deployment have not run yet. The first run must voice everything, which takes about an hour.
+- An uncached CI run synthesizes the full book. Consult the status of the matching commit for the build and deployment results.
 - The repository is private. GitHub Pages on a private repo needs a paid plan, and the published site is public.
 - `.git` still holds unreachable objects from an earlier local commit that included generated files. They were never pushed. `git gc` would reclaim the space, but only with the author's consent.
 

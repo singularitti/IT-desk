@@ -1,39 +1,39 @@
 # 第 10 章　问句的语调和连读
 
-同样几个词，调子不同，意思就不同：
+先自己把下面两句各读一遍，留意最后一个词的音高。这组预录音里，两句的尾音都往下落。练第二句时，把句尾扬起来，录下来和第一句比较。
 
 - "You restarted it." 句尾往下落：你重启过了。（陈述）
 - "You restarted it?" 句尾往上扬：你重启过了？（提问，或者有点意外）
 
-中文里，问句靠"吗""呢"来标记，句尾的调子扬不扬没那么要紧。英语里，没有倒装的问句（比如 "You restarted it?"）全靠句尾上扬来表示在提问，调子没扬上去，对方会以为你在陈述，等着你往下说。倒装的问句（"Did you restart it?"）本身就听得出是问句，句尾扬上去更友好，平着说也不算错。
+保留陈述语序的问句，比如 "You restarted it?"，可以用升调让对方更容易听出你在确认。语境也会影响听者的理解。"Did you restart it?" 已经有了提问的语序，可以用不同的语调说。下面列的是可以先练的常见读法。
 
 这一章讲问句的几种语调，以及问句开头那几个词在口语里怎么连成一串。前者让你问得清楚，后者让你听得懂用户的问题。
 
 ## 五种语调
 
-**1. 是非问句：句尾往上扬。**
+**1. 是非问句：可以先练句尾上扬。**
 
 - 🔊 Is it working?（working 往上扬）
 - 🔊 Did you get the email?（email 往上扬）
 
-**2. 疑问词问句：句尾往下落。**
+**2. 疑问词问句：常用句尾下落。**
 
 - 🔊 When did it start?（start 往下落）
 - 🔊 What does it say?（say 往下落）
 
-疑问词问句一般句尾往下落。轻轻上扬也可以，听起来更随和；但如果把疑问词读得又重又高、句尾猛地扬上去，意思就变成了"你刚才说什么时候来着？"，像是没听清在追问。
+疑问词问句也可以轻轻上扬。比如刚才漏听了时间，再问 "It started when?" 时，可以把重音放在 when 上，让对方知道你想再听一次那个词。
 
 **3. 二选一：前一个扬，后一个落。**
 
 - 🔊 Is it every time, or just sometimes?（time 往上扬，sometimes 往下落）
 
-如果两个都扬上去，意思会变成"是每次、还是偶尔、还是别的情况？"，对方可能会以为还有别的选项。
+前扬后落是常见的读法，适合明确请对方在这两个选项里选一个。如果最后还在上扬，听起来可能像是你还没列完选项。
 
 **4. 句尾加 right：一般往上扬。**
 
 - 🔊 You're working from home today, right?（right 往上扬）
 
-right 往上扬，是真的在问；往下落，是"我知道是这样，你附和一下就行"。服务台上确认信息时，扬上去更稳妥，对方会认真回答。
+right 上扬常表示在等对方确认，往下落常表示说话的人已经比较有把握。服务台上核对信息时，可以先练上扬。
 
 **5. 没听清时反问：疑问词又重又高。**
 
@@ -41,12 +41,12 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 ## 重音落在内容词上
 
-英语句子里，名词、主要动词、形容词和疑问词要读得重一些，助动词、代词、介词读得轻而快。问句也一样：
+可以把重音放在你想突出的一两个词上。助动词、代词和介词通常轻读，根据语境也可以重读。把下面的问句按两种方式各读一遍，再听自己的录音，比较重音落在哪里。
 
-- 正常：Did you re**start** it?
-- 不太好：**Did** you restart it?
+- 平常问有没有重启：Did you re**start** it?
+- 想强调到底有没有做：**Did** you restart it?
 
-第二种把 did 读得很重，听起来像在质问："你**到底**重启了没有？"，好像在暗示对方没照你说的做。用户听了会不舒服。
+第二种在有对比的时候用得上。只是想问一次重启情况时，把 did 读得很重，可能听起来像在质问。
 
 练习的时候，把开头的助动词和代词读得又轻又快，力气留给后面的关键词：
 
@@ -58,47 +58,47 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 母语者说话快的时候，问句开头的几个词会连在一起，有的音甚至会变。下面用近似的拼写表示大概的读音：
 
-| 写出来是 | 听起来像 |
+| 写出来是 | 听起来像（近似拼写） |
 |---|---|
-| Did you | didja |
-| Do you | d'you / dya |
-| Would you | wouldja |
-| Could you | couldja |
-| Can you | k'nya |
-| Have you | havya |
-| Are you | er ya |
-| Is it | izit |
-| Does it | duzit |
-| What do you | whaddaya |
-| What are you | whatcha / whaddaya |
-| What did you | whaddidja / whajja |
-| How did you | howdja |
-| Where did you | wherdja |
-| Do you want to | d'ya wanna |
-| Are you going to | er ya gonna |
-| Let me | lemme |
+| Did you | `didja` |
+| Do you | `d'you` / `dya` |
+| Would you | `wouldja` |
+| Could you | `couldja` |
+| Can you | `k'nya` |
+| Have you | `havya` |
+| Are you | `er ya` |
+| Is it | `izit` |
+| Does it | `duzit` |
+| What do you | `whaddaya` |
+| What are you | `whatcha` / `whaddaya` |
+| What did you | `whaddidja` / `whajja` |
+| How did you | `howdja` |
+| Where did you | `wherdja` |
+| Do you want to | `d'ya wanna` |
+| Are you going to | `er ya gonna` |
+| Let me | `lemme` |
 
 这张表的主要用处是**听**。用户问你问题时，很可能说成这样：
 
-- "Didja get my email?"（Did you get my email?）
-- "Whaddaya need from me?"（What do you need from me?）
-- "K'nya just reset it?"（Can you just reset it?）
-- "Howdja do that?"（How did you do that?）
+- `Didja get my email?`（"Did you get my email?"）
+- `Whaddaya need from me?`（"What do you need from me?"）
+- `K'nya just reset it?`（"Can you just reset it?"）
+- `Howdja do that?`（"How did you do that?"）
 
 自己说的时候，不必刻意模仿得这么夸张。只要做到一点：开头的 "did you""can you" 读得轻、读得快，不要一个词一个词地蹦，听起来就自然多了。
 
 ## 关于书里的录音
 
-网页版、音频和 Anki 里的录音，是用开源语音模型 Kokoro 生成的，听起来已经很接近真人，连读也比较自然。不过它终究不是真人：个别句子的语调可能偏平，尤其是陈述句当问句用的时候，句尾的上扬未必明显。
+网页版的预录音频、下载音频和 Anki 里的录音由开源语音模型 Kokoro 生成。可以用这些录音熟悉句子。下面标出的升降调、重音和连读是开口练习的提示，合成音频里的读法可能不同。
 
 所以这一章的内容，最好再配合两样东西来练：
 
 - **真人的录音。** 在 YouTube 上搜 "connected speech" 或 "reduced forms"，能找到很多英语老师的示范。
-- **你自己的录音。** 把"跟我读"里的句子录下来，听听句尾有没有扬上去，开头是不是蹦着读的。
+- **你自己的录音。** 按括号里的提示练一遍，再听听句尾和重音落在哪儿。
 
 ## 跟我读
 
-读的时候注意括号里的提示。
+按括号里的提示试着读。近似拼写用来认出连读，练的时候先把词自然接起来。
 
 - 🔊 Is it working?（working 往上扬）
 - 🔊 Did you get the email?（didja，email 往上扬）
@@ -116,7 +116,7 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 ## 练一练
 
-**练习 1：上扬还是下落？** 判断下面每句的句尾该怎么读，然后读出来。
+**练习 1：上扬还是下落？** 用这一章的常见读法，把下面的句子说一遍。
 
 1. Is the printer on?
 2. Which floor are you on?
@@ -136,11 +136,11 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 **练习 2：把连读还原。** 下面是用户说的话，写出原来的句子。
 
-1. "Whaddaya see on the screen?"
-2. "Didja get my ticket?"
-3. "K'nya reset it for me?"
-4. "Er ya gonna call me back?"
-5. "Howdja fix it last time?"
+1. `Whaddaya see on the screen?`
+2. `Didja get my ticket?`
+3. `K'nya reset it for me?`
+4. `Er ya gonna call me back?`
+5. `Howdja fix it last time?`
 
 <details markdown="1"><summary>看答案</summary>
 
@@ -152,11 +152,11 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 </details>
 
-**练习 3：录音对比。** 把"跟我读"的 13 句录下来，然后点网页版的句子听示范录音，再听你自己的。只检查两件事：是非问句的句尾扬上去没有；开头的助动词是不是读得太重。
+**练习 3：录下来听。** 按提示把"跟我读"的 13 句录下来，再回放自己的录音。听听句尾的升降和你想练的是不是一样，开头有没有逐词往外蹦。
 
 ## 听一段对话
 
-这段对话里，Ryan 说话很快，带了不少连读。点评里标出了他说话时大概的读音。
+留意 Ryan 问了哪些问题。下面的点评标出了这些问句在日常快语速里可能出现的连读。
 
 #### 对话：问 IT 一个问题（Teams 语音）
 
@@ -171,20 +171,20 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 点评：
 
-- Ryan 的 "Did you get my ticket" 听起来像 "didja get my ticket"，"What do you need" 像 "whaddaya need"，"How did you fix it" 像 "howdja fix it"。
+- 快说时，"Did you get my ticket" 可能听起来像 `didja get my ticket`，"What do you need" 可能像 `whaddaya need`，"How did you fix it" 可能像 `howdja fix it`。
 - Ryan 问了一个否定问句："Wasn't it a setting?"。Alex 没有只回答 yes，而是说了一句完整的话："Yes, it was a display setting."，这样就不会有误会。这是第 8 章讲过的办法。
-- Alex 的 "Is it still not showing anything?" 和 "Are you at your desk now?" 都是是非问句，句尾要扬上去。
+- Alex 的 "Is it still not showing anything?" 和 "Are you at your desk now?" 都可以用升调练习。听到第一句时，Ryan 接着说明屏幕还是黑的，答得很清楚。
 
 ## 常见错误
 
-- **陈述句当问句时，句尾没扬上去。** 对方会以为你在陈述。倒装的是非问句平着说不算错，但扬上去更友好。
-- **把疑问词读得又重又高。** "WHEN did it start?" 听起来像没听清在追问。
-- **把助动词读得很重。** "DID you restart it?" 听起来像在质问。
+- **复述时没让对方听出你在确认。** 试着把句尾扬起来，或者加 ", right?"。
+- **无意中重读疑问词。** 重读 `WHEN did it start?` 里的 when，可能让对方以为你没听清那个时间。
+- **平常提问时把助动词读得很重。** `DID you restart it?` 可能听起来像在质问。
 - **每个词都读得一样重、一样清楚。** 句子会显得又慢又硬。开头几个词轻读、快读。
 
 ## 上班试试
 
-今天每问一个是非问题，有意识地把句尾扬上去。下班后找一句今天说过的问题，录下来听一遍，再对照这一章的说法读一遍。
+今天找一句需要对方确认的问题，试着把句尾轻轻扬起来。下班后可以把这句话用两种语调录下来，听听两次各像在问什么。
 
 ## 记忆卡片
 
@@ -205,4 +205,4 @@ right 往上扬，是真的在问；往下落，是"我知道是这样，你附�
 
 ## 小结
 
-是非问句句尾往上扬，疑问词问句往下落，二选一前扬后落，句尾的 right 一般往上扬，没听清时的反问把疑问词读得又重又高。重音放在内容词上，开头的助动词和代词轻读、快读，别把 did 读得像质问。用户说话时，"did you""what do you"会连成一串，要听得出来。书里的录音可以当示范，再配合真人的视频和自己的录音来练。
+可以先练几种常见的语调：是非问句上扬，疑问词问句下落，二选一前扬后落。要确认或请人重复时，把重音放在想问清楚的词上。听到 `didja` 或 `whaddaya`，试着认出原来的几个词。练语调和连读时，按文字提示读，再听自己的录音。

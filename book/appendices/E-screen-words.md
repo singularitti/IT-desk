@@ -27,10 +27,10 @@
 | 菜单（三条横线） | hamburger menu | the three lines, like a little menu |
 | 显示隐藏的图标 | overflow / show hidden icons | the little arrow pointing up, next to the clock |
 | 关闭 | close | the X in the top-right corner |
-| 最小化 | minimize | the little line, next to the X |
+| 最小化 | minimize | the little line to the left of the square in the top-right corner |
 | 刷新 | refresh | the circular arrow |
 | 下拉菜单 | drop-down | the little arrow that opens a list |
-| 开关 | toggle | the switch that turns blue when it's on |
+| 开关 | toggle | the little on/off switch |
 | 复选框 | checkbox | the little square you can check |
 | 单选按钮 | radio button | the little circle you can click |
 | 搜索框 | search box | the box that says "Search" |
@@ -39,7 +39,7 @@
 | 通知 | toast notification | the little message that pops up in the corner |
 | Wi-Fi 图标 | network icon | the Wi-Fi icon, the little fan shape near the clock |
 | OneDrive 图标 | OneDrive tray icon | the little cloud icon near the clock |
-| VPN 图标 | VPN client icon | the little shield or lock icon near the clock |
+| VPN 状态 | VPN status | the status shown in your VPN app |
 
 ## 动作
 
@@ -54,7 +54,7 @@
 | 同时按 | press … and … at the same time |
 | 输入 | type in |
 | 勾选 | check the box |
-| 打开开关 | turn the switch on, so it turns blue |
+| 打开开关 | turn the switch on |
 | 退出登录 | sign out |
 | 重新登录 | sign back in |
 | 完全关机 | shut it down completely, from the Start menu |

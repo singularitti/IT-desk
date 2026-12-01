@@ -29,9 +29,9 @@
 
 最后一句 "Did I miss anything?" 很有用，用户常常会补充一个刚才忘了说的细节。
 
-## 检查对方懂了没有：别问 "Do you understand?"
+## 检查对方懂了没有：请他操作一遍
 
-教用户操作完一步，想确认他听懂了没有，很多人会问 "Do you understand?"。这句话在英语里有点像老师在问学生，用户可能会觉得你在怀疑他的理解能力。
+教用户操作完一步，想确认他听懂了没有，很多人会问 `Do you understand?`。这句话在英语里有点像老师在问学生，用户可能会觉得你在怀疑他的理解能力。
 
 下面几种说法更好：
 
@@ -127,7 +127,7 @@
 
 </details>
 
-**练习 2：换掉 "Do you understand?"** 你刚教用户怎么截图，想确认他会了。说两三种不同的问法。
+**练习 2：换掉 `Do you understand?`** 你刚教用户怎么截图，想确认他会了。说两三种不同的问法。
 
 <details markdown="1"><summary>参考说法</summary>
 
@@ -151,11 +151,11 @@ Here's what's going to happen next. I'm passing this to our second-level team, a
 
 > **Agent:** Okay, Hannah, I've reset your OneDrive. Can you try opening the budget file again?
 > **User (Hannah):** Okay… yep, it's opening now.
-> **Agent:** Great. Can you try saving a small change, just to be sure it syncs?
-> **User (Hannah):** I typed something and saved it. The little cloud has a green check now.
-> **Agent:** Perfect, that means it's synced. Is anything else acting differently since we made the change?
-> **User (Hannah):** Hmm, the little icons on my files look a bit different, but everything's there.
-> **Agent:** That's normal after a reset. They'll go back to normal once everything finishes syncing. So just to recap, the file was stuck because OneDrive had stopped syncing, and now it's syncing again. If you see a red X on that cloud icon again, that's the sign something's wrong. Does that make sense?
+> **Agent:** Great. Could you open OneDrive in your browser and check whether the budget file has the latest changes you expect?
+> **User (Hannah):** Yep, I can see the numbers I updated this morning.
+> **Agent:** Great. Is anything else acting differently since we made the change?
+> **User (Hannah):** A few files have green check marks now. Is that okay?
+> **Agent:** Yes, those files are available on your laptop. So just to recap, you can open the budget file again, and we checked that your latest changes are in OneDrive on the web. If the file stops updating, click the OneDrive cloud by the clock and check what it says. Does that make sense?
 > **User (Hannah):** Yeah, that makes sense.
 > **Agent:** Great. Your ticket number is INC0018872. If it happens again, just reply to the email and it'll come straight back to me. Anything else while I have you?
 > **User (Hannah):** No, that's it. Thanks so much!
@@ -163,15 +163,15 @@ Here's what's going to happen next. I'm passing this to our second-level team, a
 
 点评：
 
-- "Can you try saving a small change, just to be sure it syncs?" 不只是打开文件，还请用户试一下保存，确认真的修好了。
-- "Is anything else acting differently since we made the change?" 引出了文件图标的小变化。Alex 当场解释了，用户就不会担心。
-- 复述时，Alex 顺便告诉了用户以后怎么自己判断（看那个云图标有没有红叉）。
+- "Could you open OneDrive in your browser and check whether the budget file has the latest changes you expect?" 请用户核对网页上的版本，工作文件可以保持原样。
+- "Is anything else acting differently since we made the change?" 引出了文件旁的绿色勾。勾表示文件在本机可用，复述时只确认已在网页上核对过的内容。
+- 文件又不更新时，点击时钟旁的 OneDrive 云朵可以查看同步状态。蓝色云朵图标通常代表工作或学校账号。
 - 结尾给了工单号，告诉用户复发时怎么办，最后问 "Anything else while I have you?"。
 
 ## 常见错误
 
 - **不复述就动手修。** 修了半天才发现理解错了。先说一句 "So just to recap…"。
-- **问 "Do you understand?"** 换成 "Does that make sense?"，或者请对方自己操作一遍。
+- **问 `Do you understand?`** 换成 "Does that make sense?"，或者请对方自己操作一遍。
 - **修好了不请用户确认。** 你那边看着没问题，用户那边不一定。请他自己试一下。
 - **转给别人以后不说接下来会怎样。** 用户会一直等，不知道等到什么时候。
 - **结束得太突然。** 给工单号，问一句 "Anything else?"，再道别。
@@ -201,4 +201,4 @@ Here's what's going to happen next. I'm passing this to our second-level team, a
 
 ## 小结
 
-动手之前先复述，可以重复原话、换个说法，或者把后果也说出来，结尾问一句 "Is that right?" 或 "Did I miss anything?"。检查对方懂没懂，别问 "Do you understand?"，请他自己做一遍更可靠。修好之后请用户再试一次，顺便问问有没有别的变化。修不好就说清楚接下来会怎样，确认联系方式。结束时给工单号，问一句还有没有别的事。过一两天再回头问一句。
+动手之前先复述，可以重复原话、换个说法，或者把后果也说出来，结尾问一句 "Is that right?" 或 "Did I miss anything?"。教完一个操作，可以请对方自己做一遍。修好之后请用户再试一次，顺便问问有没有别的变化。修不好就说清楚接下来会怎样，确认联系方式。结束时给工单号，问一句还有没有别的事。过一两天再回头问一句。

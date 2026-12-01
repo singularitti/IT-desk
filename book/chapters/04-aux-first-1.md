@@ -12,7 +12,7 @@
 
 可以这样理解英语的是非问句：把中文句尾的"吗"挪到句首，再让它顺便表示时态和人称。挪到句首的这个词，就是助动词。
 
-因为时态已经由助动词表示了，后面的动词就不用再变。"Did you restart it?" 里，did 已经说明是过去，restart 就用原形。如果说成 "Did you restarted it?"，等于时态标了两次。
+用 do、does 或 did 提问时，主语后面的动词用原形，不加 to。"Did you restart it?" 里，did 已经说明是过去，所以说 restart。
 
 那么，挪到句首的到底是哪个词？分两种情况。
 
@@ -40,7 +40,7 @@
 
 如果陈述句里的动词是 see、get、have、work、happen 这类普通动词，句子里没有现成可以挪的词，就要借一个放到句首：
 
-- 说的是现在或平时，主语是 you、they：用 **Do**
+- 说的是现在或平时，主语是 I、you、we、they 或复数名词：用 **Do**
 - 说的是现在或平时，主语是 it、he、she、your laptop：用 **Does**
 - 说的是过去：不管主语是什么，一律用 **Did**
 
@@ -52,7 +52,7 @@
 | You got the email. | Did you get the email? |
 | It worked yesterday. | Did it work yesterday? |
 
-注意表格里的动词：happens 变回了 happen，has 变回了 have，got 变回了 get，worked 变回了 work。因为时态和人称已经由 does、did 表示了，后面的动词一律用原形。
+注意表格里的动词：happens 变回了 happen，has 变回了 have，got 变回了 get，worked 变回了 work。问句借了 do、does 或 did，主语后面的动词就用原形。
 
 ## 按时间选：现在、平时、刚才
 
@@ -70,16 +70,16 @@
 - 🔊 Does it show an error every time?（是不是每次都报错？）
 - 🔊 Did it show an error this morning?（今天早上报错了吗？）
 
-开口前先想一下：我问的是现在、平时，还是刚才？想清楚了，第一个词就定了。
+开口前先想一下：我问的是现在、平时，还是刚才？再看陈述句里用的是 be 还是普通动词。比如同样问现在，可以说 "Is it slow right now?"，也可以说 "Do you see the error right now?"
 
 ## 一个简单的判断办法
 
-拿不准用 is 还是 do 的时候，看中文里那个关键的词：
+拿不准用 is 还是 do 的时候，先想想你会怎么说对应的英语陈述句：
 
-- 是"是、在"，或者是形容词（慢、卡、开着、坏了）：用 is、are、was、were
-- 是动作（看到、收到、用、发生、有）：用 do、does、did
+- 如果用的是 be，比如 "It's slow"，就把 is 放到主语前面。
+- 如果用的是普通动词，比如 "You see the icon"，就借 do、does 或 did。
 
-还有一种情况最容易出错：正在进行的动作，英语用 is 加 -ing。"它在更新吗？"要说 "Is it updating?"，不能说 "Does it updating?"。
+问动作是不是正在进行，可以用 be 加 -ing。"它在更新吗？"要说 "Is it updating?"，不能说 `Does it updating?`。
 
 ## 跟我读
 
@@ -102,10 +102,10 @@
 
 **练习 1：填开头。** 在空格里填 Is、Are、Was、Were、Do、Does 或 Did，说出整句。
 
-1. ___ it slow?
-2. ___ you get the email?
-3. ___ it happen every time?
-4. ___ there a red X on the icon?
+1. ___ it slow right now?
+2. ___ you get the email yesterday?
+3. ___ it happen every time you sign in?
+4. ___ there a red X on the icon right now?
 5. ___ you in the office yesterday?
 6. ___ your laptop have a USB-C port?
 7. ___ it working now?
@@ -113,10 +113,10 @@
 
 <details markdown="1"><summary>看答案</summary>
 
-1. Is it slow?
-2. Did you get the email?（问"平时收不收得到"就是 Do you get…）
-3. Does it happen every time?
-4. Is there a red X on the icon?
+1. Is it slow right now?
+2. Did you get the email yesterday?
+3. Does it happen every time you sign in?
+4. Is there a red X on the icon right now?
 5. Were you in the office yesterday?（主语是 you，过去时用 were）
 6. Does your laptop have a USB-C port?
 7. Is it working now?
@@ -150,7 +150,7 @@
 
 <details markdown="1"><summary>看答案</summary>
 
-1. Do you see the icon?（see 是动作，借 do）
+1. Do you see the icon?（see 是普通动词，这里用 do）
 2. Is it working?（-ing 前面用 is）或者 Does it work?
 3. Did you receive the code?（did 后面用原形）
 4. Is it working now? 或者 Does it work now?
@@ -190,7 +190,7 @@
 
 ## 上班试试
 
-今天重点用两个开头："Did you…" 和 "Is it…"。每个用够 5 次，画在便利贴上。如果发现自己说了 "Are you see" 这类话，不用紧张，马上改口说一遍对的就行。
+今天重点用两个开头："Did you…" 和 "Is it…"。每个用够 5 次，画在便利贴上。如果发现自己说了 `Are you see` 这类话，可以改口问 "Do you see the icon?"。
 
 ## 记忆卡片
 
@@ -212,4 +212,4 @@
 
 ## 小结
 
-英语的是非问句，可以理解为把"吗"挪到句首，再顺便表示时态和人称。句子里本来有 is、are、was、were，就把它挪到前面；是别的动词，就借 do、does、did。助动词已经表示了时态，后面的动词一律用原形。开口前只要想一件事：我问的是现在、平时，还是刚才。
+用 is、are、was、were 的陈述句，可以把这些词移到主语前面来提问。只有普通动词时，借 do、does 或 did，主语后面的动词用原形。先想要问哪个时间，再看英语陈述句用的是什么动词。

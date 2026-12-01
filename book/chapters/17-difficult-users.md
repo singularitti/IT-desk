@@ -20,14 +20,14 @@
 - 🔊 What would help most right now?
 - 🔊 Would a quick workaround help while I look into the real fix?
 
-千万别说 "Calm down."。这句话几乎总是让人更生气。
+千万别说 `Calm down.`。这句话几乎总是让人更生气。
 
 ## 赶时间的高管
 
 高管通常不发火，但时间很紧，而且习惯直接听结论。问之前先说明你只占用他一点时间，再给他选择：
 
 - 🔊 I know you're short on time. Can I ask two quick questions?
-- 🔊 Would you like a quick fix now, or a full fix after your meeting?
+- 🔊 Would a workaround help now, or should we troubleshoot after your meeting?
 - 🔊 Is there someone on your team I can work with on this, so you don't have to stay on the line?
 
 第三句的用处在于：很多高管有助理，问一句可不可以和助理对接，往往正中对方下怀。
@@ -39,7 +39,7 @@
 - 🔊 What were you trying to do when you noticed it?
 - 🔊 What should normally happen?
 - 🔊 Does it freeze, close, or show a message?
-- 🔊 Could you send me a screenshot of what you're seeing?
+- 🔊 Could you send a screenshot of just the error message? Please hide any sensitive information first.
 
 第三句是"三选一"，用户只要挑一个。第 14 章讲的"让用户描述他看到的"在这里也用得上。
 
@@ -102,7 +102,7 @@
 - 🔊 What's the most urgent thing you need to get done right now?
 - 🔊 Would a quick workaround help while I look into the real fix?
 - 🔊 I know you're short on time. Can I ask two quick questions?
-- 🔊 Would you like a quick fix now, or a full fix after your meeting?
+- 🔊 Would a workaround help now, or should we troubleshoot after your meeting?
 - 🔊 What were you trying to do when you noticed it?
 - 🔊 Does it freeze, close, or show a message?
 - 🔊 Sorry to jump in. Can I ask a quick question?
@@ -178,9 +178,9 @@ That's a good question. I'm not sure what our policy says, but I'll find out. Ca
 
 ## 常见错误
 
-- **Calm down.** 几乎总是火上浇油。说 "I can hear this is really frustrating. Let's get it fixed."
-- **That's not my problem. / That's not my department.** 换成 "That's handled by another team, but I'll make sure it gets to the right people."
-- **You should have saved it.** 事后指责没有用。问 "When did you last save it?" 看看能不能恢复。
+- **`Calm down.`** 几乎总是火上浇油。说 "I can hear this is really frustrating. Let's get it fixed."
+- **`That's not my problem.` / `That's not my department.`** 换成 "That's handled by another team, but I'll make sure it gets to the right people."
+- **`You should have saved it.`** 问 "When did you last save it?"，看看能不能恢复。
 - **不知道答案就乱猜。** 说 "I'm not sure, but I'll find out."
 - **几个问题一起处理。** 先问哪个最急，再一个一个来。
 
@@ -196,7 +196,7 @@ That's a good question. I'm not sure what our policy says, but I'll find out. Ca
 | 您现在最急着要完成的是什么？ | What's the most urgent thing you need to get done right now? | I need to send a proposal by noon. |
 | 我先给您一个临时办法，同时去查怎么彻底修好，这样对您有帮助吗？ | Would a quick workaround help while I look into the real fix? | Yes, please. |
 | 我知道您时间很紧，能问您两个简单的问题吗？ | I know you're short on time. Can I ask two quick questions? | Go ahead, quickly. |
-| 您是想现在先快速处理一下，还是开完会再彻底修好？ | Would you like a quick fix now, or a full fix after your meeting? | Quick fix now. |
+| 您想先用个临时办法，还是开完会再排查？ | Would a workaround help now, or should we troubleshoot after your meeting? | A workaround would help. |
 | 您发现问题的时候正在做什么？ | What were you trying to do when you noticed it? | I was trying to join a meeting. |
 | 是卡住不动、直接关掉，还是弹出提示？ | Does it freeze, close, or show a message? | It shows a message. |
 | 抱歉打断一下，能问个小问题吗？ | Sorry to jump in. Can I ask a quick question? | Oh, sure. |

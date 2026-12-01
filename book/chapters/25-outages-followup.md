@@ -10,19 +10,19 @@
 
 ### 按这个顺序问
 
-接到电话，先照常问。一旦听出"不止我一个人"，就要换个思路：别再一项项地查这台电脑，赶紧弄清楚影响范围有多大。
+接到电话，先照常问。听到好几个人遇到同样的问题时，先记下受影响的地点、时间和应用，再查是否已有故障报告。
 
 - 🔊 Is anyone else around you having the same problem?（P：范围，最关键的一问）
 - 🔊 Is it just Teams, or other apps too?（P：哪些应用）
 - 🔊 Which office are you in, or are you working remotely?（P：在哪儿）
 - 🔊 Roughly what time did it stop working?（O：几点开始的）
-- 🔊 Does it work in the browser, or is it the same there?（排除法）
+- 🔊 Does it work in the approved web version, or does the same thing happen there?（排除法：比较桌面版和获准使用的网页版）
 - 🔊 What does the error say, exactly?（E：报错原文）
 - 🔊 Is this stopping you from working, or can you get by for now?（I：影响）
 - 🔊 Is there a meeting or deadline coming up that this affects?（I：有没有急事）
 - 🔊 What's the best way to reach you when it's back up?（恢复以后怎么通知他）
 
-确定是大面积故障以后，后面打来的电话就不用每个都从头排查了。记下对方的名字、地点和影响，告诉他已知的情况和下一次更新的时间，再帮他想个临时办法。比如这样说："We're aware of an issue with Teams in the Denver office, and our team is working on it." "We'll send an update by ten." "In the meantime, you can join meetings by phone."
+遇到和已确认故障相符的来电，可以记下对方的地点和工作影响，告诉他目前知道什么、下次什么时候更新，再看有没有获准的临时办法。比如："We're aware of an issue with Teams in the Denver office, and our team is working on it." "We'll send an update by ten." "If your meeting invite has a dial-in number, you can join by phone."
 
 ### 示范对话
 
@@ -39,18 +39,18 @@
 > **User (Grace):** Outlook's fine. Just Teams.
 > **Agent:** Does Teams work in the browser, at teams.microsoft.com?
 > **User (Grace):** Hang on… nope, same thing.
-> **Agent:** Okay, thanks. You're actually the third call about this in the last ten minutes, so it looks like a wider issue, not your laptop. I'm flagging it to our Microsoft 365 team right now. Is this stopping you from working, or can you get by for now?
+> **Agent:** Okay, thanks. You're the third person to call about this in the last ten minutes. It looks like a wider issue, so I'm flagging it to our Microsoft 365 team. Is this blocking anything urgent?
 > **User (Grace):** I have a call with a client at ten.
-> **Agent:** Got it. If Teams isn't back by then, can you join by phone? The dial-in number's in the meeting invite.
-> **User (Grace):** Yeah, I can do that.
-> **Agent:** Great. I'll add you to the incident, so you'll get an email as soon as it's fixed.
+> **Agent:** Got it. Does the meeting invite show a dial-in number? If it does, you can use it to join by phone.
+> **User (Grace):** Yeah, there's a number in the invite.
+> **Agent:** Great. I'll add you to the incident and let you know when we have an update.
 
 点评：
 
 - "Is anyone else around you having the same problem?" 是这通电话里最关键的问题。好几个人同时出问题，多半不是某一台电脑的事。
-- "Does Teams work in the browser…?" 是一个排除法的问题。网页版也打不开，说明不是 Grace 电脑上的 Teams 坏了。
+- "Does Teams work in the browser…?" 比较桌面版和网页版。再加上同事也有同样的问题，Alex 有理由先报给负责 Microsoft 365 的团队。
 - 一旦确定是大面积故障，Alex 就不再逐项排查，只记下地点、时间和影响，并告诉 Grace 接下来会怎样。
-- "Is this stopping you from working, or can you get by for now?" 问出了十点有个客户电话，Alex 就帮她想了个临时办法：用电话拨入会议。
+- "Is this blocking anything urgent?" 问出了十点有个客户电话。Alex 确认邀请里有拨入号码，才建议她用电话入会。
 
 ### 三档说法
 
@@ -82,7 +82,7 @@
 >
 > Hi everyone,
 >
-> We're aware that Teams isn't loading for some people in the Denver office, starting around 9:00 a.m. Our network team is working on it. If you have a meeting in the meantime, you can join by phone using the dial-in number in the invite.
+> We're aware that Teams isn't loading for some people in the Denver office, starting around 9:00 a.m. Our support team is looking into it. If your meeting invite includes a dial-in number, you can use it to join by phone.
 >
 > Is Teams working for you in the browser, or is it the same there? Just reply and let us know. It helps us narrow things down.
 >
@@ -207,7 +207,7 @@
 
 点评：
 
-- "What time zone are you in?" 约时间之前先问时区，然后按对方的时间来说："two-thirty your time"。这样双方都不用换算，也就不会出错。
+- "What time zone are you in?" 先问清并记下对方所在的时区。约时间时说 "two-thirty your time"，对方听到的就是当地时间。
 - "Should I call your desk phone, or would you prefer a Teams call?" 二选一，对方很好回答。
 - 最后用句尾问把时间、方式和时区一次确认清楚。第 15 章讲过这种复述。
 
@@ -332,20 +332,18 @@
 #### 对话：登机前收不到工作邮件（电话）
 
 > **User (Diane):** Hi, this is Diane Brooks. My work email stopped showing up on my phone, and I board in thirty minutes.
-> **Agent:** Hi Diane, this is Alex. Let's get you sorted before you board. Quick thing first: could I get your employee ID? It's just to verify your account.
+> **Agent:** Hi Diane, this is Alex. Let's see what we can do before you board. First, could I get your employee ID? It's part of our identity check.
 > **User (Diane):** Sure, it's 10-44-27.
-> **Agent:** Thanks. What would be most helpful right now? Getting your email back on your phone, or something specific in your inbox?
+> **Agent:** Thanks for completing the identity check. What would be most helpful right now? Getting your email back on your phone, or something specific in your inbox?
 > **User (Diane):** I need to approve a contract that's sitting in my inbox.
 > **Agent:** Got it. Do you have your laptop with you, or just your phone?
 > **User (Diane):** Both, but my laptop's dead.
 > **Agent:** Okay, so the phone it is. When did your email stop working? Was it after an update?
 > **User (Diane):** Yes, my phone updated last night.
-> **Agent:** That's probably it. The quickest fix is to remove your work account from Outlook and add it back. It takes about two minutes. Do you want to try that now, or would you rather do it after you land?
-> **User (Diane):** Now.
-> **Agent:** Okay. In Outlook, tap your initials in the top left, then the gear icon, then your work account, and choose Delete Account. Don't worry, it only removes it from this phone.
-> **User (Diane):** Okay. It's gone.
-> **Agent:** Now add your work account back. It'll ask you to approve the sign-in in Authenticator.
-> **User (Diane):** Okay… approved. There's my inbox.
+> **Agent:** We can look into the app after you land. For now, can you open Outlook on the web from the company portal on your phone?
+> **User (Diane):** Okay. It wants me to sign in.
+> **Agent:** Go ahead and sign in yourself. If Authenticator prompts you, make sure it's for the sign-in you just started.
+> **User (Diane):** Okay… I'm in my inbox.
 > **Agent:** Great. Is the contract email there?
 > **User (Diane):** Yes. Perfect.
 > **Agent:** Is there anything else you need before your flight?
@@ -357,8 +355,8 @@
 点评：
 
 - 时间很紧的人，先问 "What would be most helpful right now?"。Diane 真正要做的是批准那份合同，手机邮件能不能完全恢复倒在其次。弄清楚这一点，就知道先做什么、做到什么程度就够了。
-- "Do you want to try that now, or would you rather do it after you land?" 给了两个选择，还说明只要两分钟。高管通常希望自己决定怎么安排时间。
-- 让她删账号之前，Alex 先说了一句 "Don't worry, it only removes it from this phone."。提前打消顾虑，对方操作起来就放心了。
+- Alex 让她先从公司门户打开获准使用的网页版，趁登机前处理合同。手机应用的问题可以等她落地再查。
+- 要重新添加工作账号时，先确认用户能重新登录、有可用的验证方式，再决定是否移除旧的设置。
 - 结束前主动提出 "Would you like me to send a quick note to your assistant…?"。把助理拉进来，下次再出同样的事，处理起来会快很多。
 - 可以再客气一点，问题本身却要短。对方时间紧，绕弯子反而失礼（第 11 章）。
 
@@ -377,7 +375,7 @@
 | 用户说 | 意思 | 你可以接着问 |
 |---|---|---|
 | "I don't have time for this." | 我没时间弄这个 | Understood. What's the one thing you need working right now? |
-| "Just fix it." | 直接修好就行 | Absolutely. Is it okay if I connect remotely while you keep working? |
+| "Just fix it." | 直接修好就行 | What do you need to get done first? I'll see if there's a way to do that now. |
 | "Talk to my assistant." | 跟我助理说吧 | Sure. What's the best way to reach them? |
 | "This has to work for the board meeting." | 开董事会的时候必须能用 | Got it. What time does the meeting start? |
 | "Why does this keep happening?" | 怎么老出这种事 | That's a fair question. Would it help if I looked into it and sent you a short summary? |
@@ -386,13 +384,13 @@
 
 事后给助理发一封邮件，说明发生了什么，以及下次碰到该怎么办：
 
-> **Subject:** Diane's email on her phone – fixed
+> **Subject:** Diane's email on her phone – workaround
 >
 > Hi Hannah,
 >
-> Quick note so you're in the loop. Diane's work email stopped showing up on her phone after an update last night. We fixed it by removing her work account from Outlook and adding it back.
+> Quick update with Diane's permission. She was able to access her inbox in Outlook on the web through our company portal. We're following up on the phone app.
 >
-> If it happens again, could you let us know right away? Just mention it's for Diane, and we'll make it a priority.
+> If she needs help before we follow up, could you let us know what's blocked and when she needs it?
 >
 > Thanks,
 > Alex
@@ -475,4 +473,4 @@ Pacific 指美国西海岸的太平洋时间，东海岸是 Eastern，中部是 
 
 ## 小结
 
-十分钟里接到好几个同样的电话，要尽早想到是不是大面积故障。最快的判断办法是问 "Is anyone else around you having the same problem?"。确定是故障以后，就别再逐项排查，记下地点、时间和影响，告诉对方下一步会怎样。跟进没有回复的工单，问题要短，最好一句话就能答，比如 "Is it still happening, or is it working now?"。约回电时确认时间、方式和号码，跨时区的按对方的时间说。关单前请用户再试一次，再问一句还有没有别的问题。服务高管时，先问他现在最需要什么，再给他选择。
+十分钟里接到好几个同样的电话，可以问 "Is anyone else around you having the same problem?"。记下地点、时间和工作影响，交给负责的团队核对。跟进没有回复的工单，问一句就好，比如 "Is it still happening, or is it working now?"。约回电时确认时间、方式和号码，跨时区的按对方的时间说。关单前请用户再试一次，再问一句还有没有别的问题。用户赶时间时，先问眼下要完成什么，再找公司允许的办法。

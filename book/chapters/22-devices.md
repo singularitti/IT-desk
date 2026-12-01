@@ -88,9 +88,9 @@
 ### 按这个顺序问
 
 - 🔊 Which printer are you trying to use? Is there a name or number on it?（S：哪台打印机）
-- 🔊 What happens when you print? Does it say offline, or does nothing come out?（S：是显示脱机，还是没反应）
+- 🔊 When you try to print, does a message show up, or does the job just sit there?（S：有提示，还是任务一直挂着）
 - 🔊 Does the printer's own screen show any message?（E：打印机屏幕上的提示）
-- 🔊 Is it just you, or can other people print to it?（P：别人能打印吗）
+- 🔊 Can anyone else print to it, or are they seeing the same problem?（P：别人能打印，还是也碰到这个问题）
 - 🔊 When did you last print successfully?（O：上次打印成功是什么时候）
 - 🔊 Did you move desks or get a new laptop recently?（C：有什么变化）
 - 🔊 When you click Print, which printer shows in the list?（让用户描述他看到的）
@@ -165,7 +165,7 @@
 
 - 🔊 Is it both monitors, or just one?（P：两个都不亮，还是一个）
 - 🔊 Is there a light on the front of the monitors?（让用户描述他看到的）
-- 🔊 Do they say "No signal," or is the screen just black?（E：显示无信号，还是全黑）
+- 🔊 Does either monitor say "No signal," or are both screens just black?（E：有没有哪台显示无信号，还是两台都黑屏）
 - 🔊 Is your laptop charging while it's plugged into the dock?（排除法：看扩展坞有没有电）
 - 🔊 Which cable goes from your laptop to the dock?（P：用的是哪根线）
 - 🔊 Has anything changed, like a different desk or a new dock?（C：有什么变化）
@@ -180,7 +180,7 @@
 > **User (Tina):** Hey Alex, I'm at a hot desk today, and neither of the monitors is working.
 > **Agent:** Okay, let's check it. Is there a light on the front of the monitors?
 > **User (Tina):** Yeah, there's a little orange light on both.
-> **Agent:** Got it. Do they say "No signal," or is the screen just black?
+> **Agent:** Got it. Does either monitor say "No signal," or are both screens just black?
 > **User (Tina):** Just black. Well, one said "No signal" for a second and then went to sleep.
 > **Agent:** Okay. Is your laptop charging while it's plugged into the dock?
 > **User (Tina):** Let me look… no. The battery icon doesn't have the little lightning bolt.
@@ -194,7 +194,7 @@
 点评：
 
 - 问显示器时，Alex 一直在让用户描述他看到的：前面的灯、屏幕上的字、电池图标上有没有闪电。
-- "Is your laptop charging while it's plugged into the dock?" 是一个很巧的排除法。充不上电，说明扩展坞本身没电或者没接好，就不用再去查显示器的设置了。
+- "Is your laptop charging while it's plugged into the dock?" 帮 Alex 找到了一个线索。电脑没在充电，扩展坞可能没通电，所以她接着查扩展坞的电源线。
 - "Someone probably borrowed the outlet." 原因不怪任何人，用户听着也轻松。
 
 ### 三档说法
@@ -202,7 +202,7 @@
 | 中文意思 | 基础 | 自然 | 得体 |
 |---|---|---|---|
 | 问显示器前面的灯 | Light on? | Is there a light on the front of the monitors? | Could you check whether the monitors have a light on at the front? |
-| 问显示"无信号"还是全黑 | No signal? | Do they say "No signal," or is the screen just black? | Are the screens showing "No signal," or are they completely black? |
+| 问有没有哪台显示"无信号"，还是两台都黑屏 | No signal? | Does either monitor say "No signal," or are both screens just black? | Could you check if either monitor says "No signal," or if both screens are black? |
 | 问电脑有没有在充电 | Charging? | Is your laptop charging while it's on the dock? | Could you check whether the laptop is charging when it's connected to the dock? |
 | 问直接插电脑行不行 | Straight in? | Does the monitor work if you plug it straight into the laptop? | Would you mind trying the monitor cable directly in the laptop? |
 
@@ -233,11 +233,11 @@
 - 🔊 When did it happen?（O：什么时候的事）
 - 🔊 Is it still on?（S：现在还开着吗）
 - 🔊 Was it a drop, or did something spill on it?（S：是摔了，还是进水了）
-- 🔊 Do you mind if I turn it off right away, just to be safe?（许可：进了水要马上关机）
+- 🔊 Is it okay if I shut it down and unplug it now?（许可：洒上液体后，在安全的情况下马上断电关机）
 - 🔊 Is the screen cracked, or does it show strange lines?（S：屏幕的情况）
 - 🔊 Is your work saved in OneDrive, or is some of it only on the laptop?（I：资料有没有备份）
 - 🔊 Do you have anything urgent today?（I：今天有没有急事）
-- 🔊 Did you try anything after it happened, like drying it off or restarting it?（T：之后做过什么）
+- 🔊 What did you do right after it happened?（T：之后做过什么）
 - 🔊 Would you like a loaner laptop while this one's being repaired?（提议：借一台备用机）
 - 🔊 Could you fill out a quick damage form? It's just for the repair ticket.（先问，再说原因）
 
@@ -246,27 +246,25 @@
 #### 对话：咖啡洒在了键盘上（柜台）
 
 > **User (Rosa):** Hi… so, I kind of spilled coffee on my laptop.
-> **Agent:** Oh no, sorry to hear that. It happens more than you'd think. When did it happen?
-> **User (Rosa):** About ten minutes ago. I came straight here.
-> **Agent:** Good call. Is it still on?
+> **Agent:** Thanks for bringing it straight in. Is it still on?
 > **User (Rosa):** Yeah, it's still on. The keyboard's kind of sticky, though.
-> **Agent:** Okay. Do you mind if I turn it off right away, just to be safe?
+> **Agent:** Is it okay if I shut it down and unplug it now?
 > **User (Rosa):** Go ahead.
-> **Agent:** Thanks. Was it a lot of coffee, or just a splash?
-> **User (Rosa):** Like half a cup. Mostly on the left side.
+> **Agent:** Thanks. We'll leave it off until our repair team checks it. When did the spill happen?
+> **User (Rosa):** About ten minutes ago. Half a cup, mostly on the left side.
 > **Agent:** Got it. Is your work saved in OneDrive, or is some of it only on the laptop?
 > **User (Rosa):** I think it's all in OneDrive. Maybe a couple of things on the desktop.
-> **Agent:** Okay. If desktop backup is turned on, those files are in OneDrive too. I'll double-check once I have the laptop open. Do you have anything urgent today?
+> **Agent:** We can check what's in OneDrive from another device. Do you have anything urgent today?
 > **User (Rosa):** I have a client call at two.
-> **Agent:** Understood. Would you like a loaner laptop for today? You'll be able to sign in and get to everything in OneDrive.
+> **Agent:** Would you like a loaner laptop for today? We can check for the files you need in OneDrive on the web.
 > **User (Rosa):** That would be amazing.
 > **Agent:** Great. Could you fill out this quick damage form while I set it up? It's just for the repair ticket.
 
 点评：
 
-- Alex 的第一反应是 "It happens more than you'd think."，没有问 "How did you do that?"。用户本来就很不好意思，再追问原因只会让她更难受。
-- 进了水的电脑要马上关机，所以 Alex 先问 "Is it still on?"，再用 "Do you mind if…?" 征得同意，然后才动手（第 5 章）。
-- "Is your work saved in OneDrive, or is some of it only on the laptop?" 问的是影响（I）。电脑坏了可以修，资料丢了才真麻烦。
+- Alex 谢谢 Rosa 马上把电脑送来，再确认电脑还开着吗。
+- 洒上液体后，在安全的情况下马上关机并断开电源。Alex 用 "Is it okay if…?" 征得同意。维修人员检查之前，先别重新开机或充电。
+- "Is your work saved in OneDrive, or is some of it only on the laptop?" 问的是影响（I）。用另一台设备打开 OneDrive 网页，确认急用的文件和最新版本是否在那里。
 - 请用户填表时用了"先问，再说原因"："It's just for the repair ticket."，用户就不会担心这张表是用来追究责任的。
 
 ### 三档说法
@@ -319,7 +317,7 @@
 <details markdown="1"><summary>参考说法</summary>
 
 1. Is there a light on the dock?
-2. Can you open Task Manager and tell me what's at the top of the list?
+2. Can you open Task Manager, sort by Memory, and tell me which app is using the most?
 3. What does the printer's screen say?
 4. What do you see on the screen right now?
 5. Is there a little lightning bolt on the battery icon?
@@ -381,23 +379,23 @@
 | 哪方面慢？开机、打开应用，还是全都慢？ | What feels slow? Starting up, opening apps, or everything? | Pretty much everything. |
 | 是一直慢，还是时好时坏？ | Is it slow all the time, or does it come and go? | It comes and goes. |
 | 您有多久没真正重启过了？我是说从开始菜单重启。 | How long has it been since you last restarted it? I mean a full restart from the Start menu. | Honestly, I don't remember. |
-| 能打开任务管理器，告诉我排在最上面的是什么吗？ | Can you open Task Manager and tell me what's at the top of the list? | Chrome. It says five gigs. |
+| 能打开任务管理器，按内存排序，然后告诉我哪个应用占用最多吗？ | Can you open Task Manager, sort by Memory, and tell me which app is using the most? | Chrome. It says five gigs. |
 | 插着电源，还是用的电池？ | Is it plugged in, or on battery? | On battery. |
 | 您用的是哪台打印机？上面有名字或编号吗？ | Which printer are you trying to use? Is there a name or number on it? | It says BL-5F-02. |
-| 是显示脱机，还是什么都打不出来？ | Does it say offline, or does nothing come out? | It says offline. |
+| 您打印时有提示，还是任务一直挂着？ | When you try to print, does a message show up, or does the job just sit there? | It says the printer is offline. |
 | 打印机自己的屏幕上有提示吗？ | Does the printer's own screen show any message? | It says "Paper jam in tray 2." |
 | 点"打印"的时候，列表里显示的是哪台打印机？ | When you click Print, which printer shows in the list? | BL-3F-01. That's my old one. |
 | 是两台显示器都不亮，还是只有一台？ | Is it both monitors, or just one? | Both of them. |
 | 显示器前面有灯亮着吗？ | Is there a light on the front of the monitors? | Yeah, a little orange light. |
-| 屏幕上显示"无信号"，还是全黑？ | Do they say "No signal," or is the screen just black? | Just black. |
+| 有没有哪台显示"无信号"，还是两台都黑屏？ | Does either monitor say "No signal," or are both screens just black? | Both are black. |
 | 电脑插在扩展坞上的时候在充电吗？ | Is your laptop charging while it's plugged into the dock? | No, there's no lightning bolt. |
 | 显示器直接插到电脑上能用吗？ | Does the monitor work if you plug it straight into the laptop? | Yeah, that works. |
 | 它出什么事了？ | What happened to it? | I spilled coffee on it. |
 | 是摔了，还是有东西洒在上面了？ | Was it a drop, or did something spill on it? | It fell off my desk. |
-| 我马上把它关掉，可以吗？这样安全一点。 | Do you mind if I turn it off right away, just to be safe? | Go ahead. |
+| 我现在把它关机，再拔掉电源，可以吗？ | Is it okay if I shut it down and unplug it now? | Go ahead. |
 | 您的资料存在 OneDrive 里，还是有些只在这台电脑上？ | Is your work saved in OneDrive, or is some of it only on the laptop? | I think it's all in OneDrive. |
 | 修的这段时间，要不要借您一台备用电脑？ | Would you like a loaner laptop while this one's being repaired? | That would be amazing. |
 
 ## 小结
 
-硬件问题，东西就在用户手边，最好用的就是让他描述看到的：灯亮不亮、屏幕上写着什么、列表里排第一的是什么、电池图标上有没有闪电。用户说"慢""坏了""不亮"，先用选择题把它问具体。排除法照样好用：插在扩展坞上充不充电、直接插电脑行不行、换一台打印机能不能打。电脑摔了、进水了，用户往往很紧张，第一句先让他放松，别问得像在追责，然后先关心资料，再安排维修。
+硬件问题可以请用户描述灯、屏幕或电池图标。查内存时，先按内存用量排序，再看哪个应用占用最多。一次换一个条件也能帮你缩小范围，例如把显示器从扩展坞改插电脑。电脑洒上液体时，在安全的情况下马上关机断电，等维修人员检查。急用的资料可以先在另一台设备上查看。

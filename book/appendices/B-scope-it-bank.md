@@ -6,17 +6,17 @@
 
 | 字母 | 问什么 | 一句话 |
 |---|---|---|
-| **S** | 具体是什么现象 | What exactly happens when you…? |
-| **C** | 最近有什么变化 | Has anything changed recently? |
-| **O** | 什么时候开始，多久一次 | When did it start? Does it happen every time? |
-| **P** | 影响到谁、哪些设备、在哪儿 | Is it just you? Does it happen on your phone too? |
-| **E** | 报错原文 | What does the message say, exactly? |
-| **I** | 有多急 | How is this affecting your work right now? |
-| **T** | 试过什么 | What have you tried so far? |
+| `S` | 具体是什么现象 | What exactly happens when you…? |
+| `C` | 最近有什么变化 | Has anything changed recently? |
+| `O` | 什么时候开始，多久一次 | When did it start? Does it happen every time? |
+| `P` | 影响到谁、哪些设备、在哪儿 | Is it just you? Does it happen on your phone too? |
+| `E` | 报错原文 | What does the message say, exactly? |
+| `I` | 工作受什么影响、有多急 | How is this affecting your work right now? |
+| `T` | 试过什么 | What have you tried so far? |
 
 问的顺序：开放 → 缩小 → 二选一 → 是非 → 复述。
 
-排除法：Does it work if you…?（一次只换一个条件）
+排除法：Does it work if you…?（一次只换一个条件，看下一步该查哪里）
 
 ## 问句库
 
@@ -78,7 +78,8 @@
 - 🔊 Is it all websites, or just one?
 - 🔊 Is it all files, or just this one?
 - 🔊 Is it all emails, or just the ones with attachments?
-- 🔊 Are you in the office, at home, or on the VPN?
+- 🔊 Are you at the office, at home, or somewhere else?
+- 🔊 What status does your VPN app show right now?
 - 🔊 Does it happen at home and in the office?
 - 🔊 Which laptop are you using right now?
 - 🔊 Which browser are you using?
@@ -92,13 +93,13 @@
 - 🔊 Could you read it to me word for word?
 - 🔊 Is there an error code, like a number at the end?
 - 🔊 Could you send me a screenshot of the error?
-- 🔊 Can you press the Windows key, Shift, and S, and send me a screenshot?
+- 🔊 Can you press the Windows key, Shift, and S to capture just the error message? Please hide any sensitive information before sending it.
 - 🔊 Does the message have a title at the top?
 - 🔊 Is there a "Details" or "More info" link you can click?
 - 🔊 Does the error go away when you click it?
 - 🔊 Is it a pop-up, or a message inside the app?
 
-### I：有多急
+### I：工作受什么影响、有多急
 
 - 🔊 How is this affecting your work right now?
 - 🔊 Are you able to work in the meantime?
@@ -125,7 +126,7 @@
 
 - 🔊 Does it work if you try a different browser?
 - 🔊 Does it work on your phone?
-- 🔊 Does it work if you disconnect from the VPN?
+- 🔊 If you're allowed to disconnect from the VPN, does the page load any faster without it?
 - 🔊 Does it work if you plug in a cable instead of Wi-Fi?
 - 🔊 Can a colleague open the same file?
 - 🔊 What happens if you try a different file?

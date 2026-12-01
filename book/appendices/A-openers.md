@@ -23,16 +23,16 @@
 | 请对方做麻烦一点的事 | Would you mind… / Would it be possible to… | Would you mind leaving it with us? |
 | 主动帮忙 | Do you want me to… / Would you like me to… / Should I… | Would you like me to email you the steps? |
 | 请求许可 | Can I… / Is it okay if I… / Do you mind if I… | Is it okay if I connect remotely? |
-| 问时间 | When did… / What time did… | When did it start? |
-| 问持续多久 | How long has… / How long ago did… | How long has it been doing that? |
+| 问过去的时间点 | When did… / What time did… / How long ago did… | How long ago did it start? |
+| 问持续到现在已有多久 | How long has… / How long have… | How long has it been doing that? |
 | 问频率 | How often does… | How often does it disconnect? |
 | 问地点 | Where did… / Where are you… | Where did you save it? |
-| 问哪一个 | Which… / What + 名词… | Which browser are you using? |
+| 问哪一个 | Which browser… / What browser… | Which browser are you using? |
 | 问数量 | How many… / How much… | How many people are affected? |
 | 问发生了什么 | What happened… / What changed… | What happened right before it crashed? |
 | 问会怎么样 | What happens when… / What happens if… | What happens when you click Send? |
 | 问原因（对系统） | Why is it… / How come… | How come it's not syncing? |
-| 问原因（对人） | What were you trying to do when… / What happened right before… | What were you trying to do when it froze? |
+| 问用户当时想做什么 | What were you trying to do when… | What were you trying to do when it froze? |
 | 委婉问 | Can you tell me… / Do you know if… / Do you remember… | Do you remember when it started? |
 | 问看法 | What do you think… / When do you think… | What do you think caused it? |
 | 句尾问 | ……, right? / ……, is that right? | You're on the VPN, right? |
@@ -58,7 +58,7 @@
 
 | 收尾 | 作用 |
 |---|---|
-| …, right? | 确认你的猜测 |
+| …, right? | 根据已有线索确认你的理解 |
 | …, or not yet? | 问做没做某事，给对方一个现成的否定回答 |
 | …, or is it just…? | 帮对方缩小范围 |
 | …, or something else? | 两个选项可能都不对时留个口子 |
@@ -68,9 +68,7 @@
 
 ## 卡壳时换个简单问法
 
-1. 直接问：What does the error say?
-2. 二选一：Is it an error message, or does it just freeze?
-3. 陈述句加 right?：There's an error message, right?
-4. 只说关键词：Sorry, the error message?
+1. 直接问报错的内容：What does the error say?
+2. 说到一半卡住时，把问题缩短：What's the message?
 
-如果一开始用的是委婉问（Could you tell me what the error says?），说乱了也可以直接退到第 1 步。
+如果一开始问的是 "Could you tell me what the error says?"，也可以改成上面的短问句。听见对方说了具体内容，但需要核对时，可以问 "It says 'Access denied,' right?"

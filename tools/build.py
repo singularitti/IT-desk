@@ -14,13 +14,22 @@ from __future__ import annotations
 import argparse
 import hashlib
 import html
+import itertools
 import json
 import re
 import shutil
+import sqlite3
 import subprocess
 import sys
+import tempfile
+import time
+import zipfile
+from contextlib import closing, contextmanager
 from dataclasses import dataclass, field
 from datetime import date
+from functools import cache, cached_property
+from importlib.metadata import version
+from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -46,6 +55,7 @@ SAY_RE = re.compile(r"^- 🔊 (.+)$")
 TURN_RE = re.compile(r"^> \*\*(Agent|User(?: \(([^)]+)\))?):\*\* (.+)$")
 GLOSS_RE = re.compile(r"（[^）]*）")
 CJK_RE = re.compile(r"[　-〿一-鿿＀-￯]")
+FENCE_RE = re.compile(r"^ {0,3}(`{3,}|~{3,})(.*)$")
 
 BANNED_ZH = ["让我们", "值得注意的是", "本质上", "底层逻辑", "赋能", "闭环", "抓手", "颗粒度"]
 BANNED_EN = ["May I know", "Kindly", "do the needful", "revert back"]
@@ -85,6 +95,11 @@ class Doc:
     dialogs: list[Dialog] = field(default_factory=list)
     cards: list[Card] = field(default_factory=list)
     headings: list[str] = field(default_factory=list)
+    syntax_problems: list[str] = field(default_factory=list)
+
+    @cached_property
+    def speech_markup(self) -> SpeechMarkup:
+        return SpeechMarkup(render_doc(self))
 
 
 def strip_md(s: str) -> str:
@@ -94,14 +109,98 @@ def strip_md(s: str) -> str:
     return s.strip()
 
 
-def tts_text(s: str) -> str:
-    """English text to speak: drop Chinese glosses, Markdown and slashes."""
-    s = GLOSS_RE.sub("", strip_md(s))
+DIGITS = ("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
+LETTER_NAMES = dict(zip("ABCDEFGHIJKLMNOPQRSTUVWXYZ", (
+    "eigh", "bee", "see", "dee", "ee", "F", "gee", "aitch", "eye", "jay", "kay", "ell", "em",
+    "en", "oh", "pee", "cue", "ar", "ess", "tee", "you", "vee", "double you", "ex", "why", "zee",
+)))
+SPELL_SYMBOLS = {".": "dot", "@": "at", "_": "underscore", "-": "dash", "+": "plus", "/": "slash", "\\": "backslash"}
+DOMAIN = r"(?:[a-z0-9-]+\.)+(?:com|net|org|edu|gov|io|example)\b"
+ADDRESS_RE = re.compile(
+    rf"(?<![\w@])(?:[a-z0-9][a-z0-9._+-]*@{DOMAIN}|(?:https?://)?{DOMAIN}(?:/[a-z0-9_.-]+)*/?)", re.I)
+
+
+def spell(s: str) -> str:
+    return " ".join(DIGITS[int(c)] if c.isascii() and c.isdigit()
+                    else LETTER_NAMES.get(c.upper(), SPELL_SYMBOLS.get(c, c)) for c in s)
+
+
+def speak_address(match: re.Match) -> str:
+    local, at, address = match[0].rpartition("@")
+    protocol = re.match(r"(https?)://", address, re.I)
+    if protocol:
+        address = address[protocol.end():]
+    host, slash, path = address.partition("/")
+    if path.endswith("."):
+        path, end = path[:-1], "."
+    else:
+        end = ""
+    host_parts = {"neverssl": "never ess ess ell", "speedtest": "speed test", "sharepoint": "SharePoint", "io": "eye oh"}
+    spoken_host = " dot ".join(host_parts.get(part.lower(), part.replace("-", " dash ")) for part in host.split("."))
+    spoken_path = " slash " + re.sub(r"[/_.-]", lambda m: f" {SPELL_SYMBOLS[m[0]]} ", path) if slash else ""
+    prefix = spell(local) + " at " if at else ""
+    if protocol:
+        prefix += spell(protocol[1]) + " colon slash slash "
+    return prefix + spoken_host + spoken_path + end
+
+
+def spoken_text(s: str) -> str:
+    """Clean display text and make technical identifiers unambiguous for speech."""
+    s = GLOSS_RE.sub("", s)
     s = re.sub(r"\s+/\s+", ". ", s)
+    s = re.sub(r"\s*[↗↘]", "", s)
     s = re.sub(r"\[[^\]]*\]", "", s)
     s = re.sub(r"▒+", "something", s)
     s = "".join(ch for ch in s if not CJK_RE.match(ch))
+    s = s.replace("What/When/Where", "What, when, or where").replace("Send/Receive", "Send and Receive")
+    s = ADDRESS_RE.sub(speak_address, s)
+    s = re.sub(r"\\{2}[A-Za-z][A-Za-z0-9]*(?:\\[A-Za-z0-9_-]+)+",
+               lambda m: "backslash backslash " + " backslash ".join(m[0][2:].split("\\")), s)
+    s = re.sub(r"\b(INC)\s*(\d{5,})\b", lambda m: spell(m[1]) + " " + spell(m[2]), s)
+    s = re.sub(r"\bINC\b(?=\s+\d)", lambda m: spell(m[0]), s)
+    s = re.sub(r"\b0[xX][0-9A-Fa-f]+\b", lambda m: spell(m[0]), s)
+    s = re.sub(r"\b(?=[A-Z\d-]*\d)[A-Z]{2,}(?:-[A-Z\d]+){2,}\b", lambda m: spell(m[0]), s)
+    s = re.sub(r"\b(?:[A-Z]-)+[A-Z]\b", lambda m: spell(m[0].replace("-", "")), s)
+    s = re.sub(r"(?<![\d-])(?:\d-\d,\s*)+\d-\d(?![\d-])",
+               lambda m: ", ".join(spell(group.strip().replace("-", "")) for group in m[0].split(",")), s)
+    s = re.sub(r"\b(?:\d+-){2,}\d+\b|(?<![-\d])\b\d{3}-\d{4}\b(?!-\d)",
+               lambda m: spell(m[0].replace("-", "")), s)
+    s = re.sub(r"\bfs\d{2}\b", lambda m: spell(m[0]), s, flags=re.I)
+    s = re.sub(r"\b[A-Z](?=\s+(?:as in|drive)\b)", lambda m: spell(m[0]), s)
+    s = re.sub(r"\bA or B\b", "eigh or bee", s)
+    s = re.sub(r"\bETA\b", "ee tee eigh", s)
+    s = re.sub(r"\bEsc\b", "Escape", s)
+    s = re.sub(r"\b(Microsoft|Office) 365\b", r"\1 three sixty-five", s)
+    # Kokoro often pronounces the verb “close” like the adjective. Limit the
+    # homophone to the verb uses in this book, preserving e.g. “a close call”.
+    s = re.sub(r"\bclose\b(?= (?:the (?:lid|ticket|keyboard ticket|ones)|this ticket|it\b|chrome\b|"
+               r"anything\b|completely\b|bracket\b|parenthesis\b|at seven\b)|, or show\b)",
+               "cloze", s, flags=re.I)
+    s = re.sub(r"(?<=the app )close(?=[?.!])", "cloze", s, flags=re.I)
+    if re.fullmatch(r"[A-Z]", s.strip()):
+        s = spell(s.strip())
     return re.sub(r"\s+", " ", s).strip()
+
+
+def tts_text(s: str) -> str:
+    """Get the spoken form of a Markdown line."""
+    return spoken_text(html.unescape(strip_md(s)))
+
+
+def manuscript_lines(text: str):
+    """Yield each line and whether it is part of a fenced code block."""
+    fence = ""
+    for line in text.splitlines():
+        match = FENCE_RE.match(line)
+        if fence:
+            yield line, True
+            if match and match[1].startswith(fence) and not match[2].strip():
+                fence = ""
+        elif match:
+            fence = match[1]
+            yield line, True
+        else:
+            yield line, False
 
 
 def parse_table(lines: list[str]) -> list[list[str]]:
@@ -110,7 +209,10 @@ def parse_table(lines: list[str]) -> list[list[str]]:
         ln = ln.strip()
         if not ln.startswith("|"):
             break
-        cells = [c.strip() for c in ln.strip("|").split("|")]
+        cells = re.split(r"(?<!\\)\|", ln[1:])
+        if not cells[-1].strip():
+            cells.pop()
+        cells = [c.strip().replace(r"\|", "|") for c in cells]
         if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
             continue
         rows.append(cells)
@@ -119,10 +221,10 @@ def parse_table(lines: list[str]) -> list[list[str]]:
 
 def load_doc(path: Path, kind: str) -> Doc:
     text = path.read_text(encoding="utf-8")
-    lines = text.splitlines()
+    lines = [line if not code else "" for line, code in manuscript_lines(text)]
     first = lines[0] if lines else ""
     if not first.startswith("# "):
-        raise SystemExit(f"{path}: first line must be a level-1 heading")
+        raise SystemExit(f"{path.name}: first line must be a level-1 heading")
     title = first[2:].strip()
     if kind == "chapter":
         number = int(path.name[:2])
@@ -141,11 +243,16 @@ def load_doc(path: Path, kind: str) -> Doc:
         ln = lines[i]
         if ln.startswith("## ") or ln.startswith("### "):
             doc.headings.append(ln.lstrip("#").strip())
+            last_h4 = ""
         if ln.startswith("#### "):
             last_h4 = ln[5:].strip()
         m = SAY_RE.match(ln)
         if m:
             doc.says.append(m.group(1).strip())
+        elif "🔊" in ln:
+            doc.syntax_problems.append(f"line {i + 1}: use '- 🔊 ' at the start of a read-aloud line")
+        if re.match(r"^> \*\*(?:Agent|User\b)", ln) and not TURN_RE.match(ln):
+            doc.syntax_problems.append(f"line {i + 1}: malformed dialog turn")
         if TURN_RE.match(ln):
             turns = []
             while i < len(lines) and TURN_RE.match(lines[i]):
@@ -158,15 +265,17 @@ def load_doc(path: Path, kind: str) -> Doc:
             continue
         if re.match(r"^#{2,3} 记忆卡片\s*$", ln):
             j = i + 1
-            while j < len(lines) and not lines[j].strip().startswith("|"):
+            while j < len(lines) and not lines[j].strip():
                 j += 1
             rows = parse_table(lines[j:])
-            for cells in rows[1:]:
-                if len(cells) >= 2:
-                    ans = cells[2] if len(cells) > 2 else ""
-                    if ans in ("—", "-", "–"):
-                        ans = ""
-                    doc.cards.append(Card(cells[0], cells[1], ans))
+            if len(rows) < 2 or len(rows[0]) != 3:
+                doc.syntax_problems.append(f"line {i + 1}: 记忆卡片 must be followed by a three-column table")
+            for offset, cells in enumerate(rows[1:], j + 3):
+                if len(cells) != 3:
+                    doc.syntax_problems.append(f"line {offset}: expected three flashcard cells")
+                    continue
+                zh, en, ans = cells
+                doc.cards.append(Card(zh, en, "" if ans in ("—", "-", "–") else ans))
         i += 1
     return doc
 
@@ -189,10 +298,14 @@ def load_book() -> list[Doc]:
 AGENT_VOICE = "af_heart"
 USER_VOICES = ["am_michael", "bf_emma", "am_fenrir", "af_bella", "bm_george", "am_puck"]
 VOICE_SPEED = 1.0
+MODEL_HASHES = (
+    "7d5df8ecf7d4b1878015a32686053fd0eebe2bc377234608764cc0ef3636a6c5",
+    "bca610b8308e8d99f32e6fe4197e7ec01679264efed0cac9140fe9c29f1fbf7d",
+)
 CLIP_DIR = OUT / "audio" / "clips"
-# Table columns whose English is a wrong or awkward example: never voiced (same list as the web page).
-SILENT_HEADS = re.compile(r"错误|直译|别这么问|追责|别扭|需要判断|IT 的叫法")
-QUOTE_RE = re.compile(r'"([^"一-鿿]*[A-Za-z][^"一-鿿]*)"')
+# Table columns whose English is a wrong or awkward example: never voiced.
+SILENT_HEADS = re.compile(r"错误|直译|别这么问|追责|别扭|需要判断|IT 的叫法|听起来像")
+QUOTE_RE = re.compile(r'"([^"\n]+)"')
 
 
 # The voice must match the speaker's gender. Add new names here; the check warns about unknown ones.
@@ -209,7 +322,7 @@ def dialog_user(dl: "Dialog") -> str:
 
 def user_voice(key: str, n: int, who: str = "") -> str:
     """Stable voice for the n-th dialog of a document, of the same gender as the speaker's name."""
-    h = int(hashlib.md5(f"{key}-{n}".encode()).hexdigest(), 16)
+    h = int(hashlib.md5(f"{key}-{n}".encode(), usedforsecurity=False).hexdigest(), 16)
     voice = USER_VOICES[h % len(USER_VOICES)]
     want = "f" if who in FEMALE_NAMES else "m" if who in MALE_NAMES else voice[1]
     if voice[1] != want:
@@ -218,89 +331,139 @@ def user_voice(key: str, n: int, who: str = "") -> str:
     return voice
 
 
-def norm_key(text: str) -> str:
-    """Loose key for matching page text to a clip (same rule as normKey() in the page)."""
-    return re.sub(r"[^a-z0-9']+", " ", text.lower()).strip()
+@cache
+def voice_cache_prefix() -> str:
+    packages = ("kokoro-onnx", "onnxruntime", "espeakng-loader", "phonemizer")
+    settings = "|".join((*MODEL_HASHES, *(version(name) for name in packages)))
+    fingerprint = hashlib.sha256(settings.encode()).hexdigest()
+    # Preserve existing web and Anki media names for the original locked engine.
+    if fingerprint == "42a2e2331315be4633935c3c0d559499e9987970089342f9eea82ee244d728b1":
+        return ""
+    return fingerprint + "|"
 
 
 def clip_id(text: str, voice: str) -> str:
-    return hashlib.sha1(f"{voice}|{VOICE_SPEED}|{text}".encode()).hexdigest()[:12]
+    key = f"{voice_cache_prefix()}{voice}|{VOICE_SPEED}|{text}"
+    return hashlib.sha1(key.encode(), usedforsecurity=False).hexdigest()[:12]
 
 
 def speakable(text: str) -> bool:
-    return bool(re.search(r"[A-Za-z]{2,}", text)) and not CJK_RE.search(text)
+    text = GLOSS_RE.sub("", text).strip()
+    return bool(re.search(r"[A-Za-z]", text)) and not CJK_RE.search(text)
 
 
 def agent_texts(doc: Doc) -> list[str]:
-    """Everything the page lets you tap in this document, apart from dialog lines."""
-    out: list[str] = []
-    lines = doc.text.splitlines()
-    in_code = False
-    i = 0
-    while i < len(lines):
-        ln = lines[i]
-        if ln.startswith("```"):
-            in_code = not in_code
-            i += 1
-            continue
-        if in_code or ln.startswith("# ") or TURN_RE.match(ln) or "<summary>" in ln:
-            i += 1
-            continue
-        m = SAY_RE.match(ln)
-        if m:
-            out.append(tts_text(m.group(1)))
-            i += 1
-            continue
-        if ln.strip().startswith("|"):
-            j = i
-            while j < len(lines) and lines[j].strip().startswith("|"):
-                j += 1
-            rows = parse_table(lines[i:j])
-            heads = rows[0] if rows else []
-            for cells in rows[1:]:
-                for c, cell in enumerate(cells):
-                    head = heads[c] if c < len(heads) else ""
-                    plain = strip_md(cell)
-                    if speakable(plain):
-                        if not SILENT_HEADS.search(head):
-                            out.append(tts_text(plain))
-                    else:
-                        out += [tts_text(q) for q in QUOTE_RE.findall(plain)]
-            i = j
-            continue
-        out += [tts_text(q) for q in QUOTE_RE.findall(re.sub(r"`[^`]*`", "", ln))]
-        i += 1
-    return [t for t in dict.fromkeys(out) if t]
+    return list(dict.fromkeys(line.text for line in doc.speech_markup.lines
+                              if line.kind != "turn"))
+
+
+@dataclass(frozen=True)
+class SpeechLine:
+    display: str
+    text: str
+    voice: str
+    kind: str
+
+    @property
+    def id(self) -> str:
+        return clip_id(self.text, self.voice)
+
+
+def speech_lines(doc: Doc) -> list[SpeechLine]:
+    """All speakable page elements and the source fields needed by Anki."""
+    lines = list(doc.speech_markup.lines)
+    for card in doc.cards:
+        for field in (card.en, card.answer):
+            text = tts_text(field)
+            if text:
+                lines.append(SpeechLine(strip_md(field), text, AGENT_VOICE, "card"))
+    return lines
 
 
 def voiced_lines(docs: list[Doc]) -> list[tuple[str, str]]:
     """Every (text, voice) pair that gets its own clip."""
-    jobs: list[tuple[str, str]] = []
-    for d in docs:
-        jobs += [(t, AGENT_VOICE) for t in agent_texts(d)]
-        for n, dl in enumerate(d.dialogs):
-            uv = user_voice(d.key, n, dialog_user(dl))
-            for t in dl.turns:
-                text = tts_text(t.text)
-                if text:
-                    jobs.append((text, AGENT_VOICE if t.role == "agent" else uv))
-    return list(dict.fromkeys(jobs))
+    return list(dict.fromkeys((line.text, line.voice) for doc in docs for line in speech_lines(doc)))
 
 
 def existing_clips() -> set[str]:
-    return {p.stem for p in CLIP_DIR.glob("*.m4a")} if CLIP_DIR.exists() else set()
+    return {p.stem for p in CLIP_DIR.glob("*.m4a") if re.fullmatch(r"[0-9a-f]{12}", p.stem) and valid_m4a(p)}
+
+
+def valid_m4a(path: Path) -> bool:
+    """Check container bounds, the audio sample entry and a nonempty media payload."""
+    try:
+        with path.open("rb") as file:
+            end = file.seek(0, 2)
+            position = 0
+            kinds = set()
+            while position < end:
+                file.seek(position)
+                header = file.read(8)
+                if len(header) != 8:
+                    return False
+                size = int.from_bytes(header[:4])
+                min_size = 8
+                if size == 1:
+                    length = file.read(8)
+                    if len(length) != 8:
+                        return False
+                    size = int.from_bytes(length)
+                    min_size = 16
+                elif size == 0:
+                    size = end - position
+                if not min_size <= size <= end - position:
+                    return False
+                kind = header[4:]
+                payload_size = size - min_size
+                if kind == b"moov":
+                    metadata = file.read(payload_size)
+                    if b"mp4a" not in metadata or b"soun" not in metadata:
+                        return False
+                if (kind == b"ftyp" and payload_size < 8) or (kind == b"mdat" and not payload_size):
+                    return False
+                kinds.add(kind)
+                position += size
+    except OSError:
+        return False
+    return {b"ftyp", b"moov", b"mdat"} <= kinds
+
+
+def expected_tracks(docs: list[Doc]) -> dict[str, tuple[str, ...]]:
+    return {d.key: (("shadow",) if d.says else ()) + (("dialog", "reply") if d.dialogs else ())
+            for d in docs if d.kind == "chapter"}
+
+
+@contextmanager
+def atomic_output(target: Path):
+    """Publish the result only after its writer has finished successfully."""
+    target.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmpdir:
+        temporary = Path(tmpdir) / target.name
+        yield temporary
+        temporary.replace(target)
 
 
 # ---------------------------------------------------------------- checks
 
 def check(docs: list[Doc]) -> int:
     problems = 0
+    expected = {"home", *(f"ch{n:02d}" for n in range(32)), *(f"app{letter}" for letter in "ABCDEFGHIJ")}
+    missing = expected - {d.key for d in docs}
+    if missing:
+        print("missing documents: " + ", ".join(sorted(missing)))
+        problems += len(missing)
+    seen = set()
     print(f"{'file':<34} {'say':>4} {'dlg':>4} {'turn':>5} {'card':>5}")
     for d in docs:
         nturns = sum(len(x.turns) for x in d.dialogs)
         print(f"{d.path.name:<34} {len(d.says):>4} {len(d.dialogs):>4} {nturns:>5} {len(d.cards):>5}")
-        warn = []
+        warn = d.syntax_problems.copy()
+        if d.key in seen:
+            warn.append(f"duplicate document key: {d.key}")
+        seen.add(d.key)
         if d.kind == "chapter":
+            if not d.dialogs:
+                warn.append("missing model dialog")
             need = ["练一练", "记忆卡片", "小结"]
             if d.number not in SCENARIO_CHAPTERS:
                 need.insert(0, "跟我读")
@@ -311,15 +474,17 @@ def check(docs: list[Doc]) -> int:
                 warn.append(f"only {len(d.cards)} cards")
             if len(d.says) < 8:
                 warn.append(f"only {len(d.says)} 🔊 lines")
-            if not re.match(r"^第 \d+ 章　", d.title):
-                warn.append("title should look like '第 N 章　标题'")
-        if d.kind == "appendix" and not re.match(r"^附录 [A-Z]　", d.title):
-            warn.append("title should look like '附录 X　标题'")
+            if not d.title.startswith(f"第 {d.number} 章　"):
+                warn.append("chapter number in the title must match the filename")
+        if d.kind == "appendix" and not d.title.startswith(f"附录 {d.key[-1]}　"):
+            warn.append("appendix letter in the title must match the filename")
         for c in d.cards:
             if not c.zh or not c.en:
                 warn.append(f"empty card cell: {c}")
             if CJK_RE.search(GLOSS_RE.sub("", c.en)):
                 warn.append(f"Chinese in English card column: {c.en}")
+            if CJK_RE.search(GLOSS_RE.sub("", c.answer)):
+                warn.append(f"Chinese in answer card column: {c.answer}")
         for w in BANNED_ZH:
             if w in d.text:
                 warn.append(f"banned Chinese phrase: {w}")
@@ -357,13 +522,20 @@ def inline_md(md, s: str) -> str:
     return re.sub(r"^<p>(.*)</p>$", r"\1", out.strip(), flags=re.S)
 
 
-def render_doc(d: Doc, md, clips: set[str]) -> str:
-    lines = d.text.splitlines()[1:]  # drop the H1, rendered separately
+def render_doc(d: Doc) -> str:
+    import markdown
+
+    md = markdown.Markdown(extensions=["extra", "sane_lists"], output_format="html")
+    lines = list(manuscript_lines(d.text))[1:]  # drop the H1, rendered separately
     out: list[str] = []
     dcount = 0
     i = 0
     while i < len(lines):
-        ln = lines[i]
+        ln, code = lines[i]
+        if code:
+            out.append(ln)
+            i += 1
+            continue
         m = SAY_RE.match(ln)
         if m:
             raw = m.group(1).strip()
@@ -373,7 +545,7 @@ def render_doc(d: Doc, md, clips: set[str]) -> str:
                 gloss = gm.group(0).strip()
                 raw = raw[: gm.start()].rstrip()
             attr = html.escape(tts_text(raw), quote=True)
-            item = f'- <span class="say" data-say="{attr}">{raw}</span>'
+            item = f'- <span class="say" data-say="{attr}">{inline_md(md, raw)}</span>'
             if gloss:
                 item += f' <span class="gloss">{gloss}</span>'
             out.append(item)
@@ -384,19 +556,15 @@ def render_doc(d: Doc, md, clips: set[str]) -> str:
             block = [f'<div class="dialog" data-id="{d.key}-d{dcount}">',
                      '<div class="dlg-bar"><button type="button" data-act="play">▶ 听对话</button>'
                      '<button type="button" data-act="reply">接话练习</button></div>']
-            uv = user_voice(d.key, dcount - 1, dialog_user(d.dialogs[dcount - 1]))
-            while i < len(lines) and TURN_RE.match(lines[i]):
-                tm = TURN_RE.match(lines[i])
-                role = "agent" if tm.group(1) == "Agent" else "user"
-                who = "Alex" if role == "agent" else (tm.group(2) or "User")
-                text = tm.group(3).strip()
-                spoken = tts_text(text)
-                cid = clip_id(spoken, AGENT_VOICE if role == "agent" else uv)
-                clip_attr = f' data-clip="{cid}"' if cid in clips else ""
+            dialog = d.dialogs[dcount - 1]
+            uv = user_voice(d.key, dcount - 1, dialog_user(dialog))
+            for turn in dialog.turns:
+                voice = AGENT_VOICE if turn.role == "agent" else uv
+                spoken = html.escape(tts_text(turn.text), quote=True)
                 block.append(
-                    f'<p class="turn {role}" data-say="{html.escape(spoken, quote=True)}"{clip_attr}>'
-                    f'<span class="who">{html.escape(who)}</span>'
-                    f'<span class="line">{inline_md(md, text)}</span></p>')
+                    f'<p class="turn {turn.role}" data-say="{spoken}" data-voice="{voice}">'
+                    f'<span class="who">{html.escape(turn.who)}</span>'
+                    f'<span class="line">{inline_md(md, turn.text)}</span></p>')
                 i += 1
             block.append("</div>")
             out.append("")
@@ -408,8 +576,150 @@ def render_doc(d: Doc, md, clips: set[str]) -> str:
     body = md.reset().convert("\n".join(out))
     body = body.replace("<table>", '<div class="table-wrap"><table>').replace("</table>", "</table></div>")
     # a small "card" class for the flashcard table
-    body = re.sub(r'(<h2[^>]*>记忆卡片</h2>\s*<div class="table-wrap">)<table>', r'\1<table class="cards">', body)
+    body = re.sub(r'(<h[23][^>]*>记忆卡片</h[23]>\s*<div class="table-wrap">)<table>',
+                  r'\1<table class="cards">', body)
     return body
+
+
+VOID_TAGS = frozenset("area base br col embed hr img input link meta param source track wbr".split())
+
+
+@dataclass
+class Element:
+    tag: str
+    attrs: dict[str, str | None] = field(default_factory=dict)
+    children: list[str | Element] = field(default_factory=list)
+    speech: SpeechLine | None = None
+
+    def text(self) -> str:
+        if self.tag == "br":
+            return " "
+        return "".join(node.text() if isinstance(node, Element) else node for node in self.children)
+
+    def contains_code(self) -> bool:
+        return self.tag in {"code", "pre"} or any(isinstance(node, Element) and node.contains_code()
+                                                   for node in self.children)
+
+    def render(self, clips: set[str]) -> str:
+        if self.tag == "!--":
+            return f"<!--{self.children[0]}-->"
+        content = "".join(node.render(clips) if isinstance(node, Element) else html.escape(node, quote=False)
+                          for node in self.children)
+        if not self.tag:
+            return content
+        attrs = self.attrs.copy()
+        if self.speech and self.speech.id in clips:
+            attrs["data-clip"] = self.speech.id
+        attributes = "".join(f" {key}" if value is None else f' {key}="{html.escape(value, quote=True)}"'
+                             for key, value in attrs.items())
+        start = f"<{self.tag}{attributes}>"
+        return start if self.tag in VOID_TAGS else f"{start}{content}</{self.tag}>"
+
+
+class SpeechMarkup(HTMLParser):
+    """Annotate the same rendered elements that feed both playback and audio generation."""
+
+    def __init__(self, rendered: str):
+        super().__init__()
+        self.root = Element("")
+        self.stack = [self.root]
+        self.lines: list[SpeechLine] = []
+        self.feed(rendered)
+        self.close()
+        self.annotate(self.root)
+
+    def handle_starttag(self, tag, attrs):
+        node = Element(tag, dict(attrs))
+        self.stack[-1].children.append(node)
+        if tag not in VOID_TAGS:
+            self.stack.append(node)
+
+    def handle_startendtag(self, tag, attrs):
+        self.handle_starttag(tag, attrs)
+        if tag not in VOID_TAGS:
+            self.handle_endtag(tag)
+
+    def handle_endtag(self, tag):
+        for i in range(len(self.stack) - 1, 0, -1):
+            if self.stack[i].tag == tag:
+                del self.stack[i:]
+                break
+
+    def handle_data(self, data):
+        children = self.stack[-1].children
+        if children and isinstance(children[-1], str):
+            children[-1] += data
+        else:
+            children.append(data)
+
+    def handle_comment(self, data):
+        self.stack[-1].children.append(Element("!--", children=[data]))
+
+    def add_speech(self, node: Element, display: str, text: str, kind: str, voice: str = AGENT_VOICE):
+        if text:
+            node.attrs["data-say"] = text
+            node.speech = SpeechLine(display, text, voice, kind)
+            self.lines.append(node.speech)
+
+    def annotate(self, node: Element):
+        classes = (node.attrs.get("class") or "").split()
+        if "say" in classes:
+            self.add_speech(node, node.text(), node.attrs["data-say"], "say")
+        elif "turn" in classes:
+            line = next(child for child in node.children if isinstance(child, Element)
+                        and child.attrs.get("class") == "line")
+            self.add_speech(node, line.text(), node.attrs["data-say"], "turn", node.attrs["data-voice"])
+        elif node.tag == "table":
+            self.annotate_table(node)
+        elif node.tag not in {"!--", "a", "code", "pre", "summary", "h1"} and "gloss" not in classes:
+            children = []
+            for child in node.children:
+                if isinstance(child, Element):
+                    self.annotate(child)
+                    children.append(child)
+                else:
+                    children.extend(self.quoted_speech(child))
+            node.children = children
+
+    def annotate_table(self, table: Element):
+        heads: list[str] = []
+        for group in table.children:
+            if not isinstance(group, Element):
+                continue
+            for row in group.children:
+                if not isinstance(row, Element) or row.tag != "tr":
+                    continue
+                cells = [node for node in row.children if isinstance(node, Element)]
+                if group.tag == "thead":
+                    heads = [cell.text() for cell in cells]
+                    for cell in cells:
+                        self.annotate(cell)
+                    continue
+                for i, cell in enumerate(cells):
+                    if i < len(heads) and SILENT_HEADS.search(heads[i]):
+                        continue
+                    display = cell.text().strip()
+                    text = spoken_text(display) if speakable(display) and not cell.contains_code() else ""
+                    if text:
+                        span = Element("span", {"class": "say-cell"}, cell.children)
+                        self.add_speech(span, display, text, "say-cell")
+                        cell.children = [span]
+                    else:
+                        self.annotate(cell)
+
+    def quoted_speech(self, text: str):
+        start = 0
+        for match in QUOTE_RE.finditer(text):
+            display = match[1]
+            speech = spoken_text(display) if speakable(display) else ""
+            if not speech:
+                continue
+            yield text[start:match.start()]
+            span = Element("span", {"class": "say-q"}, [match[0]])
+            self.add_speech(span, display, speech, "say-q")
+            yield span
+            start = match.end()
+        yield text[start:]
 
 
 def toc_html(docs: list[Doc]) -> str:
@@ -442,23 +752,16 @@ def part_of(d: Doc) -> str:
 
 
 def build_html(docs: list[Doc]) -> Path:
-    import markdown
-
-    md = markdown.Markdown(extensions=["extra", "sane_lists"], output_format="html")
     audio_index = {}
-    for f in sorted((OUT / "audio").glob("*.m4a")) if (OUT / "audio").exists() else []:
-        key, kind = f.stem.split("-", 1)
-        audio_index.setdefault(key, {})[kind] = f"audio/{f.name}"
+    for key, kinds in expected_tracks(docs).items():
+        for kind in kinds:
+            file = OUT / "audio" / f"{key}-{kind}.m4a"
+            if valid_m4a(file):
+                audio_index.setdefault(key, {})[kind] = f"audio/{file.name}"
     clips = existing_clips()
-    clip_index = {}
-    for d in docs:
-        for t in agent_texts(d):
-            cid = clip_id(t, AGENT_VOICE)
-            if cid in clips:
-                clip_index.setdefault(norm_key(t), cid)
     sections = []
     for d in docs:
-        body = render_doc(d, md, clips)
+        body = d.speech_markup.root.render(clips)
         part = part_of(d)
         header = f'<p class="part-label">{html.escape(part)}</p>' if part else ""
         sections.append(
@@ -471,20 +774,20 @@ def build_html(docs: list[Doc]) -> Path:
                .replace("__BUILD_DATE__", date.today().isoformat())
                .replace("<!--TOC-->", toc_html(docs))
                .replace("<!--CONTENT-->", "\n".join(sections))
-               .replace("/*NAV*/[]", json.dumps(nav, ensure_ascii=False))
-               .replace("/*AUDIO*/{}", json.dumps(audio_index, ensure_ascii=False))
-               .replace("/*CLIPS*/{}", json.dumps(clip_index, ensure_ascii=False, separators=(",", ":"))))
-    print(f"clips: {len(clip_index)} tappable lines and "
-          f"{page.count('data-clip=')} dialog lines use natural-voice clips")
+               .replace("/*NAV*/[]", json.dumps(nav, ensure_ascii=False).replace("<", "\\u003c"))
+               .replace("/*AUDIO*/{}", json.dumps(audio_index, ensure_ascii=False)))
+    speakable_count = sum(len(d.speech_markup.lines) for d in docs)
+    print(f"clips: {page.count('data-clip=')}/{speakable_count} tappable lines use natural-voice clips")
     OUT.mkdir(exist_ok=True)
     target = OUT / "index.html"
-    target.write_text(page, encoding="utf-8")
     for name in ("sw.js", "manifest.webmanifest", "icon.svg"):
         shutil.copy2(TOOLS / "static" / name, OUT / name)
     # PNG icons (Android home screen, iOS) are rendered from the SVG, not kept in the repository
     for size in (192, 512):
         render_svg(TOOLS / "static" / "icon.svg", OUT / f"icon-{size}.png", size)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
+    with atomic_output(target) as temporary:
+        temporary.write_text(page, encoding="utf-8")
     return target
 
 
@@ -504,10 +807,12 @@ def build_combined_md(docs: list[Doc]) -> Path:
             chunks.append(f"\n---\n\n<!-- {part} -->\n")
             current_part = part
         # demote headings by one level so the book title stays the only H1
-        body = re.sub(r"^(#{1,5}) ", lambda m: "#" + m.group(1) + " ", d.text, flags=re.M)
+        body = "\n".join(re.sub(r"^(#{1,5}) ", r"#\1 ", line) if not code else line
+                         for line, code in manuscript_lines(d.text))
         chunks.append(body.strip() + "\n")
     target = OUT / f"{TITLE}.md"
-    target.write_text("\n\n".join(chunks), encoding="utf-8")
+    with atomic_output(target) as temporary:
+        temporary.write_text("\n\n".join(chunks), encoding="utf-8")
     return target
 
 
@@ -518,8 +823,11 @@ def epub_markdown(d: Doc, part: str | None) -> str:
     out: list[str] = []
     if part:
         out += [f"# {part}", ""]
-    lines = d.text.splitlines()
-    for i, ln in enumerate(lines):
+    lines = list(manuscript_lines(d.text))
+    for i, (ln, code) in enumerate(lines):
+        if code:
+            out.append(ln)
+            continue
         if re.match(r"^#{1,5} ", ln):
             ln = "#" + ln
         ln = re.sub(r"^- 🔊 ", "- ", ln)
@@ -529,9 +837,16 @@ def epub_markdown(d: Doc, part: str | None) -> str:
             ln = f"> **{'Alex' if m.group(1) == 'Agent' else (m.group(2) or 'User')}:** {m.group(3)}"
         out.append(ln)
         # each dialog turn is its own paragraph inside the quote
-        if m and i + 1 < len(lines) and TURN_RE.match(lines[i + 1]):
+        if m and i + 1 < len(lines) and not lines[i + 1][1] and TURN_RE.match(lines[i + 1][0]):
             out.append(">")
     return "\n".join(out) + "\n"
+
+
+def manuscript_digest(docs: list[Doc]) -> str:
+    digest = hashlib.sha256()
+    for doc in docs:
+        digest.update(doc.key.encode() + b"\0" + doc.text.encode() + b"\0")
+    return "urn:sha256:" + digest.hexdigest()
 
 
 def build_epub(docs: list[Doc]) -> Path | None:
@@ -539,35 +854,36 @@ def build_epub(docs: list[Doc]) -> Path | None:
     if not pandoc:
         print("epub: skipped (pandoc not found)")
         return None
-    work = CACHE / "epub"
-    if work.exists():
-        shutil.rmtree(work)
-    work.mkdir(parents=True)
-    files, current = [], None
-    for n, d in enumerate(docs):
-        part = part_of(d) or None
-        heading = part if part and part != current else None
-        current = part or current
-        if d.kind == "intro":
-            heading = d.title
-            d_text = epub_markdown(d, None)
-            d_text = re.sub(r"^## ", "# ", d_text, count=1, flags=re.M)  # the preface stays a top-level entry
-        else:
-            d_text = epub_markdown(d, heading)
-        f = work / f"{n:02d}.md"
-        f.write_text(d_text, encoding="utf-8")
-        files.append(str(f))
     target = OUT / f"{TITLE}.epub"
-    cover = work / "cover.png"
-    render_svg(TOOLS / "static" / "cover.svg", cover, 1600)
-    cmd = [pandoc, *files, "--from", "markdown", "--to", "epub3", "--output", str(target),
-           "--toc", "--toc-depth=2", "--split-level=2",
-           "--metadata", f"title={TITLE}", "--metadata", f"subtitle={SUBTITLE}",
-           "--metadata", "lang=zh-CN", "--metadata", f"date={date.today().isoformat()}",
-           "--css", str(TOOLS / "static" / "epub.css"),
-           "--epub-cover-image", str(cover)]
-    subprocess.run(cmd, check=True)
-    shutil.rmtree(work)
+    help_text = subprocess.run([pandoc, "--help"], check=True, capture_output=True).stdout
+    split = "--split-level=2" if b"--split-level" in help_text else "--epub-chapter-level=2"
+    with atomic_output(target) as temporary:
+        work = temporary.parent
+        files = []
+        current = None
+        for n, d in enumerate(docs):
+            part = part_of(d) or None
+            heading = part if part != current else None
+            current = part or current
+            d_text = epub_markdown(d, heading)
+            if d.kind == "intro":  # the preface stays a top-level entry
+                d_text = re.sub(r"^## ", "# ", d_text, count=1)
+            f = work / f"{n:02d}.md"
+            f.write_text(d_text, encoding="utf-8")
+            files.append(str(f))
+        cover = work / "cover.png"
+        render_svg(TOOLS / "static" / "cover.svg", cover, 1600)
+        metadata = work / "source.xml"
+        metadata.write_text(f'<dc:source xmlns:dc="http://purl.org/dc/elements/1.1/">'
+                            f'{manuscript_digest(docs)}</dc:source>', encoding="utf-8")
+        cmd = [pandoc, *files, "--from", "markdown-smart", "--to", "epub3", "--output", str(temporary),
+               "--toc", "--toc-depth=2", split,
+               "--epub-metadata", str(metadata),
+               "--metadata", f"title={TITLE}", "--metadata", f"subtitle={SUBTITLE}",
+               "--metadata", "lang=zh-Hans", "--metadata", f"date={date.today().isoformat()}",
+               "--css", str(TOOLS / "static" / "epub.css"),
+               "--epub-cover-image", str(cover)]
+        subprocess.run(cmd, check=True)
     print(f"epub: {target.relative_to(ROOT)}")
     return target
 
@@ -589,6 +905,97 @@ def _speak(field: str) -> str:
     """Play the natural-voice clip if the note has one, otherwise Anki's own TTS."""
     return (f"{{{{#{field}Audio}}}}{{{{{field}Audio}}}}{{{{/{field}Audio}}}}"
             f"{{{{^{field}Audio}}}}{{{{tts en_US:{field}}}}}{{{{/{field}Audio}}}}")
+
+
+def anki_timestamp(target: Path) -> int:
+    now = int(time.time())
+    if not target.is_file():
+        return now
+    try:
+        with zipfile.ZipFile(target) as previous, closing(sqlite3.connect(":memory:")) as conn:
+            conn.deserialize(previous.read("collection.anki2"))
+            last_mod, = conn.execute("SELECT max(mod) FROM notes").fetchone()
+    except (zipfile.BadZipFile, KeyError, sqlite3.Error):
+        return now
+    # Anki's “if newer” setting compares whole seconds, including immediate rebuilds.
+    return max(now, (last_mod or 0) + 1)
+
+
+def write_anki(package, media: dict[str, Path], target: Path, timestamp: int) -> None:
+    # genanki's ZIP writer leaves its temporary database behind and requires copied, renamed media.
+    with closing(sqlite3.connect(":memory:")) as conn:
+        package.write_to_db(conn.cursor(), timestamp, itertools.count(timestamp * 1000))
+        conn.commit()
+        database = conn.serialize()
+    with atomic_output(target) as temporary, zipfile.ZipFile(temporary, "w") as archive:
+        archive.writestr("collection.anki2", database)
+        archive.writestr("media", json.dumps(dict(enumerate(media))))
+        for i, path in enumerate(media.values()):
+            archive.write(path, str(i))
+
+
+def unique_cards(docs: list[Doc]) -> list[tuple[Doc, Card]]:
+    seen: dict[str, tuple[Doc, Card]] = {}
+    for doc in docs:
+        for card in doc.cards:
+            key = strip_md(card.en).lower()
+            owner, first = seen.setdefault(key, (doc, card))
+            if not first.answer and card.answer:
+                seen[key] = owner, Card(first.zh, first.en, card.answer)
+    return list(seen.values())
+
+
+# These revised cards retain the GUIDs of their counterparts in the first deck.
+ANKI_PREVIOUS_PROMPTS = {
+    ("ch17", "Would a workaround help now, or should we troubleshoot after your meeting?"):
+        "Would you like a quick fix now, or a full fix after your meeting?",
+    ("ch22", 'Does either monitor say "No signal," or are both screens just black?'):
+        'Do they say "No signal," or is the screen just black?',
+    ("ch23", "What time did HR approve for us to end their access?"):
+        "Is this a planned departure, or do we need to cut off access right away?",
+    ("ch08", "So you're still waiting for the code, right?"): "Okay, so no code yet, right?",
+    ("ch11", "Do you remember whether you clicked any links in that email?"):
+        "Do you remember if you opened anything from that email?",
+    ("ch11", "Could I get your employee ID? That'll help me find your account."):
+        "Could I get your employee ID? It's just to verify your account.",
+    ("ch14", "In classic Outlook, can you click File, then Office Account, and read me the version number?"):
+        "In Outlook, can you click File, then Office Account, and read me the version number?",
+    ("ch19", "For security, I'm going to call you back on the number in the company directory. Is this a good time?"):
+        "For security, I'm going to call you back on the number in the company directory. Is that still your number?",
+    ("ch19", "Keep the number on your screen to yourself."): "You'll never need to share a code with me.",
+    ("ch20", "If you're allowed to disconnect from the VPN, does the page load any faster without it?"):
+        "Does it get any better if you disconnect from the VPN for a minute?",
+    ("ch20", "What status does your VPN app show right now?"): "Are you connected to the VPN right now?",
+    ("ch21", "Do you need to accept and decline meetings on her behalf?"):
+        "Should you be able to see private meetings, or just the regular ones?",
+    ("ch21", "Can you hear the others? Can they hear you?"): "Can you hear them, or is it just that they can't hear you?",
+    ("ch22", "Can you open Task Manager, sort by Memory, and tell me which app is using the most?"):
+        "Can you open Task Manager and tell me what's at the top of the list?",
+    ("ch22", "Is it okay if I shut it down and unplug it now?"): "Do you mind if I turn it off right away, just to be safe?",
+    ("ch22", "When you try to print, does a message show up, or does the job just sit there?"):
+        "Does it say offline, or does nothing come out?",
+    ("ch23", "Which shared folders will she need beyond the standard access for her role?"):
+        "Is there anyone on the team whose access we can copy?",
+    ("ch23", "Who's approved to take over their work email or files?"):
+        "Does anyone need to take over their email or files?",
+    ("ch23", "Are there any work files stored only on the laptop?"):
+        "Before I take it, is there anything on it you still need to save?",
+    ("ch24", "Are you traveling right now?"): "Are you traveling right now, or using a VPN?",
+    ("ch24", "Is now a good time to revoke your sign-in sessions? You may need to sign back in."):
+        "Is it okay if I sign you out of all your sessions? You'll need to sign back in everywhere.",
+    ("ch24", "If it turns up, can you bring it to the IT desk before using it?"):
+        "Is it okay if we lock it remotely? If it turns up, we can unlock it.",
+    ("ch27", "Welcome back! How was your time off?"): "Welcome back! How was the trip?",
+    ("ch28", "I have a peanut allergy. Could you check with the kitchen whether this dish contains peanuts or might "
+             "come into contact with them during prep?"): "Does this have nuts in it? I'm allergic.",
+    ("ch28", "Could we get separate checks?"): "Can we split the check?",
+    ("ch29", "Could you make a note that I've already restarted the router twice?"):
+        "Could you make a note that I've already reset the router twice?",
+    ("ch30", "Would it help to talk through some options, or would you rather I just listen?"):
+        "Do you want my take, or do you just need to vent?",
+    ("ch31", "How's the noise level at night?"): "How's the noise level, especially at night?",
+    ("ch31", "Is there a minimum commitment?"): "Is there a contract, or is it month-to-month?",
+}
 
 
 def build_anki(docs: list[Doc]) -> Path:
@@ -617,42 +1024,29 @@ def build_anki(docs: list[Doc]) -> Path:
     )
     deck = genanki.Deck(1734511002, f"{TITLE} Ask Away")
     clips = existing_clips()
-    media_dir = CACHE / "anki-media"
-    if media_dir.exists():
-        shutil.rmtree(media_dir)
-    media_dir.mkdir(parents=True)
-    media: list[str] = []
+    media: dict[str, Path] = {}
 
     def sound(text: str) -> str:
         cid = clip_id(tts_text(text), AGENT_VOICE) if text else ""
         if cid not in clips:
             return ""
         name = f"kaikou_{cid}.m4a"
-        dest = media_dir / name
-        if not dest.exists():
-            shutil.copy2(CLIP_DIR / f"{cid}.m4a", dest)
-            media.append(str(dest))
+        media[name] = CLIP_DIR / f"{cid}.m4a"
         return f"[sound:{name}]"
 
-    seen = set()
-    for d in docs:
-        for c in d.cards:
-            en = strip_md(c.en)
-            if en.lower() in seen:
-                continue
-            seen.add(en.lower())
-            ans = strip_md(c.answer)
-            note = genanki.Note(
-                model=model,
-                fields=[html.escape(strip_md(c.zh)), html.escape(en), html.escape(ans), html.escape(d.title),
-                        sound(en), sound(ans)],
-                tags=[d.key],
-                guid=genanki.guid_for(en, d.key),
-            )
-            deck.add_note(note)
+    for d, c in unique_cards(docs):
+        en, ans = strip_md(c.en), strip_md(c.answer)
+        original = ANKI_PREVIOUS_PROMPTS.get((d.key, en), en)
+        note = genanki.Note(
+            model=model,
+            fields=[html.escape(strip_md(c.zh)), html.escape(en), html.escape(ans), html.escape(d.title),
+                    sound(c.en), sound(c.answer)],
+            tags=[d.key],
+            guid=genanki.guid_for(original, d.key),
+        )
+        deck.add_note(note)
     target = OUT / "kaikou.apkg"
-    genanki.Package(deck, media_files=media).write_to_file(str(target))
-    shutil.rmtree(media_dir)
+    write_anki(genanki.Package(deck), media, target, anki_timestamp(target))
     print(f"anki: {len(deck.notes)} notes, {len(media)} audio files -> {target.relative_to(ROOT)}")
     return target
 
@@ -667,7 +1061,7 @@ def main() -> None:
         raise SystemExit("Audio now has its own script: uv run tools/audio.py")
     docs = load_book()
     problems = check(docs)
-    if args.what == "check":
+    if args.what == "check" or problems:
         sys.exit(1 if problems else 0)
     print(f"html: {build_html(docs).relative_to(ROOT)}")
     print(f"md:   {build_combined_md(docs).relative_to(ROOT)}")

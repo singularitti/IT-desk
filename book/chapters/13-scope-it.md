@@ -60,7 +60,8 @@
 
 - 🔊 Does it happen on your phone too, or just your laptop?
 - 🔊 Is it all websites, or just one?
-- 🔊 Are you in the office, at home, or on the VPN?
+- 🔊 Are you at the office, at home, or somewhere else?
+- 🔊 What status does your VPN app show right now?
 
 **E：报错原文**
 
@@ -97,25 +98,25 @@
 
 比如用户说邮件有问题：
 
-1. 开放：🔊 What's going on with your email?
-2. 缩小：🔊 Is it sending or receiving that's the problem?
-3. 二选一：🔊 Is it all emails, or just the ones with attachments?
-4. 是非：🔊 Is the attachment bigger than 20 MB?
-5. 复述：🔊 So regular emails go out fine, but the ones with big attachments get stuck, right?
+- 🔊 What's going on with your email?（1. 开放）
+- 🔊 Is it sending or receiving that's the problem?（2. 缩小）
+- 🔊 Is it all emails, or just the ones with attachments?（3. 二选一）
+- 🔊 Is the attachment bigger than 20 MB?（4. 是非）
+- 🔊 So regular emails go out fine, but the ones with big attachments get stuck, right?（5. 复述）
 
 一开始就问很细的问题（"Is your mailbox over the quota?"），用户多半听不懂，也答不上来。从宽到窄，用户每一步都答得上来，你也一步步接近原因。
 
 ## 排除法：一次只换一个条件
 
-很多问题，只要换一个条件试试，就能排除一大片可能。问法很固定：**"Does it work if you…?"** 或者 **"What happens if you try it on…?"**
+一次换一个条件，可以看出问题在哪种情况下出现。问法很固定：**"Does it work if you…?"** 或者 **"What happens if you try it on…?"**
 
-- 🔊 Does it work if you try a different browser?（排除浏览器）
-- 🔊 Does it work on your phone?（排除这台电脑）
-- 🔊 Does it work if you disconnect from the VPN?（排除 VPN）
-- 🔊 Can a colleague open the same file?（排除账号权限）
-- 🔊 What happens if you try a different file?（排除这个文件）
+- 🔊 Does it work if you try a different browser?（比较浏览器）
+- 🔊 Does it work on your phone?（比较设备）
+- 🔊 If you're allowed to disconnect from the VPN, does the page load any faster without it?（公司允许时，用获准在 VPN 外访问的页面比较）
+- 🔊 Can a colleague with access open the same file?（比较账号）
+- 🔊 What happens if you try a different file?（比较文件）
 
-每个回答都能排除一大片可能。比如换个浏览器就好了，问题就出在原来的浏览器上，不用再去查网络和账号。
+每个回答都能帮你决定先查哪里。比如换个浏览器就好了，可以先查原来浏览器的设置、插件或登录状态。
 
 ## 用户的回答不一定准
 
@@ -230,7 +231,7 @@
 点评：
 
 - Alex 用了 SCOPE IT 的全部七项：现象（freeze or close）、报错（What does the box say）、时间（When did it start）、范围（just that one file? Can anyone else open it?）、变化（anything changed）、已尝试（What have you tried）、影响（Is there a deadline）。
-- "Can anyone else open that file?" 是排除法：Priya 能打开，说明文件本身没坏，问题在 Raj 的电脑上。再加上"昨天装了插件"，原因基本就清楚了。
+- "Can anyone else open that file?" 是排除法。Priya 能打开，说明至少她的电脑和账号能访问这份文件。Raj 昨天装了插件，可以先比较他开着和关掉插件时的表现。
 - 影响放在比较靠后的位置问，因为 Raj 一开始并没有表现得很着急。如果他一开口就说"我三点要交"，Alex 应该更早问。
 
 ## 常见错误
@@ -259,7 +260,7 @@
 | 报错具体写的是什么？（E） | What does the message say, exactly? | "Microsoft Excel has stopped working." |
 | 有没有错误代码，比如末尾的一串数字？（E） | Is there an error code, like a number at the end? | Yeah, 0x80070005. |
 | 这件事现在对您的工作影响有多大？（I） | How is this affecting your work right now? | I can't send any emails. |
-| 有没有什么会议或截止时间被它耽误了？（I） | Is there a meeting or deadline coming up that this is blocking? | I have a client call at two. |
+| 近期有没有会议或截止时间可能会受影响？（I） | Is there a meeting or deadline coming up that this is blocking? | I have a client call at two. |
 | 您目前都试过什么了？（T） | What have you tried so far? | Restarting and clearing the cache. |
 | 那样有没有什么变化？（T） | Did that make any difference? | Nope, same thing. |
 | 换个浏览器能用吗？（排除法） | Does it work if you try a different browser? | Oh, it works in Edge. |
