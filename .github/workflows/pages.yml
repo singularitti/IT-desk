@@ -30,10 +30,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: astral-sh/setup-uv@v6
-      - name: Install ffmpeg and pandoc
+      - name: Install ffmpeg, pandoc and a Chinese font (for the cover)
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg pandoc
+          sudo apt-get install -y ffmpeg pandoc fonts-noto-cjk
       - name: Restore the voice model and recorded sentences
         uses: actions/cache@v4
         with:

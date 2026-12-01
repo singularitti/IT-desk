@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2400" width="1600" height="2400">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fbf6ec"/>
+      <stop offset="1" stop-color="#f3e9d8"/>
+    </linearGradient>
+    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#2a9d8f"/>
+      <stop offset="1" stop-color="#155e75"/>
+    </linearGradient>
+  </defs>
+  <style>
+    .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
+    .en { font-family: "Avenir Next", "Helvetica Neue", "Noto Sans", Arial, sans-serif; }
+  </style>
+
+  <rect width="1600" height="2400" fill="url(#sky)"/>
+
+  <!-- title -->
+  <text x="800" y="400" text-anchor="middle" class="zh" font-size="230" font-weight="700" fill="#173c3a" letter-spacing="12">开口就会问</text>
+  <text x="800" y="560" text-anchor="middle" class="en" font-size="118" font-weight="700" fill="#e76f51" letter-spacing="6">Ask Away</text>
+  <rect x="680" y="620" width="240" height="10" rx="5" fill="#2a9d8f"/>
+  <text x="800" y="740" text-anchor="middle" class="zh" font-size="62" fill="#3c5856">英语提问训练　从 IT 服务台到日常生活</text>
+
+  <!-- floating dots -->
+  <circle cx="170" cy="850" r="18" fill="#f4a261"/>
+  <circle cx="1480" cy="840" r="26" fill="#e9c46a"/>
+  <circle cx="1370" cy="1620" r="16" fill="#2a9d8f"/>
+  <circle cx="230" cy="1880" r="22" fill="#e76f51" opacity=".8"/>
+  <circle cx="1480" cy="2010" r="12" fill="#155e75"/>
+
+  <!-- the big question bubble -->
+  <path d="M300 900 h640 a110 110 0 0 1 110 110 v330 a110 110 0 0 1 -110 110 h-360 l-170 130 l40 -130 h-150 a110 110 0 0 1 -110 -110 v-330 a110 110 0 0 1 110 -110 z"
+        fill="url(#teal)"/>
+  <path d="M532 1080 a88 88 0 1 1 134 76 c-29 18 -46 36 -46 70 v14" fill="none" stroke="#fffaf2"
+        stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="620" cy="1336" r="40" fill="#fffaf2"/>
+
+  <!-- question openers -->
+  <path d="M1010 1290 h340 a70 70 0 0 1 70 70 v100 a70 70 0 0 1 -70 70 h-40 l30 90 l-120 -90 h-170 a70 70 0 0 1 -70 -70 v-100 a70 70 0 0 1 70 -70 z"
+        fill="#e76f51"/>
+  <text x="1180" y="1428" text-anchor="middle" class="en" font-size="76" font-weight="700" fill="#fffaf2">Did you…?</text>
+
+  <path d="M1100 900 h250 a60 60 0 0 1 60 60 v80 a60 60 0 0 1 -60 60 h-150 l-80 60 l20 -60 h-40 a60 60 0 0 1 -60 -60 v-80 a60 60 0 0 1 60 -60 z"
+        fill="#fffaf2" stroke="#155e75" stroke-width="8"/>
+  <text x="1225" y="1024" text-anchor="middle" class="en" font-size="62" font-weight="700" fill="#155e75">Is it…?</text>
+
+  <path d="M330 1730 h420 a64 64 0 0 1 64 64 v92 a64 64 0 0 1 -64 64 h-300 l-90 70 l20 -70 h-50 a64 64 0 0 1 -64 -64 v-92 a64 64 0 0 1 64 -64 z"
+        fill="#e9c46a"/>
+  <text x="540" y="1860" text-anchor="middle" class="en" font-size="58" font-weight="700" fill="#173c3a">How long has…?</text>
+
+  <path d="M930 1740 h400 a64 64 0 0 1 64 64 v92 a64 64 0 0 1 -64 64 h-60 l20 70 l-100 -70 h-260 a64 64 0 0 1 -64 -64 v-92 a64 64 0 0 1 64 -64 z"
+        fill="#fffaf2" stroke="#e76f51" stroke-width="8"/>
+  <text x="1130" y="1872" text-anchor="middle" class="en" font-size="62" font-weight="700" fill="#c4533a">…, right?</text>
+
+  <!-- footer -->
+  <rect x="0" y="2160" width="1600" height="240" fill="#173c3a"/>
+  <text x="800" y="2300" text-anchor="middle" class="zh" font-size="54" fill="#f3e9d8" letter-spacing="4">32 章 · 10 个附录 · 跟读音频 · Anki 卡组</text>
+</svg>

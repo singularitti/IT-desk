@@ -69,7 +69,7 @@ Committed (source):
 - `tools/build.py`: checks the manuscript (`uv run tools/build.py check`) and builds HTML, EPUB, Anki deck and combined Markdown.
 - `tools/audio.py`: voices every speakable line with Kokoro and builds the chapter tracks.
 - `tools/template.html`: the web e-book shell (CSS + JS).
-- `tools/static/`: icons, PWA manifest, service worker, EPUB CSS.
+- `tools/static/`: the app icon (`icon.svg`), the EPUB cover (`cover.svg`), PWA manifest, service worker, EPUB CSS. PNG versions are not committed: `build.py` renders `ebook/icon-192.png`, `ebook/icon-512.png` and the EPUB cover PNG from the SVGs with resvg (the `resvg-py` package), using the system's fonts.
 - `.github/workflows/pages.yml`: CI that runs both scripts, uploads the EPUB and Anki deck as an artifact, and deploys `ebook/` to GitHub Pages.
 - `pyproject.toml`, `uv.lock`: Python dependencies, managed by uv (Python 3.14).
 - `README.md`, `REVIEW.md`, `LICENSE`.
@@ -96,6 +96,7 @@ The author is careful about their machine. Follow these strictly.
 - **Already installed by the author, not by this project:**
   - `uv`
   - `pandoc` (EPUB)
+  - System fonts for the cover text: PingFang SC on macOS; CI installs `fonts-noto-cjk`.
   - `ffmpeg` (Linux/CI encoding; also available on this Mac)
   - macOS tools: `afconvert`, `afinfo`
   - `node` (handy for `node --check` on the page JavaScript)
@@ -223,7 +224,10 @@ Check:
 
 ### 5.4 Images and generated documents
 
-- **Icons:** `tools/static/icon.svg`, `icon-192.png`, `icon-512.png` (the 512 is also the EPUB cover) should render correctly.
+- **Icon and cover:**
+  - `tools/static/icon.svg` should read clearly at 32–96 px: a question bubble with a reply bubble behind it.
+  - `tools/static/cover.svg` (1600×2400) should have no text overflowing its bubbles. Render it with `uv run python -c "import resvg_py; open('cover.png','wb').write(bytes(resvg_py.svg_to_bytes(svg_path='tools/static/cover.svg', width=800)))"` and look at it; delete the PNG afterwards.
+  - The cover depends on system fonts, so it looks slightly different on Linux CI (Noto) than on macOS (PingFang, Avenir Next).
 - **Web book:** check `ebook/index.html` in a narrow and a wide viewport, light and dark. Serve it with `uv run python -m http.server --directory ebook` so the clips work.
 - **EPUB:**
   - Unzip and check `nav.xhtml` (preface, 5 parts, 32 chapters, appendices).

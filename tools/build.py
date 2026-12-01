@@ -479,12 +479,20 @@ def build_html(docs: list[Doc]) -> Path:
     OUT.mkdir(exist_ok=True)
     target = OUT / "index.html"
     target.write_text(page, encoding="utf-8")
-    for name in ("sw.js", "manifest.webmanifest", "icon.svg", "icon-192.png", "icon-512.png"):
-        src = TOOLS / "static" / name
-        if src.exists():
-            shutil.copy2(src, OUT / name)
+    for name in ("sw.js", "manifest.webmanifest", "icon.svg"):
+        shutil.copy2(TOOLS / "static" / name, OUT / name)
+    # PNG icons (Android home screen, iOS) are rendered from the SVG, not kept in the repository
+    for size in (192, 512):
+        render_svg(TOOLS / "static" / "icon.svg", OUT / f"icon-{size}.png", size)
     (OUT / ".nojekyll").write_text("", encoding="utf-8")
     return target
+
+
+def render_svg(svg: Path, png: Path, width: int) -> None:
+    """Rasterize an SVG with resvg (bundled with the resvg-py package; uses the system's fonts)."""
+    import resvg_py
+
+    png.write_bytes(bytes(resvg_py.svg_to_bytes(svg_path=str(svg), width=width)))
 
 
 def build_combined_md(docs: list[Doc]) -> Path:
@@ -550,12 +558,14 @@ def build_epub(docs: list[Doc]) -> Path | None:
         f.write_text(d_text, encoding="utf-8")
         files.append(str(f))
     target = OUT / f"{TITLE}.epub"
+    cover = work / "cover.png"
+    render_svg(TOOLS / "static" / "cover.svg", cover, 1600)
     cmd = [pandoc, *files, "--from", "markdown", "--to", "epub3", "--output", str(target),
            "--toc", "--toc-depth=2", "--split-level=2",
            "--metadata", f"title={TITLE}", "--metadata", f"subtitle={SUBTITLE}",
            "--metadata", "lang=zh-CN", "--metadata", f"date={date.today().isoformat()}",
            "--css", str(TOOLS / "static" / "epub.css"),
-           "--epub-cover-image", str(TOOLS / "static" / "icon-512.png")]
+           "--epub-cover-image", str(cover)]
     subprocess.run(cmd, check=True)
     shutil.rmtree(work)
     print(f"epub: {target.relative_to(ROOT)}")

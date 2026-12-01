@@ -81,7 +81,8 @@ tools/
   build.py          检查书稿，生成网页版、EPUB、Anki 卡组和合并的 Markdown
   audio.py          用 Kokoro 生成录音
   template.html     网页版的外壳
-  static/           图标、manifest、service worker、EPUB 样式
+  static/           图标（icon.svg）、EPUB 封面（cover.svg）、manifest、service worker、EPUB 样式
+                    PNG 图标和封面图在生成时用 resvg 从 SVG 渲染，不提交
 ```
 
 ## 参考
