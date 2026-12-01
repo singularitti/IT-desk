@@ -92,6 +92,8 @@ button { font: inherit; color: inherit; }
 }
 
 /* reading column */
+html[data-width="medium"] { --col: calc(50% + 23rem); } /* Halfway between 46rem and the available width. */
+html[data-width="wide"] { --col: 100%; }
 main { margin-left: var(--reader-offset); padding: 8px var(--reader-gutter) max(40px, calc(var(--player-clearance, 0px) + env(safe-area-inset-bottom))); }
 .doc { max-width: var(--col); margin: 0 auto; }
 .doc h1 { font-size: 1.75rem; line-height: 1.35; margin: 1.2rem 0 1rem; letter-spacing: .01em; }
@@ -295,6 +297,8 @@ details[open] { padding-bottom: 6px; }
     <div class="seg" id="replyMode"><button data-v="tap">等我点"说完了"</button><button data-v="auto">自动留时间</button></div></div>
   <div class="field"><label>字号</label>
     <div class="seg" id="sizeSeg"><button data-v="s">小</button><button data-v="m">中</button><button data-v="l">大</button><button data-v="xl">特大</button></div></div>
+  <div class="field"><label id="widthLabel">正文宽度</label>
+    <div class="seg" id="widthSeg" role="group" aria-labelledby="widthLabel"><button data-v="narrow">最窄</button><button data-v="medium">较宽</button><button data-v="wide">最宽</button></div></div>
   <div class="field"><label>外观</label>
     <div class="seg" id="themeSeg"><button data-v="auto">跟随系统</button><button data-v="light">浅色</button><button data-v="dark">深色</button></div></div>
   <div class="field"><button class="pill" id="testVoice">试听一下</button></div>
@@ -322,7 +326,7 @@ details[open] { padding-bottom: 6px; }
     get(k, d) { try { const v = localStorage.getItem("kk." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
     set(k, v) { try { localStorage.setItem("kk." + k, JSON.stringify(v)); } catch (e) {} }
   };
-  const prefs = Object.assign({ rate: 1, engine: "natural", voice: "", userVoices: "mix", reply: "tap", size: "m", theme: "auto" },
+  const prefs = Object.assign({ rate: 1, engine: "natural", voice: "", userVoices: "mix", reply: "tap", size: "m", width: "narrow", theme: "auto" },
                               store.get("prefs", {}));
   const savePrefs = () => store.set("prefs", prefs);
 
@@ -330,6 +334,7 @@ details[open] { padding-bottom: 6px; }
     const root = document.documentElement;
     if (prefs.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prefs.theme);
     if (prefs.size === "m") root.removeAttribute("data-size"); else root.setAttribute("data-size", prefs.size);
+    root.dataset.width = prefs.width;
   }
   applyLook();
 
@@ -984,6 +989,7 @@ details[open] { padding-bottom: 6px; }
     sync();
   }
   seg("#engineSeg", "engine"); seg("#userVoiceMode", "userVoices"); seg("#replyMode", "reply"); seg("#sizeSeg", "size", applyLook); seg("#themeSeg", "theme", applyLook);
+  seg("#widthSeg", "width", applyLook);
   $("#testVoice").onclick = () => {
     const sample = $("#ch00 .turn.agent[data-say]");
     if (!sample) return;
