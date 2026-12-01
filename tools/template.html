@@ -1,0 +1,763 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>__TITLE__</title>
+<meta name="description" content="__SUBTITLE__">
+<meta name="theme-color" content="#f6f4ef" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#16181d" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+:root {
+  --bg: #f6f4ef; --surface: #ffffff; --surface-2: #efece5; --fg: #1f2328; --muted: #686d76;
+  --border: #e2ddd3; --accent: #1d7a6c; --accent-soft: #d9efe9; --user: #b0503a; --user-soft: #f7e3dc;
+  --hl: #fff0b3; --shadow: 0 6px 24px rgba(30, 30, 20, .12);
+  --font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB",
+          "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Roboto, sans-serif;
+  --mono: ui-monospace, "SF Mono", Consolas, "Roboto Mono", monospace;
+  --col: 46rem;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #16181d; --surface: #1e2128; --surface-2: #252932; --fg: #e7e5e0; --muted: #9aa0a9;
+    --border: #2f343e; --accent: #57b9a8; --accent-soft: #1f3a36; --user: #e39079; --user-soft: #40291f;
+    --hl: #4b4120; --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #16181d; --surface: #1e2128; --surface-2: #252932; --fg: #e7e5e0; --muted: #9aa0a9;
+  --border: #2f343e; --accent: #57b9a8; --accent-soft: #1f3a36; --user: #e39079; --user-soft: #40291f;
+  --hl: #4b4120; --shadow: 0 6px 24px rgba(0, 0, 0, .45);
+  color-scheme: dark;
+}
+html { font-size: 17px; -webkit-text-size-adjust: 100%; }
+html[data-size="s"] { font-size: 15.5px; }
+html[data-size="l"] { font-size: 19px; }
+html[data-size="xl"] { font-size: 21px; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--fg); font-family: var(--font);
+       line-height: 1.75; overflow-wrap: break-word; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+
+/* top bar */
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 4px;
+          height: 52px; padding: 0 8px; padding-top: env(safe-area-inset-top);
+          background: color-mix(in srgb, var(--bg) 88%, transparent);
+          -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+          border-bottom: 1px solid var(--border); }
+.icon-btn { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px;
+            border: 0; background: transparent; border-radius: 10px; cursor: pointer; }
+.icon-btn:hover { background: var(--surface-2); }
+.icon-btn svg { width: 22px; height: 22px; stroke: currentColor; fill: none; stroke-width: 1.8;
+                stroke-linecap: round; stroke-linejoin: round; }
+.brand { font-weight: 700; text-decoration: none; color: var(--fg); white-space: nowrap; }
+.crumb { flex: 1; min-width: 0; color: var(--muted); font-size: .85rem; white-space: nowrap;
+         overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
+
+/* drawer */
+.drawer { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, 330px);
+          background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto;
+          transform: translateX(-102%); transition: transform .22s ease; padding: 12px 8px 40px;
+          padding-top: calc(12px + env(safe-area-inset-top)); }
+.drawer.open { transform: none; box-shadow: var(--shadow); }
+.drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 4px 8px 10px; }
+.drawer-head a { font-weight: 700; color: var(--fg); text-decoration: none; }
+.scrim { position: fixed; inset: 0; z-index: 25; background: rgba(0, 0, 0, .35); }
+.toc, .toc ol { list-style: none; margin: 0; padding: 0; }
+.toc .part > span { display: block; font-size: .78rem; color: var(--muted); letter-spacing: .04em;
+                    padding: 14px 10px 4px; }
+.toc a { display: block; padding: 7px 10px; border-radius: 8px; color: var(--fg); text-decoration: none;
+         font-size: .92rem; line-height: 1.45; }
+.toc a:hover { background: var(--surface-2); }
+.toc a.current { background: var(--accent-soft); color: var(--accent); font-weight: 600; }
+@media (min-width: 1100px) {
+  .drawer { transform: none; top: 52px; padding-top: 12px; box-shadow: none; }
+  .drawer .close-btn, .drawer-head { display: none; }
+  .scrim { display: none; }
+  #menuBtn { display: none; }
+  main { margin-left: 330px; }
+}
+
+/* reading column */
+main { padding: 8px 16px 40px; }
+.doc { max-width: var(--col); margin: 0 auto; }
+.doc h1 { font-size: 1.75rem; line-height: 1.35; margin: 1.2rem 0 1rem; letter-spacing: .01em; }
+.part-label { margin: 1.4rem 0 0; color: var(--muted); font-size: .85rem; }
+.doc h2 { font-size: 1.28rem; line-height: 1.4; margin: 2.4rem 0 .8rem; padding-top: .2rem; }
+.doc h2::before { content: ""; display: block; width: 28px; height: 3px; border-radius: 2px;
+                  background: var(--accent); margin-bottom: .6rem; }
+.doc h3 { font-size: 1.1rem; margin: 1.8rem 0 .6rem; }
+.doc h4 { font-size: .95rem; color: var(--muted); margin: 1.6rem 0 .5rem; font-weight: 600; }
+.doc p { margin: .7rem 0; }
+.doc ul, .doc ol { padding-left: 1.4rem; }
+.doc li { margin: .3rem 0; }
+.doc code { font-family: var(--mono); font-size: .88em; background: var(--surface-2);
+            padding: .1em .35em; border-radius: 5px; }
+.doc pre { background: var(--surface-2); padding: 12px 14px; border-radius: 10px; overflow-x: auto;
+           font-size: .85rem; line-height: 1.55; }
+.doc pre code { background: none; padding: 0; }
+.doc blockquote { margin: 1rem 0; padding: .2rem 1rem; border-left: 3px solid var(--border); color: var(--muted); }
+.doc hr { border: 0; border-top: 1px solid var(--border); margin: 2rem 0; }
+.doc strong { font-weight: 650; }
+
+/* tables */
+.table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--border); border-radius: 12px;
+              background: var(--surface); }
+table { border-collapse: collapse; width: 100%; font-size: .92rem; line-height: 1.55; }
+th, td { text-align: left; padding: 9px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { background: var(--surface-2); font-weight: 600; white-space: nowrap; }
+tr:last-child td { border-bottom: 0; }
+table.cards td:nth-child(2) { font-weight: 600; }
+@media (max-width: 600px) {
+  table.stack thead { display: none; }
+  table.stack, table.stack tbody, table.stack tr, table.stack td { display: block; width: 100%; }
+  table.stack tr { padding: 8px 0; border-bottom: 1px solid var(--border); }
+  table.stack tr:last-child { border-bottom: 0; }
+  table.stack td { border: 0; padding: 3px 14px; }
+  table.stack td::before { content: attr(data-label); display: block; font-size: .74rem; color: var(--muted);
+                           font-weight: 400; line-height: 1.4; }
+  table.stack td:first-child { font-weight: 600; }
+  table.stack td:first-child::before { display: none; }
+  .table-wrap:has(table.stack) { overflow-x: visible; }
+}
+
+/* speakable text */
+.say, .say-cell, .say-q { cursor: pointer; border-radius: 6px; transition: background .15s; }
+.say { padding: 1px 4px; margin-left: -4px; }
+.say::before { content: ""; display: inline-block; width: .95em; height: .95em; margin-right: .4em;
+               vertical-align: -.12em; background: var(--accent);
+               -webkit-mask: var(--spk) center / contain no-repeat; mask: var(--spk) center / contain no-repeat; }
+:root { --spk: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M4 9v6h4l5 4V5L8 9H4zm12.5 3a4.5 4.5 0 0 0-2.5-4v8a4.5 4.5 0 0 0 2.5-4zm-2.5-8.8v2.1a7 7 0 0 1 0 13.4v2.1a9 9 0 0 0 0-17.6z'/></svg>"); }
+.doc li:has(> .say) { list-style: none; margin-left: -1.1rem; }
+.say-cell:hover, .say:hover, .say-q:hover { background: var(--surface-2); }
+.gloss { color: var(--muted); font-size: .9em; }
+.speaking, .say.speaking, .say-cell.speaking, .say-q.speaking, .turn.speaking { background: var(--hl) !important; }
+
+/* dialogs */
+.dialog { margin: .8rem 0 1.4rem; padding: 6px 4px 8px; background: var(--surface);
+          border: 1px solid var(--border); border-radius: 14px; }
+.dlg-bar { display: flex; gap: 8px; flex-wrap: wrap; padding: 6px 8px 8px; border-bottom: 1px solid var(--border);
+           margin-bottom: 4px; }
+.pill { border: 1px solid var(--border); background: var(--surface-2); border-radius: 999px; padding: 4px 14px;
+        font-size: .85rem; cursor: pointer; line-height: 1.6; }
+.pill:hover { border-color: var(--accent); color: var(--accent); }
+.pill.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+a.pill { text-decoration: none; display: inline-block; color: inherit; }
+a.pill.primary { color: #fff; }
+.turn { display: flex; gap: 10px; margin: 0; padding: 7px 10px; border-radius: 10px; cursor: pointer; }
+.turn .who { flex: 0 0 4.6em; font-size: .8rem; font-weight: 700; padding-top: .22rem; line-height: 1.4;
+             overflow: hidden; text-overflow: ellipsis; }
+.turn.agent .who { color: var(--accent); }
+.turn.user .who { color: var(--user); }
+.turn .line { flex: 1; min-width: 0; }
+.dialog.reply .turn.agent:not(.revealed) .line { filter: blur(6px); user-select: none; }
+.turn.your-turn { outline: 2px dashed var(--accent); outline-offset: -2px; }
+@media (max-width: 560px) {
+  .turn { flex-direction: column; gap: 0; padding: 6px 10px; }
+  .turn .who { flex: none; padding-top: 0; }
+  .turn .line { line-height: 1.6; }
+}
+
+/* answers */
+details { margin: .8rem 0; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+details > summary { cursor: pointer; padding: 8px 14px; color: var(--accent); font-weight: 600; font-size: .92rem;
+                    list-style: none; }
+details > summary::-webkit-details-marker { display: none; }
+details > summary::before { content: "▸ "; }
+details[open] > summary::before { content: "▾ "; }
+details > :not(summary) { margin-left: 14px; margin-right: 14px; }
+details[open] { padding-bottom: 6px; }
+
+/* chapter tools */
+.tools { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin: -.2rem 0 1.2rem; }
+.tools .note { color: var(--muted); font-size: .82rem; }
+.home-actions { display: flex; flex-wrap: wrap; gap: 10px; margin: 1.2rem 0 1.6rem; }
+.home-actions a { text-decoration: none; }
+
+/* pager */
+.pager { display: flex; justify-content: space-between; gap: 12px; max-width: var(--col); margin: 2.4rem auto 0;
+         padding: 0 0 120px; }
+.pager a { flex: 1; display: block; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px;
+           background: var(--surface); text-decoration: none; color: var(--fg); font-size: .9rem; line-height: 1.45; }
+.pager a small { display: block; color: var(--muted); font-size: .75rem; }
+.pager a.next { text-align: right; }
+.pager a[hidden] { display: block; visibility: hidden; }
+
+/* player */
+.player { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
+          transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); background: var(--surface);
+          border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; }
+.player .status { font-size: .85rem; color: var(--muted); margin-bottom: 8px; min-height: 1.4em; }
+.player .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.player .bar { height: 3px; background: var(--surface-2); border-radius: 2px; margin-top: 10px; overflow: hidden; }
+.player .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
+
+/* sheets */
+.sheet { position: fixed; z-index: 45; inset: auto 0 0 0; max-height: 85vh; overflow-y: auto; background: var(--surface);
+         border-top: 1px solid var(--border); border-radius: 18px 18px 0 0; box-shadow: var(--shadow);
+         padding: 16px 16px calc(24px + env(safe-area-inset-bottom)); }
+@media (min-width: 720px) {
+  .sheet { inset: 70px auto auto 50%; transform: translateX(-50%); width: 560px; border-radius: 16px;
+           border: 1px solid var(--border); max-height: 80vh; }
+}
+.sheet h2 { font-size: 1.05rem; margin: 0 0 12px; display: flex; justify-content: space-between; align-items: center; }
+.field { margin: 14px 0; }
+.field > label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+.field select, .field input[type=search] { width: 100%; font: inherit; padding: 8px 10px; border-radius: 10px;
+                                           border: 1px solid var(--border); background: var(--bg); color: var(--fg); }
+.field input[type=range] { width: 100%; accent-color: var(--accent); }
+.seg { display: flex; gap: 6px; flex-wrap: wrap; }
+.seg button { border: 1px solid var(--border); background: var(--bg); border-radius: 10px; padding: 6px 12px; cursor: pointer; }
+.seg button[aria-pressed="true"] { background: var(--accent); color: #fff; border-color: var(--accent); }
+.results { list-style: none; padding: 0; margin: 0; }
+.results li a { display: block; padding: 10px 6px; border-bottom: 1px solid var(--border); text-decoration: none; color: var(--fg); }
+.results li a b { display: block; font-size: .85rem; color: var(--accent); }
+.results li a span { font-size: .88rem; color: var(--muted); }
+.results mark { background: var(--hl); color: inherit; border-radius: 3px; }
+.toast { position: fixed; z-index: 50; left: 50%; top: 70px; transform: translateX(-50%); background: var(--fg); color: var(--bg);
+         padding: 8px 14px; border-radius: 10px; font-size: .85rem; box-shadow: var(--shadow); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+@media print { .topbar, .drawer, .pager, .tools, .dlg-bar, .player { display: none !important; } main { margin: 0 !important; } }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <button class="icon-btn" id="menuBtn" aria-label="打开目录"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <a class="brand" href="#home">__TITLE__</a>
+  <span class="crumb" id="crumb"></span>
+  <button class="icon-btn" id="searchBtn" aria-label="搜索"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
+  <button class="icon-btn" id="settingsBtn" aria-label="设置"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2.2"/><circle cx="10" cy="17" r="2.2"/></svg></button>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="目录">
+  <div class="drawer-head"><a href="#home">__TITLE__</a>
+    <button class="icon-btn close-btn" id="closeDrawer" aria-label="关闭目录"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol class="toc"><li><a href="#home">前言</a></li></ol>
+  <!--TOC-->
+</nav>
+<div class="scrim" id="scrim" hidden></div>
+
+<main id="main">
+<!--CONTENT-->
+<nav class="pager" id="pager"><a id="prev" class="prev" href="#"></a><a id="next" class="next" href="#"></a></nav>
+</main>
+
+<div class="player" id="player" hidden>
+  <div class="status" id="pStatus"></div>
+  <div class="row">
+    <button class="pill primary" id="pDone" hidden>我说完了</button>
+    <button class="pill" id="pPause">暂停</button>
+    <button class="pill" id="pNext">下一句</button>
+    <button class="pill" id="pStop">停止</button>
+  </div>
+  <div class="bar"><i id="pBar"></i></div>
+</div>
+
+<section class="sheet" id="settings" hidden aria-label="设置">
+  <h2>设置 <button class="icon-btn" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="field"><label for="rate">朗读速度：<span id="rateVal"></span></label>
+    <input type="range" id="rate" min="0.6" max="1.3" step="0.05"></div>
+  <div class="field"><label>发音</label>
+    <div class="seg" id="engineSeg"><button data-v="natural">自然语音</button><button data-v="device">设备自带的语音</button></div></div>
+  <div class="field"><label for="voice">设备语音：客服（Alex）的声音</label><select id="voice"></select></div>
+  <div class="field"><label>设备语音：用户的声音</label>
+    <div class="seg" id="userVoiceMode"><button data-v="mix">换着用不同口音</button><button data-v="same">和客服一样</button></div></div>
+  <div class="field"><label>接话练习：轮到你时</label>
+    <div class="seg" id="replyMode"><button data-v="tap">等我点"说完了"</button><button data-v="auto">自动留时间</button></div></div>
+  <div class="field"><label>字号</label>
+    <div class="seg" id="sizeSeg"><button data-v="s">小</button><button data-v="m">中</button><button data-v="l">大</button><button data-v="xl">特大</button></div></div>
+  <div class="field"><label>外观</label>
+    <div class="seg" id="themeSeg"><button data-v="auto">跟随系统</button><button data-v="light">浅色</button><button data-v="dark">深色</button></div></div>
+  <div class="field"><button class="pill" id="testVoice">试听一下</button></div>
+  <p class="gloss">"自然语音"是预先生成好的录音（Kokoro 开源语音模型），需要通过网址打开本书才能播放。直接打开本地文件时，或者个别句子没有录音时，会自动改用设备自带的语音。</p>
+  <p class="gloss">设备语音：Android 可以在"设置 → 系统 → 语言 → 文字转语音"里下载更多英语语音；Windows 用 Edge 浏览器打开，能用到更自然的在线语音。</p>
+  <p class="gloss">版本：__BUILD_DATE__</p>
+</section>
+
+<section class="sheet" id="search" hidden aria-label="搜索">
+  <h2>搜索全书 <button class="icon-btn" data-close aria-label="关闭"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></h2>
+  <div class="field"><input type="search" id="q" placeholder="比如：VPN、Have you、二选一" autocomplete="off"></div>
+  <ul class="results" id="results"></ul>
+</section>
+
+<script>
+(() => {
+  "use strict";
+  const NAV = /*NAV*/[];
+  const AUDIO = /*AUDIO*/{};
+  const CLIPS = /*CLIPS*/{};
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
+
+  // ---------- storage (may be unavailable)
+  const store = {
+    get(k, d) { try { const v = localStorage.getItem("kk." + k); return v === null ? d : JSON.parse(v); } catch (e) { return d; } },
+    set(k, v) { try { localStorage.setItem("kk." + k, JSON.stringify(v)); } catch (e) {} }
+  };
+  const prefs = Object.assign({ rate: 1, engine: "natural", voice: "", userVoices: "mix", reply: "tap", size: "m", theme: "auto" },
+                              store.get("prefs", {}));
+  const savePrefs = () => store.set("prefs", prefs);
+
+  function applyLook() {
+    const root = document.documentElement;
+    if (prefs.theme === "auto") root.removeAttribute("data-theme"); else root.setAttribute("data-theme", prefs.theme);
+    if (prefs.size === "m") root.removeAttribute("data-size"); else root.setAttribute("data-size", prefs.size);
+  }
+  applyLook();
+
+  function toast(msg) {
+    const t = document.createElement("div");
+    t.className = "toast"; t.textContent = msg; document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  // ---------- drawer & sheets
+  const drawer = $("#drawer"), scrim = $("#scrim");
+  const openDrawer = () => { drawer.classList.add("open"); scrim.hidden = false; };
+  const closeDrawer = () => { drawer.classList.remove("open"); scrim.hidden = true; };
+  $("#menuBtn").onclick = openDrawer;
+  $("#closeDrawer").onclick = closeDrawer;
+  scrim.onclick = () => { closeDrawer(); $$(".sheet").forEach(s => s.hidden = true); };
+  drawer.addEventListener("click", e => { if (e.target.closest("a")) closeDrawer(); });
+  function openSheet(id) { $$(".sheet").forEach(s => s.hidden = s.id !== id); scrim.hidden = false; }
+  $$(".sheet [data-close]").forEach(b => b.onclick = () => { b.closest(".sheet").hidden = true; scrim.hidden = true; });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Escape") { $$(".sheet").forEach(s => s.hidden = true); closeDrawer(); }
+  });
+
+  // ---------- routing
+  const keys = NAV.map(n => n.key);
+  let current = null;
+  function show(key) {
+    if (!keys.includes(key)) key = "home";
+    if (current === key) return;
+    if (current) store.set("scroll." + current, window.scrollY);
+    stopAll();
+    $$(".doc").forEach(s => s.hidden = s.id !== key);
+    const sec = document.getElementById(key);
+    if (!sec) return;
+    enhance(sec);
+    current = key;
+    const n = NAV.find(x => x.key === key);
+    $("#crumb").textContent = key === "home" ? "" : n.title;
+    document.title = (key === "home" ? "" : n.title + " · ") + "__TITLE__";
+    $$(".toc a").forEach(a => a.classList.toggle("current", a.getAttribute("href") === "#" + key));
+    const i = keys.indexOf(key);
+    setPager($("#prev"), NAV[i - 1], "上一章");
+    setPager($("#next"), NAV[i + 1], "下一章");
+    if (key !== "home") store.set("last", key);
+    const y = store.get("scroll." + key, 0);
+    window.scrollTo(0, key === "home" ? 0 : y);
+  }
+  function setPager(a, n, label) {
+    if (!n) { a.hidden = true; return; }
+    a.hidden = false; a.href = "#" + n.key;
+    a.innerHTML = "<small>" + label + "</small>" + escapeHtml(n.title);
+  }
+  function escapeHtml(s) { return s.replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c])); }
+  let scrollTimer = 0;
+  window.addEventListener("scroll", () => {
+    clearTimeout(scrollTimer);
+    scrollTimer = setTimeout(() => { if (current && current !== "home") store.set("scroll." + current, window.scrollY); }, 300);
+  }, { passive: true });
+  window.addEventListener("hashchange", () => show(location.hash.slice(1)));
+
+  // ---------- enhance a section the first time it is shown
+  const CJK = /[　-〿一-鿿＀-￯]/;
+  function enhance(sec) {
+    if (sec.dataset.ready) return;
+    sec.dataset.ready = "1";
+    // English table cells become speakable
+    // columns that show wrong or awkward English are left silent
+    const SILENT = /错误|直译|别这么问|追责|别扭|需要判断|IT 的叫法/;
+    $$("table", sec).forEach(table => {
+      const heads = $$("thead th", table).map(th => th.textContent);
+      if (heads.length >= 3) {
+        table.classList.add("stack");
+        $$("tbody tr", table).forEach(tr => $$("td", tr).forEach((td, i) => { td.dataset.label = heads[i] || ""; }));
+      }
+      $$("tbody tr", table).forEach(tr => {
+        $$("td", tr).forEach((td, i) => {
+          const t = td.textContent.trim();
+          if (SILENT.test(heads[i] || "")) return;
+          if (/[A-Za-z]{2,}/.test(t) && !CJK.test(t)) { td.classList.add("say-cell"); td.dataset.say = cleanSay(t); }
+        });
+      });
+    });
+    // quoted English in running text, and links to other chapters
+    const walker = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, {
+      acceptNode(n) {
+        const p = n.parentElement;
+        if (!p || p.closest(".say, .say-cell, .turn, a, code, pre, summary, h1, .gloss")) return NodeFilter.FILTER_REJECT;
+        return /"[^"]*[A-Za-z][^"]*"|第 \d+ 章|附录 [A-J]/.test(n.nodeValue) ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+      }
+    });
+    const nodes = []; while (walker.nextNode()) nodes.push(walker.currentNode);
+    const re = /"([^"一-鿿]*[A-Za-z][^"一-鿿]*)"|第 (\d+) 章|附录 ([A-J])/g;
+    nodes.forEach(node => {
+      const s = node.nodeValue; let last = 0, m; const frag = document.createDocumentFragment(); let changed = false;
+      re.lastIndex = 0;
+      while ((m = re.exec(s))) {
+        frag.appendChild(document.createTextNode(s.slice(last, m.index)));
+        let el;
+        if (m[1] !== undefined) {
+          el = document.createElement("span"); el.className = "say-q"; el.dataset.say = cleanSay(m[1]); el.textContent = m[0];
+        } else if (m[2] !== undefined) {
+          const k = "ch" + String(m[2]).padStart(2, "0");
+          if (keys.includes(k) && k !== sec.id) { el = document.createElement("a"); el.href = "#" + k; el.textContent = m[0]; }
+        } else {
+          const k = "app" + m[3];
+          if (keys.includes(k) && k !== sec.id) { el = document.createElement("a"); el.href = "#" + k; el.textContent = m[0]; }
+        }
+        frag.appendChild(el || document.createTextNode(m[0]));
+        changed = changed || !!el;
+        last = re.lastIndex;
+      }
+      if (!changed) return;
+      frag.appendChild(document.createTextNode(s.slice(last)));
+      node.parentNode.replaceChild(frag, node);
+    });
+    // chapter tools
+    const h1 = $("h1", sec);
+    const says = $$(".say", sec);
+    const bar = document.createElement("div");
+    bar.className = "tools";
+    if (says.length) {
+      const b = document.createElement("button");
+      b.className = "pill primary"; b.type = "button"; b.textContent = "跟读模式（" + says.length + " 句）";
+      b.onclick = () => runShadow(sec);
+      bar.appendChild(b);
+    }
+    const files = AUDIO[sec.id];
+    if (files && location.protocol.startsWith("http")) {
+      [["shadow", "跟读音频"], ["dialog", "对话音频"], ["reply", "接话音频"]].forEach(([k, label]) => {
+        if (!files[k]) return;
+        const a = document.createElement("a");
+        a.className = "pill"; a.href = files[k]; a.textContent = label; a.setAttribute("download", "");
+        bar.appendChild(a);
+      });
+    }
+    if (sec.id === "home") homeTools(bar);
+    if (bar.children.length) h1.after(bar);
+  }
+  function homeTools(bar) {
+    const last = store.get("last", null);
+    const n = NAV.find(x => x.key === last);
+    const a = document.createElement("a");
+    a.className = "pill primary";
+    a.href = "#" + (n ? n.key : (NAV[1] && NAV[1].key));
+    a.textContent = n ? "接着读：" + n.title : "从第 0 章开始读";
+    bar.appendChild(a);
+    if (location.protocol.startsWith("http")) {
+      const k = document.createElement("a"); k.className = "pill"; k.href = "kaikou.apkg"; k.textContent = "下载 Anki 卡组"; k.setAttribute("download", "");
+      bar.appendChild(k);
+    }
+  }
+
+  // ---------- speech
+  const synth = window.speechSynthesis;
+  let voices = [];
+  function loadVoices() {
+    if (!synth) return;
+    voices = synth.getVoices().filter(v => /^en[-_]/i.test(v.lang));
+    voices.sort((a, b) => score(b) - score(a));
+    const sel = $("#voice"); const keep = prefs.voice;
+    sel.innerHTML = "";
+    voices.forEach(v => {
+      const o = document.createElement("option"); o.value = v.name; o.textContent = v.name + " (" + v.lang + ")";
+      sel.appendChild(o);
+    });
+    if (keep && voices.some(v => v.name === keep)) sel.value = keep;
+  }
+  function score(v) {
+    let s = 0;
+    if (/en[-_]US/i.test(v.lang)) s += 10;
+    if (/natural|neural|online/i.test(v.name)) s += 6;
+    if (/google|samantha|aria|jenny|guy|ava|allison/i.test(v.name)) s += 3;
+    if (v.localService) s += 1;
+    return s;
+  }
+  if (synth) { loadVoices(); synth.onvoiceschanged = loadVoices; }
+  function agentVoice() {
+    return voices.find(v => v.name === prefs.voice) || voices[0] || null;
+  }
+  function userVoice(n) {
+    if (prefs.userVoices === "same") return agentVoice();
+    const order = ["en-GB", "en-AU", "en-IN", "en-IE", "en-US", "en-CA", "en-NZ", "en-ZA"];
+    const a = agentVoice();
+    const pool = [];
+    order.forEach(lang => {
+      const v = voices.find(x => x.lang.replace("_", "-").toLowerCase() === lang.toLowerCase() && x !== a);
+      if (v) pool.push(v);
+    });
+    return pool.length ? pool[n % pool.length] : a;
+  }
+  function cleanSay(t) {
+    return t.replace(/▒+/g, "something").replace(/（[^）]*）/g, "").replace(/\s+\/\s+/g, ". ").replace(/[　-〿一-鿿＀-￯]/g, "")
+            .replace(/\s+/g, " ").trim();
+  }
+  let speakToken = 0;
+  function speakDevice(text, voice) {
+    return new Promise(resolve => {
+      if (!synth) { toast("这个浏览器不支持朗读"); resolve(0); return; }
+      const token = ++speakToken;
+      synth.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      const v = voice || agentVoice();
+      if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = "en-US"; }
+      u.rate = prefs.rate;
+      const t0 = performance.now();
+      let done = false;
+      const finish = () => { if (done) return; done = true; clearInterval(keep); resolve(token === speakToken ? (performance.now() - t0) : -1); };
+      u.onend = finish; u.onerror = finish;
+      // Chrome on desktop sometimes stalls long queues; nudge it.
+      const keep = setInterval(() => { if (synth.paused) synth.resume(); }, 5000);
+      setTimeout(() => synth.speak(u), 30);
+      // safety net in case onend never fires
+      setTimeout(finish, Math.max(6000, text.length * 220 / prefs.rate));
+    });
+  }
+
+  // Natural-voice clips (Kokoro), made by tools/audio.py. Missing clip or offline file -> device voice.
+  const normKey = t => t.toLowerCase().replace(/[^a-z0-9']+/g, " ").trim();
+  const clipUrls = new Map();
+  let clipAudio = null;
+  async function clipUrl(id) {
+    if (clipUrls.has(id)) return clipUrls.get(id);
+    const r = await fetch("audio/clips/" + id + ".m4a");
+    if (!r.ok) throw new Error("missing clip");
+    const url = URL.createObjectURL(await r.blob());
+    clipUrls.set(id, url);
+    return url;
+  }
+  function stopSound() {
+    speakToken++;
+    if (synth) synth.cancel();
+    if (clipAudio) { const a = clipAudio; clipAudio = null; a.pause(); }
+  }
+  function speak(text, voice, clip) {
+    const id = prefs.engine === "natural" && location.protocol.startsWith("http") ? (clip || CLIPS[normKey(text)]) : null;
+    if (!id) return speakDevice(text, voice);
+    return new Promise(async resolve => {
+      const token = ++speakToken;
+      if (synth) synth.cancel();
+      if (clipAudio) { const old = clipAudio; clipAudio = null; old.pause(); }
+      let url;
+      try { url = await clipUrl(id); } catch (e) { resolve(token === speakToken ? await speakDevice(text, voice) : -1); return; }
+      if (token !== speakToken) { resolve(-1); return; }
+      const a = new Audio(url);
+      clipAudio = a;
+      a.playbackRate = prefs.rate;
+      a.preservesPitch = true;
+      const t0 = performance.now();
+      let done = false;
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (clipAudio === a) clipAudio = null;
+        resolve(token === speakToken ? performance.now() - t0 : -1);
+      };
+      a.onended = finish; a.onerror = finish; a.onpause = finish;
+      a.play().catch(finish);
+    });
+  }
+
+  // single taps
+  document.addEventListener("click", e => {
+    const el = e.target.closest(".say, .say-cell, .say-q, .turn");
+    if (!el || e.target.closest("a, button, summary")) return;
+    if (session) return;
+    const text = el.dataset.say; if (!text) return;
+    let voice = null;
+    if (el.classList.contains("turn") && el.classList.contains("user")) {
+      const dl = el.closest(".dialog"); voice = userVoice(dialogIndex(dl));
+    }
+    $$(".speaking").forEach(x => x.classList.remove("speaking"));
+    el.classList.add("speaking");
+    speak(text, voice, el.dataset.clip).then(() => el.classList.remove("speaking"));
+  });
+  function dialogIndex(dl) { return $$(".dialog").indexOf(dl); }
+
+  // ---------- guided sessions: shadowing, dialog, reply practice
+  let session = null;
+  const player = $("#player"), pStatus = $("#pStatus"), pBar = $("#pBar"), pDone = $("#pDone");
+  function sleep(ms, s) {
+    return new Promise(resolve => {
+      const end = performance.now() + ms;
+      const tick = () => {
+        if (!s.alive) return resolve(false);
+        if (s.skip) { s.skip = false; return resolve(true); }
+        if (s.paused) return setTimeout(tick, 120);
+        if (performance.now() >= end) return resolve(true);
+        setTimeout(tick, 80);
+      };
+      tick();
+    });
+  }
+  function waitTap(ms, s) {
+    return new Promise(resolve => {
+      pDone.hidden = false;
+      let finished = false;
+      const done = () => { if (finished) return; finished = true; pDone.hidden = true; pDone.onclick = null; resolve(true); };
+      pDone.onclick = done;
+      if (prefs.reply === "auto") sleep(ms, s).then(done);
+      else (function poll() { if (!s.alive || s.skip) { s.skip = false; done(); } else if (!finished) setTimeout(poll, 120); })();
+    });
+  }
+  async function speakIn(s, text, voice, clip) {
+    while (s.alive) {
+      if (s.paused) { await sleep(150, s); continue; }
+      const ms = await speak(text, voice, clip);
+      if (!s.alive) return 0;
+      if (ms >= 0 && !s.paused) return ms;      // finished normally
+      if (s.skip) return 0;
+    }
+    return 0;
+  }
+  function startSession(label) {
+    stopAll();
+    session = { alive: true, paused: false, skip: false };
+    player.hidden = false; pDone.hidden = true;
+    $("#pPause").textContent = "暂停";
+    pStatus.textContent = label;
+    return session;
+  }
+  function stopAll() {
+    if (session) session.alive = false;
+    session = null;
+    stopSound();
+    player.hidden = true; pDone.hidden = true;
+    $$(".speaking, .your-turn").forEach(x => x.classList.remove("speaking", "your-turn"));
+    $$(".dialog.reply").forEach(d => { d.classList.remove("reply"); $$(".revealed", d).forEach(t => t.classList.remove("revealed")); });
+  }
+  $("#pStop").onclick = stopAll;
+  $("#pNext").onclick = () => { if (session) { session.skip = true; stopSound(); } };
+  $("#pPause").onclick = () => {
+    if (!session) return;
+    session.paused = !session.paused;
+    $("#pPause").textContent = session.paused ? "继续" : "暂停";
+    if (session.paused) stopSound();
+  };
+  function focus(el) {
+    $$(".speaking").forEach(x => x.classList.remove("speaking"));
+    el.classList.add("speaking");
+    el.scrollIntoView({ block: "center", behavior: "smooth" });
+  }
+  async function runShadow(sec) {
+    const items = $$(".say", sec);
+    const s = startSession("跟读模式：听一句，跟着说一句");
+    for (let i = 0; i < items.length && s.alive; i++) {
+      const el = items[i];
+      pBar.style.width = (100 * i / items.length) + "%";
+      pStatus.textContent = "第 " + (i + 1) + " / " + items.length + " 句：先听";
+      focus(el);
+      const ms = await speakIn(s, el.dataset.say, null, el.dataset.clip);
+      if (!s.alive) break;
+      pStatus.textContent = "第 " + (i + 1) + " / " + items.length + " 句：轮到你说";
+      await sleep(Math.max(1500, ms * 1.2 + 1000), s);
+    }
+    if (s.alive) { pBar.style.width = "100%"; pStatus.textContent = "这一章的句子读完了。"; setTimeout(() => { if (session === s) stopAll(); }, 1500); }
+  }
+  async function runDialog(dl, reply) {
+    const turns = $$(".turn", dl);
+    const s = startSession(reply ? "接话练习：轮到 Alex 时，你来说" : "听对话");
+    const uv = userVoice(dialogIndex(dl));
+    if (reply) dl.classList.add("reply");
+    for (let i = 0; i < turns.length && s.alive; i++) {
+      const t = turns[i];
+      pBar.style.width = (100 * i / turns.length) + "%";
+      const isAgent = t.classList.contains("agent");
+      if (reply && isAgent) {
+        $$(".speaking").forEach(x => x.classList.remove("speaking"));
+        t.classList.add("your-turn");
+        t.scrollIntoView({ block: "center", behavior: "smooth" });
+        pStatus.textContent = "轮到你了：你是 Alex，接着往下说。说完点\"我说完了\"，再听示范。";
+        const words = t.dataset.say.split(/\s+/).length;
+        await waitTap(words * 600 + 2500, s);
+        if (!s.alive) break;
+        t.classList.remove("your-turn"); t.classList.add("revealed");
+        pStatus.textContent = "示范说法：";
+        focus(t);
+        await speakIn(s, t.dataset.say, agentVoice(), t.dataset.clip);
+      } else {
+        pStatus.textContent = (isAgent ? "Alex" : t.querySelector(".who").textContent) + " 在说……";
+        focus(t);
+        await speakIn(s, t.dataset.say, isAgent ? agentVoice() : uv, t.dataset.clip);
+      }
+      if (!s.alive) break;
+      await sleep(350, s);
+    }
+    if (s.alive) { pBar.style.width = "100%"; pStatus.textContent = "对话结束。"; setTimeout(() => { if (session === s) stopAll(); }, 1500); }
+  }
+  document.addEventListener("click", e => {
+    const b = e.target.closest(".dlg-bar button");
+    if (!b) return;
+    runDialog(b.closest(".dialog"), b.dataset.act === "reply");
+  });
+
+  // ---------- settings
+  $("#settingsBtn").onclick = () => { loadVoices(); openSheet("settings"); };
+  const rate = $("#rate"), rateVal = $("#rateVal");
+  rate.value = prefs.rate; rateVal.textContent = prefs.rate.toFixed(2) + "×";
+  rate.oninput = () => { prefs.rate = parseFloat(rate.value); rateVal.textContent = prefs.rate.toFixed(2) + "×"; savePrefs(); };
+  $("#voice").onchange = e => { prefs.voice = e.target.value; savePrefs(); };
+  function seg(id, key, after) {
+    const box = $(id);
+    const sync = () => $$("button", box).forEach(b => b.setAttribute("aria-pressed", String(b.dataset.v === prefs[key])));
+    box.addEventListener("click", e => {
+      const b = e.target.closest("button"); if (!b) return;
+      prefs[key] = b.dataset.v; savePrefs(); sync(); if (after) after();
+    });
+    sync();
+  }
+  seg("#engineSeg", "engine"); seg("#userVoiceMode", "userVoices"); seg("#replyMode", "reply"); seg("#sizeSeg", "size", applyLook); seg("#themeSeg", "theme", applyLook);
+  $("#testVoice").onclick = () => speak("Hi, this is Alex from the IT Service Desk. How can I help you today?");
+
+  // ---------- search
+  $("#searchBtn").onclick = () => { openSheet("search"); setTimeout(() => $("#q").focus(), 50); };
+  let index = null, qTimer = 0;
+  function buildIndex() {
+    index = $$(".doc").map(s => ({ key: s.id, title: s.dataset.title, text: s.textContent.replace(/\s+/g, " ") }));
+  }
+  $("#q").addEventListener("input", () => {
+    clearTimeout(qTimer);
+    qTimer = setTimeout(() => {
+      if (!index) buildIndex();
+      const q = $("#q").value.trim(), ul = $("#results");
+      ul.innerHTML = "";
+      if (q.length < 2) return;
+      const ql = q.toLowerCase(); let count = 0;
+      for (const d of index) {
+        let from = 0, hits = 0; const low = d.text.toLowerCase();
+        while (count < 40 && hits < 3) {
+          const i = low.indexOf(ql, from); if (i < 0) break;
+          const a = Math.max(0, i - 24), b = Math.min(d.text.length, i + q.length + 40);
+          const li = document.createElement("li");
+          li.innerHTML = '<a href="#' + d.key + '"><b>' + escapeHtml(d.title) + "</b><span>" +
+            escapeHtml(d.text.slice(a, i)) + "<mark>" + escapeHtml(d.text.slice(i, i + q.length)) + "</mark>" +
+            escapeHtml(d.text.slice(i + q.length, b)) + "</span></a>";
+          ul.appendChild(li); hits++; count++; from = i + q.length;
+        }
+      }
+      if (!count) ul.innerHTML = '<li class="gloss">没找到。</li>';
+    }, 180);
+  });
+  $("#results").addEventListener("click", e => { if (e.target.closest("a")) { $("#search").hidden = true; scrim.hidden = true; } });
+
+  // ---------- start
+  const start = location.hash.slice(1);
+  show(start || (store.get("last", null) ? "home" : "home"));
+  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+    navigator.serviceWorker.register("sw.js").catch(() => {});
+  }
+})();
+</script>
+</body>
+</html>
