@@ -1,59 +1,123 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 2400" width="1600" height="2400">
+  <!-- Cover for the EPUB: an IT service desk workstation. Rendered to PNG by tools/build.py. -->
   <defs>
-    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#fbf6ec"/>
-      <stop offset="1" stop-color="#f3e9d8"/>
+    <clipPath id="panel"><rect x="100" y="780" width="1400" height="1380" rx="44"/></clipPath>
+    <linearGradient id="wall" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#dcebe7"/>
+      <stop offset="1" stop-color="#c9dfd9"/>
     </linearGradient>
-    <linearGradient id="teal" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#2a9d8f"/>
-      <stop offset="1" stop-color="#155e75"/>
+    <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="1" stop-color="#f3f6f8"/>
     </linearGradient>
   </defs>
   <style>
     .zh { font-family: "PingFang SC", "Hiragino Sans GB", "Noto Sans CJK SC", "Source Han Sans SC", "Microsoft YaHei", sans-serif; }
-    .en { font-family: "Avenir Next", "Helvetica Neue", "Noto Sans", Arial, sans-serif; }
+    .ui { font-family: "Helvetica Neue", "Noto Sans", Arial, sans-serif; }
+    .mono { font-family: "SF Mono", Menlo, "DejaVu Sans Mono", monospace; }
   </style>
 
-  <rect width="1600" height="2400" fill="url(#sky)"/>
+  <rect width="1600" height="2400" fill="#f4f1ea"/>
 
   <!-- title -->
-  <text x="800" y="400" text-anchor="middle" class="zh" font-size="230" font-weight="700" fill="#173c3a" letter-spacing="12">开口就会问</text>
-  <text x="800" y="560" text-anchor="middle" class="en" font-size="118" font-weight="700" fill="#e76f51" letter-spacing="6">Ask Away</text>
-  <rect x="680" y="620" width="240" height="10" rx="5" fill="#2a9d8f"/>
-  <text x="800" y="740" text-anchor="middle" class="zh" font-size="62" fill="#3c5856">英语提问训练　从 IT 服务台到日常生活</text>
+  <text x="800" y="380" text-anchor="middle" class="zh" font-size="210" font-weight="700" fill="#12263a" letter-spacing="10">开口就会问</text>
+  <text x="800" y="520" text-anchor="middle" class="ui" font-size="96" font-weight="700" fill="#e4572e" letter-spacing="4">Ask Away</text>
+  <text x="800" y="640" text-anchor="middle" class="zh" font-size="54" fill="#4a5a68">英语提问训练 · 从 IT 服务台到日常生活</text>
 
-  <!-- floating dots -->
-  <circle cx="170" cy="850" r="18" fill="#f4a261"/>
-  <circle cx="1480" cy="840" r="26" fill="#e9c46a"/>
-  <circle cx="1370" cy="1620" r="16" fill="#2a9d8f"/>
-  <circle cx="230" cy="1880" r="22" fill="#e76f51" opacity=".8"/>
-  <circle cx="1480" cy="2010" r="12" fill="#155e75"/>
+  <!-- the workstation -->
+  <g clip-path="url(#panel)">
+    <rect x="100" y="780" width="1400" height="1380" fill="url(#wall)"/>
 
-  <!-- the big question bubble -->
-  <path d="M300 900 h640 a110 110 0 0 1 110 110 v330 a110 110 0 0 1 -110 110 h-360 l-170 130 l40 -130 h-150 a110 110 0 0 1 -110 -110 v-330 a110 110 0 0 1 110 -110 z"
-        fill="url(#teal)"/>
-  <path d="M532 1080 a88 88 0 1 1 134 76 c-29 18 -46 36 -46 70 v14" fill="none" stroke="#fffaf2"
-        stroke-width="70" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="620" cy="1336" r="40" fill="#fffaf2"/>
+    <!-- wall clock -->
+    <circle cx="1330" cy="930" r="66" fill="#ffffff" stroke="#2b3a48" stroke-width="10"/>
+    <path d="M1330 930 V884 M1330 930 L1362 948" stroke="#2b3a48" stroke-width="9" stroke-linecap="round"/>
 
-  <!-- question openers -->
-  <path d="M1010 1290 h340 a70 70 0 0 1 70 70 v100 a70 70 0 0 1 -70 70 h-40 l30 90 l-120 -90 h-170 a70 70 0 0 1 -70 -70 v-100 a70 70 0 0 1 70 -70 z"
-        fill="#e76f51"/>
-  <text x="1180" y="1428" text-anchor="middle" class="en" font-size="76" font-weight="700" fill="#fffaf2">Did you…?</text>
+    <!-- desk -->
+    <rect x="100" y="1760" width="1400" height="110" fill="#d9b48c"/>
+    <rect x="100" y="1760" width="1400" height="10" fill="#e8c9a6"/>
+    <rect x="100" y="1870" width="1400" height="290" fill="#b98d63"/>
+    <rect x="100" y="1870" width="1400" height="14" fill="#a87d55"/>
+    <g fill="none" stroke="#a37750" stroke-width="6">
+      <rect x="1080" y="1912" width="360" height="104" rx="10"/>
+      <rect x="1080" y="2040" width="360" height="104" rx="10"/>
+    </g>
+    <rect x="1220" y="1956" width="80" height="14" rx="7" fill="#8c6440"/>
+    <rect x="1220" y="2084" width="80" height="14" rx="7" fill="#8c6440"/>
 
-  <path d="M1100 900 h250 a60 60 0 0 1 60 60 v80 a60 60 0 0 1 -60 60 h-150 l-80 60 l20 -60 h-40 a60 60 0 0 1 -60 -60 v-80 a60 60 0 0 1 60 -60 z"
-        fill="#fffaf2" stroke="#155e75" stroke-width="8"/>
-  <text x="1225" y="1024" text-anchor="middle" class="en" font-size="62" font-weight="700" fill="#155e75">Is it…?</text>
+    <!-- left monitor: ticket queue -->
+    <rect x="474" y="1480" width="52" height="250" fill="#5b6b78"/>
+    <rect x="400" y="1726" width="200" height="22" rx="10" fill="#4a5966"/>
+    <rect x="200" y="1080" width="600" height="410" rx="20" fill="#1f2d3a"/>
+    <rect x="218" y="1098" width="564" height="374" rx="6" fill="url(#screen)"/>
+    <rect x="218" y="1098" width="564" height="58" rx="6" fill="#155e75"/>
+    <text x="242" y="1137" class="ui" font-size="28" font-weight="700" fill="#ffffff">Service Desk · My tickets</text>
+    <g class="mono" font-size="25" fill="#2b3a48">
+      <circle cx="248" cy="1196" r="9" fill="#e4572e"/><text x="270" y="1205">INC0012345</text>
+      <rect x="470" y="1188" width="280" height="16" rx="8" fill="#d5dde3"/>
+      <circle cx="248" cy="1252" r="9" fill="#e9b949"/><text x="270" y="1261">INC0012388</text>
+      <rect x="470" y="1244" width="230" height="16" rx="8" fill="#d5dde3"/>
+      <circle cx="248" cy="1308" r="9" fill="#2a9d8f"/><text x="270" y="1317">INC0012390</text>
+      <rect x="470" y="1300" width="260" height="16" rx="8" fill="#d5dde3"/>
+      <circle cx="248" cy="1364" r="9" fill="#2a9d8f"/><text x="270" y="1373">INC0012399</text>
+      <rect x="470" y="1356" width="200" height="16" rx="8" fill="#d5dde3"/>
+      <circle cx="248" cy="1420" r="9" fill="#e9b949"/><text x="270" y="1429">INC0012402</text>
+      <rect x="470" y="1412" width="250" height="16" rx="8" fill="#d5dde3"/>
+    </g>
+    <!-- sticky note on the bezel -->
+    <g transform="rotate(-4 740 1070)">
+      <rect x="664" y="1000" width="160" height="128" fill="#f6d55c"/>
+      <text x="744" y="1056" text-anchor="middle" class="ui" font-size="30" font-weight="700" fill="#5c4a12">SCOPE IT</text>
+      <text x="744" y="1098" text-anchor="middle" class="ui" font-size="22" fill="#5c4a12">ask, then fix</text>
+    </g>
 
-  <path d="M330 1730 h420 a64 64 0 0 1 64 64 v92 a64 64 0 0 1 -64 64 h-300 l-90 70 l20 -70 h-50 a64 64 0 0 1 -64 -64 v-92 a64 64 0 0 1 64 -64 z"
-        fill="#e9c46a"/>
-  <text x="540" y="1860" text-anchor="middle" class="en" font-size="58" font-weight="700" fill="#173c3a">How long has…?</text>
+    <!-- right monitor: chat with a user -->
+    <rect x="1074" y="1480" width="52" height="250" fill="#5b6b78"/>
+    <rect x="1000" y="1726" width="200" height="22" rx="10" fill="#4a5966"/>
+    <rect x="820" y="1080" width="600" height="410" rx="20" fill="#1f2d3a"/>
+    <rect x="838" y="1098" width="564" height="374" rx="6" fill="url(#screen)"/>
+    <rect x="838" y="1098" width="564" height="58" rx="6" fill="#e9eef2"/>
+    <circle cx="874" cy="1127" r="17" fill="#e4572e"/>
+    <text x="874" y="1136" text-anchor="middle" class="ui" font-size="20" font-weight="700" fill="#ffffff">M</text>
+    <text x="904" y="1137" class="ui" font-size="28" font-weight="700" fill="#2b3a48">Megan · Chat</text>
+    <g class="ui" font-size="27">
+      <rect x="860" y="1176" width="290" height="54" rx="27" fill="#e3e8ec"/>
+      <text x="884" y="1212" fill="#2b3a48">Outlook won't open.</text>
+      <rect x="1124" y="1244" width="256" height="54" rx="27" fill="#155e75"/>
+      <text x="1148" y="1280" fill="#ffffff">When did it start?</text>
+      <rect x="860" y="1312" width="226" height="54" rx="27" fill="#e3e8ec"/>
+      <text x="884" y="1348" fill="#2b3a48">This morning.</text>
+      <rect x="1110" y="1380" width="270" height="54" rx="27" fill="#155e75"/>
+      <text x="1134" y="1416" fill="#ffffff">Did you restart it?</text>
+    </g>
 
-  <path d="M930 1740 h400 a64 64 0 0 1 64 64 v92 a64 64 0 0 1 -64 64 h-60 l20 70 l-100 -70 h-260 a64 64 0 0 1 -64 -64 v-92 a64 64 0 0 1 64 -64 z"
-        fill="#fffaf2" stroke="#e76f51" stroke-width="8"/>
-  <text x="1130" y="1872" text-anchor="middle" class="en" font-size="62" font-weight="700" fill="#c4533a">…, right?</text>
+    <!-- headset on the desk -->
+    <path d="M196 1838 C196 1700 380 1700 380 1838" fill="none" stroke="#2b3a48" stroke-width="18" stroke-linecap="round"/>
+    <rect x="176" y="1800" width="52" height="76" rx="22" fill="#2b3a48"/>
+    <rect x="348" y="1800" width="52" height="76" rx="22" fill="#2b3a48"/>
+    <path d="M226 1858 C262 1880 300 1876 322 1856" fill="none" stroke="#2b3a48" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="326" cy="1852" r="12" fill="#e4572e"/>
+
+    <!-- keyboard and mouse -->
+    <rect x="560" y="1792" width="480" height="58" rx="12" fill="#eef1f4" stroke="#c7d0d7" stroke-width="4"/>
+    <g fill="#c7d0d7">
+      <rect x="584" y="1806" width="432" height="8" rx="4"/>
+      <rect x="584" y="1822" width="432" height="8" rx="4"/>
+      <rect x="664" y="1838" width="272" height="6" rx="3"/>
+    </g>
+    <rect x="1090" y="1794" width="48" height="64" rx="24" fill="#eef1f4" stroke="#c7d0d7" stroke-width="4"/>
+
+    <!-- mug -->
+    <rect x="1210" y="1760" width="96" height="104" rx="14" fill="#ffffff" stroke="#2b3a48" stroke-width="6"/>
+    <path d="M1306 1786 h20 a22 22 0 0 1 0 44 h-20" fill="none" stroke="#2b3a48" stroke-width="10"/>
+    <text x="1258" y="1828" text-anchor="middle" class="ui" font-size="32" font-weight="700" fill="#155e75">IT</text>
+
+    <!-- plant -->
+    <path d="M1420 1700 C1380 1630 1384 1580 1408 1550 C1424 1600 1430 1650 1420 1700 Z" fill="#2a9d8f"/>
+    <path d="M1426 1700 C1452 1622 1480 1596 1496 1590 C1494 1640 1470 1684 1426 1700 Z" fill="#23857a"/>
+    <path d="M1416 1702 C1370 1664 1350 1640 1344 1612 C1378 1622 1404 1650 1416 1702 Z" fill="#3fb3a3"/>
+    <path d="M1376 1700 h96 l-12 80 h-72 z" fill="#e4572e"/>
+  </g>
 
   <!-- footer -->
-  <rect x="0" y="2160" width="1600" height="240" fill="#173c3a"/>
-  <text x="800" y="2300" text-anchor="middle" class="zh" font-size="54" fill="#f3e9d8" letter-spacing="4">32 章 · 10 个附录 · 跟读音频 · Anki 卡组</text>
+  <text x="800" y="2290" text-anchor="middle" class="zh" font-size="46" fill="#4a5a68" letter-spacing="2">32 章 · 10 个附录 · 跟读音频 · Anki 卡组</text>
 </svg>

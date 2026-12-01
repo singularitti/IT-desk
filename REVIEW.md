@@ -226,7 +226,7 @@ Check:
 
 - **Icon and cover:**
   - `tools/static/icon.svg` should read clearly at 32–96 px: a question bubble with a reply bubble behind it.
-  - `tools/static/cover.svg` (1600×2400) should have no text overflowing its bubbles. Render it with `uv run python -c "import resvg_py; open('cover.png','wb').write(bytes(resvg_py.svg_to_bytes(svg_path='tools/static/cover.svg', width=800)))"` and look at it; delete the PNG afterwards.
+  - `tools/static/cover.svg` (1600×2400) shows an IT service desk workstation (ticket queue, chat, headset, keyboard, mug). No text may overflow its shape. Render it with `uv run python -c "import resvg_py; open('cover.png','wb').write(bytes(resvg_py.svg_to_bytes(svg_path='tools/static/cover.svg', width=800)))"` and look at it; delete the PNG afterwards.
   - The cover depends on system fonts, so it looks slightly different on Linux CI (Noto) than on macOS (PingFang, Avenir Next).
 - **Web book:** check `ebook/index.html` in a narrow and a wide viewport, light and dark. Serve it with `uv run python -m http.server --directory ebook` so the clips work.
 - **EPUB:**
