@@ -20,6 +20,9 @@
           "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", Roboto, sans-serif;
   --mono: ui-monospace, "SF Mono", Consolas, "Roboto Mono", monospace;
   --col: 46rem;
+  --drawer-width: 330px;
+  --reader-offset: 0px;
+  --reader-gutter: 16px;
   color-scheme: light;
 }
 @media (prefers-color-scheme: dark) {
@@ -66,7 +69,7 @@ button { font: inherit; color: inherit; }
          overflow: hidden; text-overflow: ellipsis; padding-left: 6px; }
 
 /* drawer */
-.drawer { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, 330px);
+.drawer { position: fixed; z-index: 30; top: 0; bottom: 0; left: 0; width: min(86vw, var(--drawer-width));
           background: var(--surface); border-right: 1px solid var(--border); overflow-y: auto;
           padding: 12px 8px 40px;
           padding-top: calc(12px + env(safe-area-inset-top)); }
@@ -85,11 +88,11 @@ button { font: inherit; color: inherit; }
   .drawer { top: 52px; padding-top: 12px; }
   .drawer-head { display: none; }
   #menuBtn { display: none; }
-  main { margin-left: 330px; }
+  :root { --reader-offset: var(--drawer-width); }
 }
 
 /* reading column */
-main { padding: 8px 16px max(40px, calc(var(--player-clearance, 0px) + env(safe-area-inset-bottom))); }
+main { margin-left: var(--reader-offset); padding: 8px var(--reader-gutter) max(40px, calc(var(--player-clearance, 0px) + env(safe-area-inset-bottom))); }
 .doc { max-width: var(--col); margin: 0 auto; }
 .doc h1 { font-size: 1.75rem; line-height: 1.35; margin: 1.2rem 0 1rem; letter-spacing: .01em; }
 .part-label { margin: 1.4rem 0 0; color: var(--muted); font-size: .85rem; }
@@ -193,11 +196,16 @@ details[open] { padding-bottom: 6px; }
 .pager a.next { text-align: right; margin-left: auto; }
 
 /* player */
-.player { position: fixed; z-index: 40; left: 50%; bottom: calc(14px + env(safe-area-inset-bottom));
-          transform: translateX(-50%); width: min(560px, calc(100vw - 24px)); background: var(--surface);
+.player { position: fixed; z-index: 40; left: calc(var(--reader-offset) + var(--reader-gutter)); right: var(--reader-gutter);
+          bottom: calc(14px + env(safe-area-inset-bottom)); width: fit-content; max-width: var(--col); margin-inline: auto;
+          text-align: center; background: var(--surface);
           border: 1px solid var(--border); border-radius: 16px; box-shadow: var(--shadow); padding: 10px 12px; }
 .player .status { font-size: .85rem; color: var(--muted); margin-bottom: 8px; min-height: 1.4em; }
-.player .row { display: flex; gap: 8px; flex-wrap: wrap; }
+.player .row { display: flex; gap: 8px; justify-content: center; flex-wrap: wrap; }
+.player .row button { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.player .row button:disabled { opacity: .4; cursor: default; }
+.player .row svg { width: 22px; height: 22px; fill: currentColor; }
+#pDone { min-height: 44px; margin-bottom: 8px; }
 .player .bar { height: 3px; background: var(--surface-2); border-radius: 2px; margin-top: 10px; overflow: hidden; }
 .player .bar i { display: block; height: 100%; width: 0; background: var(--accent); }
 
@@ -256,11 +264,20 @@ details[open] { padding-bottom: 6px; }
 
 <div class="player" id="player" hidden>
   <div class="status" id="pStatus" role="status"></div>
+  <button class="pill primary" id="pDone" hidden>我说完了</button>
   <div class="row">
-    <button class="pill primary" id="pDone" hidden>我说完了</button>
-    <button class="pill" id="pPause">暂停</button>
-    <button class="pill" id="pNext">下一句</button>
-    <button class="pill" id="pStop">停止</button>
+    <button class="pill" id="pPrev" aria-label="上一句" title="上一句" disabled>
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 5h3v14H4z M19 5v14L8 12z"/></svg>
+    </button>
+    <button class="pill primary" id="pPause" aria-label="暂停" title="暂停">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path id="pauseIcon" d="M6 4h4v16H6z M14 4h4v16h-4z"/><path id="playIcon" hidden d="M7 4v16l13-8z"/></svg>
+    </button>
+    <button class="pill" id="pStop" aria-label="停止" title="停止">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path id="stopIcon" d="M5 5h14v14H5z"/><path id="closeIcon" hidden stroke="currentColor" stroke-width="2.5" d="m5 5 14 14 M19 5 5 19"/></svg>
+    </button>
+    <button class="pill" id="pNext" aria-label="下一句" title="下一句">
+      <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M17 5h3v14h-3z M5 5l11 7-11 7z"/></svg>
+    </button>
   </div>
   <div class="bar"><i id="pBar"></i></div>
 </div>
@@ -739,14 +756,16 @@ details[open] { padding-bottom: 6px; }
   // ---------- individual lines
   let activeTap = null;
   function tapSpeak(el) {
-    if (session) return;
-    const dl = el.closest(".dialog");
-    const voice = dl && el.classList.contains("user") ? userVoice(dialogIndex(dl)) : null;
+    if (el.matches(".turn")) {
+      runDialog(el.closest(".dialog"), false, el);
+      return;
+    }
+    if (session) stopAll(false);
     const tap = { el };
     activeTap?.el.classList.remove("speaking");
     activeTap = tap;
     el.classList.add("speaking");
-    speak(el.dataset.say, voice, el.dataset.clip).then(() => {
+    speak(el.dataset.say, null, el.dataset.clip).then(() => {
       if (activeTap !== tap) return;
       activeTap = null;
       el.classList.remove("speaking");
@@ -766,7 +785,7 @@ details[open] { padding-bottom: 6px; }
   // ---------- guided sessions: shadowing, dialog, reply practice
   let session = null;
   const player = $("#player"), pStatus = $("#pStatus"), pBar = $("#pBar"), pDone = $("#pDone"), pPause = $("#pPause");
-  const pNext = $("#pNext"), pStop = $("#pStop");
+  const pPrev = $("#pPrev"), pNext = $("#pNext"), pStop = $("#pStop");
   new ResizeObserver(() => {
     const height = player.hidden ? 0 : player.getBoundingClientRect().height;
     document.documentElement.style.setProperty("--player-clearance", height ? (height + 24) + "px" : "8px");
@@ -793,13 +812,22 @@ details[open] { padding-bottom: 6px; }
       signal.addEventListener("abort", abort, { once: true });
     });
   }
+  function setPlayerAction(button, label, icon, alternate, useAlternate) {
+    button.setAttribute("aria-label", label);
+    button.title = label;
+    $(icon, button).toggleAttribute("hidden", useAlternate);
+    $(alternate, button).toggleAttribute("hidden", !useAlternate);
+  }
+  function showPauseAction(paused) {
+    setPlayerAction(pPause, paused ? "继续" : "暂停", "#pauseIcon", "#playIcon", paused);
+  }
   function startSession(label, trigger) {
     stopAll(false);
     session = { paused: false, events: new EventTarget(), trigger, step: null, done: null, finishTimer: null };
     player.hidden = false;
-    pPause.hidden = pNext.hidden = false;
-    pPause.textContent = "暂停";
-    pStop.textContent = "停止";
+    pPrev.hidden = pPause.hidden = pNext.hidden = false;
+    showPauseAction(false);
+    setPlayerAction(pStop, "停止", "#stopIcon", "#closeIcon", false);
     pBar.style.width = "0";
     pStatus.textContent = label;
     pPause.focus({ preventScroll: true });
@@ -830,16 +858,18 @@ details[open] { padding-bottom: 6px; }
   }
   pStop.onclick = () => stopAll();
   pDone.onclick = () => session?.done?.();
-  pNext.onclick = () => {
-    if (!session) return;
-    if (!session.step) return stopAll();
+  function moveSentence(direction) {
+    if (!session?.step || session.step.signal.aborted) return;
+    session.direction = direction;
     session.step.abort();
     stopSound();
-  };
+  }
+  pPrev.onclick = () => moveSentence(-1);
+  pNext.onclick = () => moveSentence(1);
   pPause.onclick = () => {
     if (!session?.step) return;
     session.paused = !session.paused;
-    pPause.textContent = session.paused ? "继续" : "暂停";
+    showPauseAction(session.paused);
     session.events.dispatchEvent(new Event("pausechange"));
   };
   function highlight(el) {
@@ -852,11 +882,26 @@ details[open] { padding-bottom: 6px; }
     const behavior = matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
     el.scrollIntoView({ block: "center", behavior });
   }
+  function* sentenceSteps(s, items, startIndex = 0) {
+    for (let i = startIndex; session === s && i < items.length; i += s.direction) {
+      s.direction = 1;
+      s.step = new AbortController();
+      if (i === 0 && document.activeElement === pPrev) pPause.focus({ preventScroll: true });
+      pPrev.disabled = i === 0;
+      pBar.style.width = (100 * i / items.length) + "%";
+      yield [i, items[i], s.step];
+    }
+  }
+  function showStopOnly() {
+    if (player.contains(document.activeElement)) pStop.focus({ preventScroll: true });
+    pPrev.hidden = pPause.hidden = pNext.hidden = true;
+  }
   function finishSession(s, status) {
     if (session !== s) return;
     s.step = null;
     pBar.style.width = "100%";
     pStatus.textContent = status;
+    showStopOnly();
     s.finishTimer = setTimeout(() => { if (session === s) stopAll(); }, 1500);
   }
   function haltSession(s) {
@@ -864,17 +909,13 @@ details[open] { padding-bottom: 6px; }
     s.step = null;
     clearPracticeMarks();
     pStatus.textContent = "无法播放这句语音，练习已停止。请检查网络或更改设置中的发音方式。";
-    pStop.textContent = "关闭";
-    if (player.contains(document.activeElement)) pStop.focus({ preventScroll: true });
-    pPause.hidden = pNext.hidden = true;
+    setPlayerAction(pStop, "关闭", "#stopIcon", "#closeIcon", true);
+    showStopOnly();
   }
   async function runShadow(sec, trigger) {
     const items = $$(".say", sec);
     const s = startSession("跟读模式：听一句，跟着说一句", trigger);
-    for (const [i, el] of items.entries()) {
-      if (session !== s) return;
-      const step = s.step = new AbortController();
-      pBar.style.width = (100 * i / items.length) + "%";
+    for (const [i, el, step] of sentenceSteps(s, items)) {
       const status = "第 " + (i + 1) + " / " + items.length + " 句：";
       pStatus.textContent = status + "先听";
       highlight(el);
@@ -888,15 +929,14 @@ details[open] { padding-bottom: 6px; }
   }
   async function runDialog(dl, reply, trigger) {
     const turns = $$(".turn", dl);
+    const startIndex = trigger.matches(".turn") ? turns.indexOf(trigger) : 0;
     const s = startSession(reply ? "接话练习：轮到 Alex 时，你来说" : "听对话", trigger);
     const uv = userVoice(dialogIndex(dl));
     if (reply) dl.classList.add("reply");
-    for (const [i, t] of turns.entries()) {
-      if (session !== s) return;
-      const step = s.step = new AbortController();
-      pBar.style.width = (100 * i / turns.length) + "%";
+    for (const [, t, step] of sentenceSteps(s, turns, startIndex)) {
       const isAgent = t.classList.contains("agent");
       if (reply && isAgent) {
+        t.classList.remove("revealed");
         $$(".speaking").forEach(x => x.classList.remove("speaking"));
         t.classList.add("your-turn");
         centerInReader(t);
